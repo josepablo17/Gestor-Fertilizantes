@@ -89,31 +89,6 @@
   },
   {
     "Esquema": "dbo",
-    "Procedimiento": "usp_Compra_HistorialPorProducto",
-    "Parametros": [
-      {
-        "Orden": 1,
-        "Nombre": "@IdProducto",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 2,
-        "Nombre": "@Moneda",
-        "Tipo": "nvarchar",
-        "LongitudBytes": 20,
-        "Precision": 0,
-        "Escala": 0,
-        "EsSalida": false
-      }
-    ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Compra_HistorialPorProducto @IdProducto int,@Moneda nvarchar(10)=NULL AS\nBEGIN\n SET NOCOUNT ON;\n SELECT * FROM dbo.vw_ComprasAnalisis WHERE IdProducto=@IdProducto AND (@Moneda IS NULL OR Moneda=@Moneda) ORDER BY FechaCompra DESC,IdCompra DESC;\nEND;\n"
-  },
-  {
-    "Esquema": "dbo",
     "Procedimiento": "usp_Compra_Insertar",
     "Parametros": [
       {
@@ -262,40 +237,6 @@
       }
     ],
     "Definicion": "CREATE   PROCEDURE dbo.usp_Compra_Insertar @IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL,\n @DistribucionPresupuestoJson nvarchar(max)=NULL,@IdOperacionPresupuesto uniqueidentifier=NULL,\n @MotivoPresupuesto nvarchar(500)=NULL,@MotivoExcesoPresupuesto nvarchar(500)=NULL,\n @IdCompraCabecera bigint=NULL,@NumeroLinea int=NULL,@IdCompraInsertada bigint=NULL OUTPUT,@DevolverResultado bit=1 AS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION CompraReal;\n BEGIN TRY\n EXEC dbo.usp_Presupuesto_Bloquear;\n IF @CantidadComprada IS NULL OR @CantidadComprada<=0 OR @PrecioTotal IS NULL OR @PrecioTotal<=0 OR @FechaCompra IS NULL OR @FechaCompra>CONVERT(date,GETDATE())\n THROW 52000,N'Compra requiere fecha no futura y cantidad e importe positivos.',1;\n SET @Moneda=UPPER(LTRIM(RTRIM(@Moneda)));\n IF @Moneda IS NULL OR @Moneda NOT IN(N'CRC',N'USD') THROW 52000,N'El modulo historico de compras admite CRC o USD.',1;\n IF NOT EXISTS(SELECT 1 FROM dbo.Productos p JOIN dbo.ProductosBase b ON b.IdProductoBase=p.IdProductoBase LEFT JOIN dbo.Marcas m ON m.IdMarca=p.IdMarca\n JOIN dbo.PresentacionesProducto pp ON pp.IdProducto=p.IdProducto JOIN dbo.UnidadesMedida u ON u.IdUnidadMedida=pp.IdUnidadMedida\n WHERE p.IdProducto=@IdProducto AND pp.IdPresentacionProducto=@IdPresentacionProducto AND p.Activo=1 AND b.Activo=1 AND (p.IdMarca IS NULL OR m.Activo=1) AND pp.Activo=1 AND u.Activo=1)\n OR NOT EXISTS(SELECT 1 FROM dbo.Proveedores WHERE IdProveedor=@IdProveedor AND Activo=1) THROW 52000,N'Catalogos inactivos o producto y presentacion incompatibles.',1;\n DECLARE @Precio decimal(18,6)=TRY_CONVERT(decimal(18,6),@PrecioTotal/@CantidadComprada);\n IF @Precio IS NULL OR @Precio<=0 THROW 52000,N'Precio por empaque fuera de rango.',1;\n IF @IdCompraCabecera IS NULL\n BEGIN\n   INSERT dbo.ComprasCabecera(IdProveedor,FechaCompra,Moneda,Observaciones)\n   VALUES(@IdProveedor,@FechaCompra,@Moneda,NULLIF(TRIM(@Observaciones),N''));\n   SET @IdCompraCabecera=CONVERT(bigint,SCOPE_IDENTITY());\n   SET @NumeroLinea=1;\n END;\n IF @NumeroLinea IS NULL OR @NumeroLinea<1 OR NOT EXISTS\n (SELECT 1 FROM dbo.ComprasCabecera WITH(UPDLOCK,HOLDLOCK) WHERE IdCompraCabecera=@IdCompraCabecera\n AND IdProveedor=@IdProveedor AND FechaCompra=@FechaCompra AND Moneda=@Moneda)\n THROW 52000,N'El renglón no corresponde a la cabecera de la compra.',1;\n INSERT dbo.Compras(IdCompraCabecera,NumeroLinea,IdProducto,IdProveedor,IdPresentacionProducto,FechaCompra,CantidadComprada,PrecioTotal,Moneda,PrecioUnitarioCalculado,Observaciones)\n VALUES(@IdCompraCabecera,@NumeroLinea,@IdProducto,@IdProveedor,@IdPresentacionProducto,@FechaCompra,@CantidadComprada,@PrecioTotal,@Moneda,@Precio,NULLIF(LTRIM(RTRIM(@Observaciones)),N''));\n DECLARE @Id bigint=CONVERT(bigint,SCOPE_IDENTITY());\n /* Cache de compatibilidad; todas las lecturas usan la vista recalculada. */\n UPDATE c SET PrecioUnitarioCalculado=v.PrecioUnitarioCalculado,IdCompraAnterior=v.IdCompraAnterior,PrecioUnitarioAnterior=v.PrecioUnitarioAnterior,\n DiferenciaPrecio=v.DiferenciaPrecio,PorcentajeCambioPrecio=v.PorcentajeCambioPrecio,TendenciaPrecio=v.TendenciaPrecio\n FROM dbo.Compras c JOIN dbo.vw_ComprasAnalisis v ON v.IdCompra=c.IdCompra\n WHERE c.IdProducto=@IdProducto AND c.IdPresentacionProducto=@IdPresentacionProducto AND c.Moneda=@Moneda;\n IF @DistribucionPresupuestoJson IS NOT NULL\n EXEC dbo.usp_Presupuesto_ImputarCompra @Id,@DistribucionPresupuestoJson,@IdOperacionPresupuesto,@MotivoPresupuesto,@MotivoExcesoPresupuesto;\n IF @TranInicial=0 COMMIT;\n SET @IdCompraInsertada=@Id;\n IF @DevolverResultado=1 SELECT @Id AS IdCompraInsertada;\n END TRY BEGIN CATCH\n IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK; ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION CompraReal;\n THROW;\n END CATCH;\nEND;\n"
-  },
-  {
-    "Esquema": "dbo",
-    "Procedimiento": "usp_Compra_Listar",
-    "Parametros": [
-      {
-        "Orden": 1,
-        "Nombre": "@Moneda",
-        "Tipo": "nvarchar",
-        "LongitudBytes": 20,
-        "Precision": 0,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 2,
-        "Nombre": "@Pagina",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 3,
-        "Nombre": "@TamanoPagina",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      }
-    ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Compra_Listar @Moneda nvarchar(10)=NULL,@Pagina int=1,@TamanoPagina int=50 AS\nBEGIN\n SET NOCOUNT ON;\n IF @Pagina IS NULL OR @Pagina<1 OR @TamanoPagina IS NULL OR @TamanoPagina NOT BETWEEN 1 AND 200 THROW 52000,N'Paginacion invalida.',1;\n SELECT *,COUNT_BIG(*) OVER() AS TotalRegistros FROM dbo.vw_ComprasAnalisis WHERE @Moneda IS NULL OR Moneda=@Moneda\n ORDER BY FechaCompra DESC,IdCompra DESC OFFSET CONVERT(bigint,@Pagina-1)*@TamanoPagina ROWS FETCH NEXT @TamanoPagina ROWS ONLY;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1772,108 +1713,6 @@
       }
     ],
     "Definicion": "\nCREATE   PROCEDURE dbo.usp_Documento_Registrar\n @NombreOriginal nvarchar(255),@RutaAlmacenamiento nvarchar(800),@Sha256 varbinary(max),@TamanoBytes bigint,\n @Origen varchar(20),@VersionPlantilla nvarchar(40)=NULL,@IdDocumento bigint OUTPUT\nAS\nBEGIN\n SET NOCOUNT ON;\n IF @Sha256 IS NULL OR DATALENGTH(@Sha256)<>32 THROW 52000,N'SHA-256 debe contener exactamente 32 bytes.',1;\n IF NULLIF(LTRIM(RTRIM(@NombreOriginal)),N'') IS NULL OR NULLIF(LTRIM(RTRIM(@RutaAlmacenamiento)),N'') IS NULL\n  THROW 52000,N'Nombre y ruta del archivo son obligatorios.',1;\n IF @TamanoBytes IS NULL OR @TamanoBytes<=0 OR @Origen IS NULL OR @Origen NOT IN('Generado','Recibido')\n  THROW 52000,N'Tamano u origen de documento invalido.',1;\n INSERT dbo.Documentos(NombreOriginal,RutaAlmacenamiento,Sha256,TamanoBytes,Origen,VersionPlantilla)\n VALUES(LTRIM(RTRIM(@NombreOriginal)),LTRIM(RTRIM(@RutaAlmacenamiento)),CONVERT(binary(32),@Sha256),@TamanoBytes,@Origen,NULLIF(LTRIM(RTRIM(@VersionPlantilla)),N''));\n SET @IdDocumento=CONVERT(bigint,SCOPE_IDENTITY());\nEND;\n"
-  },
-  {
-    "Esquema": "dbo",
-    "Procedimiento": "usp_Equivalencia_Actualizar",
-    "Parametros": [
-      {
-        "Orden": 1,
-        "Nombre": "@IdEquivalencia",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 2,
-        "Nombre": "@CodigoProveedor",
-        "Tipo": "nvarchar",
-        "LongitudBytes": 200,
-        "Precision": 0,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 3,
-        "Nombre": "@DescripcionProveedor",
-        "Tipo": "nvarchar",
-        "LongitudBytes": 600,
-        "Precision": 0,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 4,
-        "Nombre": "@IdProducto",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 5,
-        "Nombre": "@IdPresentacionProducto",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      }
-    ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Equivalencia_Actualizar\n @IdEquivalencia int,@CodigoProveedor nvarchar(100)=NULL,@DescripcionProveedor nvarchar(300),@IdProducto int,@IdPresentacionProducto int=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\n IF NOT EXISTS(SELECT 1 FROM dbo.CompraAutomaticaEquivalencias WHERE IdEquivalencia=@IdEquivalencia) THROW 52004,N'Equivalencia no existe.',1;\n IF NOT EXISTS(SELECT 1 FROM dbo.Productos WHERE IdProducto=@IdProducto AND Activo=1) THROW 52000,N'Producto inexistente o inactivo.',1;\n IF @IdPresentacionProducto IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WHERE IdPresentacionProducto=@IdPresentacionProducto AND IdProducto=@IdProducto AND Activo=1)\n THROW 52000,N'Presentacion incorrecta o inactiva.',1;\n UPDATE dbo.CompraAutomaticaEquivalencias SET CodigoProveedor=NULLIF(LTRIM(RTRIM(@CodigoProveedor)),N''),DescripcionProveedor=LTRIM(RTRIM(@DescripcionProveedor)),\n IdProducto=@IdProducto,IdPresentacionProducto=@IdPresentacionProducto,FechaModificacion=GETDATE() WHERE IdEquivalencia=@IdEquivalencia;\nEND;\n"
-  },
-  {
-    "Esquema": "dbo",
-    "Procedimiento": "usp_Equivalencia_CambiarActivo",
-    "Parametros": [
-      {
-        "Orden": 1,
-        "Nombre": "@IdEquivalencia",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 2,
-        "Nombre": "@Activo",
-        "Tipo": "bit",
-        "LongitudBytes": 1,
-        "Precision": 1,
-        "Escala": 0,
-        "EsSalida": false
-      }
-    ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Equivalencia_CambiarActivo @IdEquivalencia int,@Activo bit AS\nBEGIN\n SET NOCOUNT ON;\n IF @Activo IS NULL THROW 52000,N'Activo es obligatorio.',1;\n IF NOT EXISTS(SELECT 1 FROM dbo.CompraAutomaticaEquivalencias WHERE IdEquivalencia=@IdEquivalencia) THROW 52004,N'Equivalencia no existe.',1;\n UPDATE dbo.CompraAutomaticaEquivalencias SET Activo=@Activo,FechaModificacion=GETDATE() WHERE IdEquivalencia=@IdEquivalencia;\nEND;\n"
-  },
-  {
-    "Esquema": "dbo",
-    "Procedimiento": "usp_Equivalencia_Listar",
-    "Parametros": [
-      {
-        "Orden": 1,
-        "Nombre": "@IdProveedor",
-        "Tipo": "int",
-        "LongitudBytes": 4,
-        "Precision": 10,
-        "Escala": 0,
-        "EsSalida": false
-      },
-      {
-        "Orden": 2,
-        "Nombre": "@SoloActivos",
-        "Tipo": "bit",
-        "LongitudBytes": 1,
-        "Precision": 1,
-        "Escala": 0,
-        "EsSalida": false
-      }
-    ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Equivalencia_Listar @IdProveedor int,@SoloActivos bit=1 AS\nBEGIN\n SET NOCOUNT ON;\n SELECT e.*,p.Nombre AS NombreProducto,pp.Descripcion AS NombrePresentacion FROM dbo.CompraAutomaticaEquivalencias e\n JOIN dbo.Productos p ON p.IdProducto=e.IdProducto LEFT JOIN dbo.PresentacionesProducto pp ON pp.IdPresentacionProducto=e.IdPresentacionProducto\n WHERE e.IdProveedor=@IdProveedor AND (@SoloActivos=0 OR e.Activo=1) ORDER BY e.IdEquivalencia;\nEND;\n"
   },
   {
     "Esquema": "dbo",

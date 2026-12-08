@@ -10,6 +10,8 @@ CREATE TABLE [dbo].[Compras] (
     [PrecioTotal]             DECIMAL (18, 4) NOT NULL,
     [Moneda]                  NVARCHAR (10)   CONSTRAINT [DF_Compras_Moneda] DEFAULT ('CRC') NOT NULL,
     [PrecioUnitarioCalculado] DECIMAL (18, 6) NOT NULL,
+    -- Obsoletas: IdCompraAnterior, PrecioUnitarioAnterior, DiferenciaPrecio, PorcentajeCambioPrecio y TendenciaPrecio
+    -- ya no se escriben. vw_ComprasAnalisis las calcula al leer. Siguen aquí porque hay bases con datos.
     [IdCompraAnterior]        BIGINT          NULL,
     [PrecioUnitarioAnterior]  DECIMAL (18, 6) NULL,
     [DiferenciaPrecio]        DECIMAL (18, 6) NULL,

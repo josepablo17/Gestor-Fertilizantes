@@ -13,8 +13,6 @@ public class LongitudesCamposPruebas
 {
     public static TheoryData<object> EntradasConMoneda => new()
     {
-        new CompraCrearDTO(),
-        new CompraActualizarDTO(),
         new CompraDocumentoCrearDTO(),
         new CrearPresupuestoDTO(),
         new RegistrarCompromisoDTO(),

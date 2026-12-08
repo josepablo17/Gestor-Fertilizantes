@@ -18,11 +18,9 @@ GRANT EXECUTE ON OBJECT::dbo.usp_Compra_ActualizarRenglon TO rol_gestor_api;
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_HistorialPorProducto] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Listar] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_ObtenerPorId] TO [rol_gestor_api];
 GO
@@ -84,11 +82,8 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_Documento_ObtenerPorId] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Documento_Registrar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Equivalencia_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Equivalencia_CambiarActivo] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Equivalencia_Listar] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Importacion_ListarPorDocumento] TO [rol_gestor_api];
 GO

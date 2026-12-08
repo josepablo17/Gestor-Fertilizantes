@@ -95,18 +95,6 @@
         }
       }
     },
-    "/api/Compra/ListarCompra": {
-      "get": {
-        "tags": [
-          "Compras"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/Compra/ObtenerCompra/{idCompra}": {
       "get": {
         "tags": [
@@ -119,92 +107,7 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Compra/InsertarCompra": {
-      "post": {
-        "tags": [
-          "Compras"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraCrearDTO"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraCrearDTO"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraCrearDTO"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Compra/ActualizarCompra": {
-      "put": {
-        "tags": [
-          "Compras"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraActualizarDTO"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraActualizarDTO"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompraActualizarDTO"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Compra/HistorialPorProducto/{idProducto}": {
-      "get": {
-        "tags": [
-          "Compras"
-        ],
-        "parameters": [
-          {
-            "name": "idProducto",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
+              "format": "int64"
             }
           }
         ],
@@ -258,7 +161,7 @@
             "in": "query",
             "schema": {
               "type": "integer",
-              "format": "int32"
+              "format": "int64"
             }
           }
         ],
@@ -288,7 +191,7 @@
             "name": "moneda",
             "in": "query",
             "schema": {
-              "pattern": "CRC|USD",
+              "pattern": "^(CRC|USD)$",
               "type": "string"
             }
           },
@@ -4446,65 +4349,6 @@
         },
         "additionalProperties": false
       },
-      "CompraActualizarDTO": {
-        "required": [
-          "fechaCompra",
-          "moneda"
-        ],
-        "type": "object",
-        "properties": {
-          "idCompra": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "idProducto": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "idProveedor": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "idPresentacionProducto": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "fechaCompra": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "cantidadComprada": {
-            "minimum": 0.0001,
-            "type": "number",
-            "format": "double"
-          },
-          "precioTotal": {
-            "minimum": 0.0001,
-            "type": "number",
-            "format": "double"
-          },
-          "moneda": {
-            "minLength": 1,
-            "pattern": "^(CRC|USD)$",
-            "type": "string"
-          },
-          "observaciones": {
-            "maxLength": 500,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "CompraCabeceraActualizarDTO": {
         "required": [
           "moneda",
@@ -4542,62 +4386,6 @@
           "version": {
             "type": "string",
             "format": "byte"
-          }
-        },
-        "additionalProperties": false
-      },
-      "CompraCrearDTO": {
-        "required": [
-          "fechaCompra",
-          "moneda"
-        ],
-        "type": "object",
-        "properties": {
-          "idProducto": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "idProveedor": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "idPresentacionProducto": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "fechaCompra": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "cantidadComprada": {
-            "minimum": 0.0001,
-            "type": "number",
-            "format": "double"
-          },
-          "precioTotal": {
-            "minimum": 0.0001,
-            "type": "number",
-            "format": "double"
-          },
-          "moneda": {
-            "minLength": 1,
-            "pattern": "^(CRC|USD)$",
-            "type": "string"
-          },
-          "observaciones": {
-            "maxLength": 500,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "imputacionPresupuesto": {
-            "$ref": "#/components/schemas/ImputacionCompraDTO"
           }
         },
         "additionalProperties": false
@@ -7370,7 +7158,7 @@
         "properties": {
           "idCompra": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "fechaCompra": {
             "type": "string",

@@ -199,7 +199,12 @@ try
         "SP_UnidadMedida_Listar",
         "SP_UnidadMedida_ObtenerPorId",
         "SP_UnidadesMedida_ListarParaDropdown",
-        "usp_Cotizaciones_CompararSolicitud"
+        "usp_Cotizaciones_CompararSolicitud",
+        "usp_Compra_Listar",
+        "usp_Compra_HistorialPorProducto",
+        "usp_Equivalencia_Actualizar",
+        "usp_Equivalencia_CambiarActivo",
+        "usp_Equivalencia_Listar"
     ];
     await using (var legado = new SqlCommand("", connection))
     {
@@ -306,7 +311,7 @@ static async Task CreateHistory(SqlConnection connection, string fixture)
 
 static async Task VerifySchema(SqlConnection connection)
 {
-    var expected = new Dictionary<string, int> { ["U"] = 25, ["P"] = 95, ["TR"] = 16, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 25, ["F"] = 56, ["C"] = 95 };
+    var expected = new Dictionary<string, int> { ["U"] = 24, ["P"] = 90, ["TR"] = 16, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 24, ["F"] = 52, ["C"] = 93 };
     await using var command = new SqlCommand("SELECT RTRIM(type),COUNT(*) FROM sys.objects WHERE schema_id=SCHEMA_ID(N'dbo') AND is_ms_shipped=0 GROUP BY type", connection);
     await using (var reader = await command.ExecuteReaderAsync())
         while (await reader.ReadAsync())

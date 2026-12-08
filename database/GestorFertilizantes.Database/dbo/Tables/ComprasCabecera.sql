@@ -23,6 +23,9 @@ CREATE UNIQUE INDEX UX_ComprasCabecera_Migrada ON dbo.ComprasCabecera(IdCompraMi
 GO
 CREATE UNIQUE INDEX UX_ComprasCabecera_Operacion ON dbo.ComprasCabecera(IdOperacion) WHERE IdOperacion IS NOT NULL;
 GO
+-- Una misma factura de un proveedor no se registra dos veces. La factura es opcional.
+CREATE UNIQUE INDEX UX_ComprasCabecera_ProveedorFactura ON dbo.ComprasCabecera(IdProveedor,NumeroFactura) WHERE NumeroFactura IS NOT NULL;
+GO
 CREATE INDEX IX_ComprasCabecera_Fecha ON dbo.ComprasCabecera(FechaCompra DESC,IdCompraCabecera DESC)
     INCLUDE(IdProveedor,Moneda,NumeroFactura);
 GO

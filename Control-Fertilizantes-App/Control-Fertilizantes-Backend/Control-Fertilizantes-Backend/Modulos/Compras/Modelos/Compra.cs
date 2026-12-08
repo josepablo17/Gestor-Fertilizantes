@@ -2,7 +2,7 @@ namespace Control_Fertilizantes_Backend.Modulos.Compras.Modelos
 {
     public class Compra
     {
-        public int IdCompra { get; set; }
+        public long IdCompra { get; set; }
         public long? IdCompraCabecera { get; set; }
         public int IdProducto { get; set; }
         public string? NombreProducto { get; set; }
@@ -19,7 +19,7 @@ namespace Control_Fertilizantes_Backend.Modulos.Compras.Modelos
         public string Categoria { get; set; } = string.Empty;
         public string Marca { get; set; } = string.Empty;
         public decimal PrecioUnitarioCalculado { get; set; }
-        public int? IdCompraAnterior { get; set; }
+        public long? IdCompraAnterior { get; set; }
         public decimal? PrecioUnitarioAnterior { get; set; }
         public decimal? DiferenciaPrecio { get; set; }
         public decimal? PorcentajeCambioPrecio { get; set; }

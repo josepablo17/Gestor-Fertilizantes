@@ -175,22 +175,6 @@
     "Sql": "DECLARE @Q2 int;\nSET @Cabecera=JSON_MODIFY(@Cabecera,'$.total',180); SET @Cabecera=JSON_MODIFY(@Cabecera,'$.subtotal',180);\nSET @Lineas=JSON_MODIFY(@Lineas,'$[0].precioUnitario',90); SET @Lineas=JSON_MODIFY(@Lineas,'$[0].totalLinea',180);\nEXEC dbo.usp_Proforma_GuardarBorrador @SP1,@DocumentoRecibido,@Importacion,@Cabecera,@Lineas,@Q2 OUTPUT;\nUPDATE dbo.ProformasProveedorDetalle SET EstadoRevision='Revisada' WHERE IdProformaProveedor=@Q2;\nUPDATE dbo.ProformasProveedor SET EstadoConciliacion='Conciliada' WHERE IdProformaProveedor=@Q2;\nEXEC dbo.usp_Proforma_Validar @Q2;\nIF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@Q2 AND VersionRespuesta=2 AND IdProformaAnterior=@Q) THROW 51901,N'Revision sin enlace',1;\nIF (SELECT COUNT(*) FROM dbo.vw_OfertasValidadasVigentes WHERE IdSolicitudCotizacionProveedor=@SP1)<>1 THROW 51901,N'Duplico ofertas vigentes',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.vw_OfertasValidadasVigentes WHERE IdProformaProveedor=@Q2 AND PrecioPorEmpaqueDocumento=90) THROW 51901,N'No eligio revision nueva',1;\nIF (SELECT PrecioUnitario FROM dbo.ProformasProveedorDetalle WHERE IdProformaProveedorDetalle=@QD)<>100 THROW 51901,N'Alteracion del original',1;"
   },
   {
-    "Setup": "INSERT dbo.CompraAutomaticaEquivalencias(IdProveedor,CodigoProveedor,DescripcionProveedor,IdProducto)VALUES(@Proveedor,N'X',N'Prueba',@P);",
-    "Name": "Codigo activo duplicado del mismo proveedor rechazado",
-    "Sql": "INSERT dbo.CompraAutomaticaEquivalencias(IdProveedor,CodigoProveedor,DescripcionProveedor,IdProducto)VALUES(@Proveedor,N' x ',N'Otra',@OtroProducto);",
-    "Errors": [
-      2601,
-      2627
-    ]
-  },
-  {
-    "Name": "Equivalencia con presentacion ajena rechazada",
-    "Sql": "INSERT dbo.CompraAutomaticaEquivalencias(IdProveedor,CodigoProveedor,DescripcionProveedor,IdProducto,IdPresentacionProducto)VALUES(@Proveedor,N'X',N'Prueba',@P,@OtraPresentacion);",
-    "Errors": [
-      547
-    ]
-  },
-  {
     "Name": "Contenido normalizado incoherente rechazado",
     "Sql": "UPDATE dbo.ProformasProveedorDetalle SET ContenidoNormalizadoOriginal=@Normalizada+1 WHERE IdProformaProveedorDetalle=@QD;",
     "Errors": [
@@ -1040,5 +1024,29 @@
     "Setup": "",
     "BeforeEmit": "",
     "UsaPresupuesto": true
+  },
+  {
+    "Name": "Compras: una factura repetida del mismo proveedor se rechaza",
+    "Setup": "DECLARE @LineasFac nvarchar(max)=(SELECT @P AS idProducto,@PP AS idPresentacionProducto,1 AS cantidadComprada,100 AS precioTotal FOR JSON PATH);\nDECLARE @OpFac1 uniqueidentifier=NEWID(),@OpFac2 uniqueidentifier=NEWID();\nEXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac1,N'FAC-REPETIDA';\n",
+    "Sql": "EXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260402',N'CRC',@LineasFac,@OpFac2,N' fac-repetida ';",
+    "Errors": [
+      52009
+    ],
+    "BeforeEmit": ""
+  },
+  {
+    "Name": "Compras: la misma factura de otro proveedor o sin número se acepta",
+    "Setup": "DECLARE @LineasFac nvarchar(max)=(SELECT @P AS idProducto,@PP AS idPresentacionProducto,1 AS cantidadComprada,100 AS precioTotal FOR JSON PATH);\nDECLARE @OpFac1 uniqueidentifier=NEWID(),@OpFac2 uniqueidentifier=NEWID();\n",
+    "Sql": "EXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac1,N'FAC-COMPARTIDA';\nEXEC dbo.usp_Compra_RegistrarDocumento @OtroProveedor,'20260401',N'CRC',@LineasFac,@OpFac2,N'FAC-COMPARTIDA';\nDECLARE @OpFac3 uniqueidentifier=NEWID(),@OpFac4 uniqueidentifier=NEWID();\nEXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac3,NULL;\nEXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac4,NULL;\nIF (SELECT COUNT(*) FROM dbo.ComprasCabecera WHERE IdOperacion IN(@OpFac1,@OpFac2,@OpFac3,@OpFac4))<>4 THROW 51901,N'No registró las cuatro compras',1;",
+    "BeforeEmit": ""
+  },
+  {
+    "Name": "Compras: cambiar la cabecera a una factura ya usada se rechaza",
+    "Setup": "DECLARE @LineasFac nvarchar(max)=(SELECT @P AS idProducto,@PP AS idPresentacionProducto,1 AS cantidadComprada,100 AS precioTotal FOR JSON PATH);\nDECLARE @OpFac1 uniqueidentifier=NEWID(),@OpFac2 uniqueidentifier=NEWID();\nEXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac1,N'FAC-UNO';\nEXEC dbo.usp_Compra_RegistrarDocumento @Proveedor,'20260401',N'CRC',@LineasFac,@OpFac2,N'FAC-DOS';\nDECLARE @CabFac bigint,@VerFac binary(8);\nSELECT @CabFac=IdCompraCabecera,@VerFac=Version FROM dbo.ComprasCabecera WHERE IdOperacion=@OpFac2;\n",
+    "Sql": "EXEC dbo.usp_Compra_ActualizarCabecera @CabFac,@VerFac,@Proveedor,'20260401',N'CRC',N'FAC-UNO';",
+    "Errors": [
+      52009
+    ],
+    "BeforeEmit": ""
   }
 ]
