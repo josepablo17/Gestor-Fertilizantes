@@ -116,7 +116,7 @@ try{
 
     $content=[Net.Http.MultipartFormDataContent]::new()
     try{
-        $response=$client.PostAsync("$address/api/CompraAutomatica/VistaPreviaValidada",$content).GetAwaiter().GetResult()
+        $response=$client.PostAsync("$address/api/solicitudes-cotizacion/1/destinatarios/1/respuestas",$content).GetAwaiter().GetResult()
         if([int]$response.StatusCode -ne 400){throw 'La carga sin PDF no produjo HTTP 400.'}
         $checks.Add([ordered]@{Caso='Formulario sin archivo PDF rechazado';Estado='Aprobado'})
     }finally{$content.Dispose();if($response){$response.Dispose();$response=$null}}

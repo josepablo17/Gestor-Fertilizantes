@@ -118,7 +118,7 @@ function ContenidoDetalle({ datos, elegir, editar, ocupado }) {
           <thead><tr><th>Fecha</th><th>Movimiento</th><th>Rubro</th><th>Aprobado</th><th>Comprometido</th><th>Ejecutado</th><th>Motivo</th></tr></thead>
           <tbody>{movimientos.map((m) => <tr key={m.idMovimientoPresupuesto}>
             <td>{fechaHora(m.fechaRegistro)}</td><td>{tiposMovimiento[m.tipo] ?? m.tipo}
-              {m.idCompra && <> · <Link to={`/compras/editar/${m.idCompra}`}>Compra #{m.idCompra}</Link></>}</td>
+              {m.idCompra && <> · <Link to={`/compras/renglon/${m.idCompra}`}>Compra #{m.idCompra}</Link></>}</td>
             <td>{rubros.get(String(m.idPartidaPresupuesto))}</td>
             <td>{moneda(m.cambioAprobado)}</td><td>{moneda(m.cambioComprometido)}</td><td>{moneda(m.cambioEjecutado)}</td>
             <td>{m.motivo}{m.motivoExceso && <small> · Exceso: {m.motivoExceso}</small>}</td>

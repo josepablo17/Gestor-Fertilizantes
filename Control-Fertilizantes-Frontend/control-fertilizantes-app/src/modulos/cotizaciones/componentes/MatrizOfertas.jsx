@@ -109,7 +109,7 @@ export default function MatrizOfertas({ resultado }) {
                     {linea.ultimaCompra ? (
                       <small className="matriz-ofertas__referencia">
                         Último precio pagado {precioNormalizado(linea.ultimaCompra.precioPorUnidadBase, criterio.moneda, linea.unidadBase)}
-                        <br /><Link to={`/compras/editar/${linea.ultimaCompra.idCompra}`} aria-label={`Ver compra del ${linea.ultimaCompra.fechaCompra}`}>
+                        <br /><Link to={`/compras/renglon/${linea.ultimaCompra.idCompra}`} aria-label={`Ver compra del ${linea.ultimaCompra.fechaCompra}`}>
                           {linea.ultimaCompra.fechaCompra}
                         </Link>{linea.ultimaCompra.nombreProveedor && ` · ${linea.ultimaCompra.nombreProveedor}`}
                       </small>

@@ -5,9 +5,9 @@ import Proveedores from "./paginas/Proveedores";
 import UnidadesMedida from "./paginas/UnidadesMedida";
 import PresentacionesProducto from "./paginas/PresentacionProducto";
 import Compras from "./paginas/Compras";
-import ComprasFormulario from "./paginas/ComprasFormulario"
 import CompraNueva from "./modulos/compras/paginas/CompraNueva";
 import CompraDetalle from "./modulos/compras/paginas/CompraDetalle";
+import RenglonCompraRedireccion from "./modulos/compras/paginas/RenglonCompraRedireccion";
 import CatalogoFormulario from "./paginas/CatalogoFormulario";
 import CatalogoIdentidades from "./paginas/CatalogoIdentidades";
 import Solicitudes from "./modulos/cotizaciones/paginas/Solicitudes";
@@ -51,7 +51,8 @@ function App() {
           <Route path="compras" element={<Compras/>}/>
           <Route path="compras/nuevo" element={<CompraNueva/>}/>
           <Route path="compras/:id" element={<CompraDetalle/>}/>
-          <Route path="compras/editar/:id" element={<ComprasFormulario/>}/>
+          <Route path="compras/renglon/:idCompra" element={<RenglonCompraRedireccion/>}/>
+          <Route path="compras/editar/:idCompra" element={<RenglonCompraRedireccion/>}/>
           <Route path="presupuestos" element={<Presupuestos />} />
           <Route path="presupuestos/:id" element={<PresupuestoDetalle />} />
           <Route path="compras-inteligencia" element={<Navigate to="/compras" replace />} />
