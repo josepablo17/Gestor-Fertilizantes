@@ -12,7 +12,7 @@ El backend debe llamar a los procedimientos con parámetros tipados y `CommandTy
 6. Llamar a `usp_Proforma_GuardarBorrador` con el destinatario de la solicitud, documento, importación opcional, cabecera y líneas. La cabecera y todas sus líneas se guardan juntas. Devuelve el ID mediante parámetro `OUTPUT`. Siempre empieza como borrador con revisión pendiente. No crea compras.
 7. Mostrar el documento y los datos extraídos al usuario. `usp_Proforma_ActualizarCabecera` conserva la conciliación en cambios informativos y vuelve a comprobar los importes modificados con tolerancia 0.01. Requiere motivo al corregir importes o moneda ya conciliados. La captura inicial registra su acción automáticamente. `usp_Proforma_ActualizarLinea` y `usp_Proforma_AgregarLinea` requieren motivo y reinician la conciliación. La actualización de una línea reinicia su revisión. Las modificaciones conservan antes/después, documento y extracción originales.
 8. Confirmar cada renglón con `usp_Proforma_RevisarLinea`, que registra una revisión aunque se omita el motivo y conserva la conciliación. Conciliar la cabecera con `usp_Proforma_Conciliar` y finalizar con `usp_Proforma_Validar`. El motivo es opcional para `Conciliada`, que verifica la igualdad de la cabecera y registra la comprobación. `ConDiferencias` requiere una justificación. La base rechaza validaciones incompletas o vínculos cruzados.
-9. Comparar con `usp_Cotizaciones_CompararSolicitud`, indicando moneda, base del importe de línea y fecha para comprobar vencimiento.
+9. Comparar con `usp_Cotizacion_CompararSolicitud`, indicando moneda, base del importe de línea y fecha para comprobar vencimiento.
 10. Para corregir una respuesta finalizada, usar `usp_Proforma_CrearRevision` o guardar una nueva respuesta con su documento correspondiente. La primera opción clona la interpretación para corregirla sobre la misma evidencia. Ambas crean otra versión pendiente y conservan la anterior. Hasta validar la nueva, la última versión validada sigue disponible para comparar.
 
 Un borrador de solicitud se guarda por reemplazo completo: los IDs de sus líneas y destinatarios pueden cambiar hasta emitir. Tras emitir, usar `usp_Solicitud_CrearRevision` para una nueva versión; no regenerar el PDF de una solicitud existente alterando sus datos.
@@ -34,7 +34,7 @@ Un presupuesto tiene período inclusivo, moneda CRC o USD y una finca opcional. 
 | Ejecutar | `usp_Presupuesto_ImputarCompra` recibe el ID de una compra real y una distribución con `idPartidaPresupuesto`, `monto` y `idCompromisoDetalle` opcional. Cada partida puede figurar una vez. La suma debe coincidir con el importe total de la compra. Una compra que excede el saldo requiere `@MotivoExceso`. |
 | Liberar y corregir | `usp_Compromiso_Finalizar` libera el remanente. Con compras ejecutadas se usa `Cerrado`. `usp_Presupuesto_RevertirCompra` deja una contrapartida y devuelve la reserva consumida cuando el compromiso sigue abierto. |
 | Consultar | `usp_Presupuesto_Listar` devuelve saldos por presupuesto. `usp_Presupuesto_Consultar` devuelve, en orden, cabecera, partidas con saldo, movimientos y compromisos. `usp_Presupuesto_OpcionesImputacion` devuelve primero las partidas aprobadas por fecha y moneda y luego los detalles de compromisos compatibles con la compra. `usp_Presupuesto_ConsultarCompra` devuelve las imputaciones activas de la compra. |
-| Crear compra con imputación | `SP_Compra_Insertar` acepta `@DistribucionPresupuestoJson`, `@IdOperacionPresupuesto`, `@MotivoPresupuesto` y `@MotivoExcesoPresupuesto` opcionales. Cuando se suministra la distribución, la compra y el gasto quedan en una transacción. |
+| Crear compra con imputación | `usp_Compra_Insertar` acepta `@DistribucionPresupuestoJson`, `@IdOperacionPresupuesto`, `@MotivoPresupuesto` y `@MotivoExcesoPresupuesto` opcionales. Cuando se suministra la distribución, la compra y el gasto quedan en una transacción. |
 
 Cada operación presupuestaria recibe un GUID y un motivo. Repetir un GUID produce el error 52009. La escritura es transaccional y el saldo se comprueba dentro del bloqueo presupuestario. Las fechas y monedas deben coincidir con el presupuesto. Los importes JSON aceptan hasta cuatro decimales significativos con punto decimal. El historial registra la cuenta SQL que ejecutó la operación.
 
@@ -160,281 +160,221 @@ La conciliación comprueba exclusivamente `Total = Subtotal - Descuento + IVA + 
 - Productos: `IdProductoBase` obligatorio, `IdMarca` opcional; `CodigoInterno` opcional al crear.
 - Proveedores: datos fiscales tipados y una única identidad externa/fiscal según las restricciones.
 - Presentaciones: contenido positivo y normalización calculada en SQL. Unidades y contenido usados en historia no se reinterpretan.
-- Cabecera de proforma y detalle: los procedimientos antiguos son adaptadores al contrato nuevo, que exige solicitud/destinatario, documento y JSON. No aceptan el guardado fragmentado antiguo como si bastara con producto/proveedor.
-- `SP_CompraAutomatica_BuscarPresentacion`: ahora recibe cantidad decimal y unidad explícitas; el lector o la UI deben resolver el texto antes de llamar.
-- `SP_CompraAutomatica_BuscarEquivalencia`: proveedor obligatorio; nunca mezcla empresas.
-- `SP_CompraAutomatica_BuscarProducto` y proveedor no eligen arbitrariamente un candidato si existen varios. Una búsqueda de productos es propuesta de candidatos, no prueba de equivalencia.
-- `SP_CompraAutomatica_InsertarCompraDesdeProforma` devuelve error deliberadamente. Importar no demuestra que ocurrió una compra.
 - Los análisis históricos de compras siguen siendo independientes del comparador de cotizaciones. Las funciones de comparación de importes requieren moneda explícita. Varias columnas devueltas cambiaron; generar DTOs desde los contratos actuales, no asumir compatibilidad por conservar el nombre del SP.
 
 ## Inventario de firmas instalado
 
 Las firmas siguientes se extraen de la instancia aplicada. La definición completa y los metadatos de parámetros están en `contratos.json`; los valores predeterminados de procedimientos T-SQL se leen de la firma, pues `sys.parameters` no los publica de forma fiable.
 
-### SP_Compra_Actualizar
+### usp_Compra_Actualizar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_Actualizar @IdCompra bigint,@IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL
+CREATE   PROCEDURE dbo.usp_Compra_Actualizar @IdCompra bigint,@IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL
 ```
 
-### SP_Compra_HistorialPorProducto
+### usp_Compra_HistorialPorProducto
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_HistorialPorProducto @IdProducto int,@Moneda nvarchar(10)=NULL
+CREATE   PROCEDURE dbo.usp_Compra_HistorialPorProducto @IdProducto int,@Moneda nvarchar(10)=NULL
 ```
 
-### SP_Compra_Insertar
+### usp_Compra_Insertar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_Insertar @IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL,
+CREATE   PROCEDURE dbo.usp_Compra_Insertar @IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL,
  @DistribucionPresupuestoJson nvarchar(max)=NULL,@IdOperacionPresupuesto uniqueidentifier=NULL,
  @MotivoPresupuesto nvarchar(500)=NULL,@MotivoExcesoPresupuesto nvarchar(500)=NULL,
  @IdCompraCabecera bigint=NULL,@NumeroLinea int=NULL,@IdCompraInsertada bigint=NULL OUTPUT,@DevolverResultado bit=1
 ```
 
-### SP_Compra_Listar
+### usp_Compra_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_Listar @Moneda nvarchar(10)=NULL,@Pagina int=1,@TamanoPagina int=50
+CREATE   PROCEDURE dbo.usp_Compra_Listar @Moneda nvarchar(10)=NULL,@Pagina int=1,@TamanoPagina int=50
 ```
 
-### SP_Compra_ObtenerPorId
+### usp_Compra_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_ObtenerPorId @IdCompra bigint
+CREATE   PROCEDURE dbo.usp_Compra_ObtenerPorId @IdCompra bigint
 ```
 
-### SP_Compra_UltimoPrecio
+### usp_Compra_UltimoPrecio
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Compra_UltimoPrecio @IdProducto int,@IdPresentacionProducto int,@Moneda nvarchar(10)
+CREATE   PROCEDURE dbo.usp_Compra_UltimoPrecio @IdProducto int,@IdPresentacionProducto int,@Moneda nvarchar(10)
 ```
 
-### SP_CompraAutomatica_BuscarEquivalencia
+### usp_PresentacionProducto_Actualizar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_BuscarEquivalencia
- @CodigoProveedor nvarchar(100)=NULL,@DescripcionProveedor nvarchar(300),@IdProveedor int
-```
-
-### SP_CompraAutomatica_BuscarPresentacion
-
-```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_BuscarPresentacion
- @IdProducto int,@Cantidad decimal(18,6),@IdUnidadMedida int
-```
-
-### SP_CompraAutomatica_BuscarProducto
-
-```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_BuscarProducto @Descripcion nvarchar(500)
-```
-
-### SP_CompraAutomatica_BuscarProveedor
-
-```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_BuscarProveedor
- @NombreNegocio nvarchar(200)=NULL,@RazonSocial nvarchar(200)=NULL,
- @IdentificacionFiscal nvarchar(50)=NULL,@PaisIdentificacion char(2)=NULL,@TipoIdentificacion nvarchar(30)=NULL
-```
-
-### SP_CompraAutomatica_InsertarCompraDesdeProforma
-
-```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_InsertarCompraDesdeProforma @IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL
-```
-
-### SP_CompraAutomatica_InsertarEquivalencia
-
-```sql
-CREATE   PROCEDURE dbo.SP_CompraAutomatica_InsertarEquivalencia
- @IdProveedor int,@CodigoProveedor nvarchar(100)=NULL,@DescripcionProveedor nvarchar(300),@IdProducto int,@IdPresentacionProducto int=NULL
-```
-
-### SP_PresentacionesProducto_Actualizar
-
-```sql
-CREATE   PROCEDURE dbo.SP_PresentacionesProducto_Actualizar
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_Actualizar
  @IdPresentacionProducto int,@IdProducto int,@Descripcion nvarchar(150),@Cantidad decimal(18,4),@IdUnidadMedida int,@CantidadNormalizada decimal(18,6)=NULL
 ```
 
-### SP_PresentacionesProducto_Desactivar
+### usp_PresentacionProducto_Desactivar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_PresentacionesProducto_Desactivar
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_Desactivar
  @IdPresentacionProducto int
 ```
 
-### SP_PresentacionesProducto_Insertar
+### usp_PresentacionProducto_Insertar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_PresentacionesProducto_Insertar
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_Insertar
  @IdProducto int,@Descripcion nvarchar(150),@Cantidad decimal(18,4),@IdUnidadMedida int,@CantidadNormalizada decimal(18,6)=NULL
 ```
 
-### SP_PresentacionesProducto_Listar
+### usp_PresentacionProducto_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_PresentacionesProducto_Listar
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_Listar
  @IdProducto int=NULL,@SoloActivos bit=0
 ```
 
-### SP_PresentacionesProducto_ObtenerPorId
+### usp_PresentacionProducto_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_PresentacionesProducto_ObtenerPorId
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_ObtenerPorId
  @IdPresentacionProducto int
 ```
 
-### SP_Producto_Actualizar
+### usp_Producto_Actualizar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Producto_Actualizar
+CREATE   PROCEDURE dbo.usp_Producto_Actualizar
  @IdProducto int,@Nombre nvarchar(150),@IdProductoBase int,@IdMarca int=NULL,@Categoria nvarchar(100)=NULL,@Descripcion nvarchar(250)=NULL,@CodigoInterno nvarchar(40)=NULL
 ```
 
-### SP_Producto_Desactivar
+### usp_Producto_Desactivar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Producto_Desactivar
+CREATE   PROCEDURE dbo.usp_Producto_Desactivar
  @IdProducto int
 ```
 
-### SP_Producto_Insertar
+### usp_Producto_Insertar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Producto_Insertar
+CREATE   PROCEDURE dbo.usp_Producto_Insertar
  @Nombre nvarchar(150),@IdProductoBase int,@IdMarca int=NULL,@Categoria nvarchar(100)=NULL,@Descripcion nvarchar(250)=NULL,@CodigoInterno nvarchar(40)=NULL
 ```
 
-### SP_Producto_Listar
+### usp_Producto_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Producto_Listar
+CREATE   PROCEDURE dbo.usp_Producto_Listar
  @SoloActivos bit=0,@Buscar nvarchar(150)=NULL,@IdProductoBase int=NULL,@IdMarca int=NULL
 ```
 
-### SP_Producto_ObtenerPorId
+### usp_Producto_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Producto_ObtenerPorId
+CREATE   PROCEDURE dbo.usp_Producto_ObtenerPorId
  @IdProducto int
 ```
 
-### SP_Productos_ListarParaDropdown
+### usp_Producto_ListarParaDropdown
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Productos_ListarParaDropdown
+CREATE   PROCEDURE dbo.usp_Producto_ListarParaDropdown
 ```
 
-### SP_ProformaProveedor_Insertar
+### usp_Proforma_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_ProformaProveedor_Insertar
- @IdSolicitudCotizacionProveedor bigint,@IdDocumentoOrigen bigint,@IdImportacionDocumento bigint=NULL,@CabeceraJson nvarchar(max),@LineasJson nvarchar(max),@IdProformaProveedor int OUTPUT
-```
-
-### SP_ProformaProveedor_Listar
-
-```sql
-CREATE   PROCEDURE dbo.SP_ProformaProveedor_Listar
+CREATE   PROCEDURE dbo.usp_Proforma_Listar
  @IdSolicitudCotizacion bigint=NULL,@IdProveedor int=NULL,@Estado varchar(30)=NULL,@Pagina int=1,@TamanoPagina int=50
 ```
 
-### SP_ProformaProveedor_ObtenerPorId
+### usp_Proforma_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_ProformaProveedor_ObtenerPorId
+CREATE   PROCEDURE dbo.usp_Proforma_ObtenerPorId
  @IdProformaProveedor int
 ```
 
-### SP_ProformaProveedorDetalle_Insertar
+### usp_ProformaDetalle_ListarPorProforma
 
 ```sql
-CREATE   PROCEDURE dbo.SP_ProformaProveedorDetalle_Insertar
- @IdProformaProveedor int,@LineaJson nvarchar(max),@Motivo nvarchar(1000),@IdProformaProveedorDetalle int OUTPUT
-```
-
-### SP_ProformaProveedorDetalle_ListarPorProforma
-
-```sql
-CREATE   PROCEDURE dbo.SP_ProformaProveedorDetalle_ListarPorProforma
+CREATE   PROCEDURE dbo.usp_ProformaDetalle_ListarPorProforma
  @IdProformaProveedor int
 ```
 
-### SP_Proveedor_Actualizar
+### usp_Proveedor_Actualizar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Proveedor_Actualizar
+CREATE   PROCEDURE dbo.usp_Proveedor_Actualizar
  @IdProveedor int,@Nombre nvarchar(150),@Contacto nvarchar(150)=NULL,@Telefono nvarchar(50)=NULL,@Correo nvarchar(150)=NULL,@Direccion nvarchar(250)=NULL,@Provincia nvarchar(100)=NULL,@Canton nvarchar(100)=NULL,@Distrito nvarchar(100)=NULL,@FuenteExterna nvarchar(100)=NULL,@IdExterno nvarchar(100)=NULL,@TipoIdentificacion nvarchar(30)=NULL,@IdentificacionFiscal nvarchar(50)=NULL,@PaisIdentificacion char(2)=NULL,@EsProveedorAutorizado bit=0,@FechaUltimaSincronizacion datetime2(7)=NULL
 ```
 
-### SP_Proveedor_Desactivar
+### usp_Proveedor_Desactivar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Proveedor_Desactivar
+CREATE   PROCEDURE dbo.usp_Proveedor_Desactivar
  @IdProveedor int
 ```
 
-### SP_Proveedor_Insertar
+### usp_Proveedor_Insertar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Proveedor_Insertar
+CREATE   PROCEDURE dbo.usp_Proveedor_Insertar
  @Nombre nvarchar(150),@Contacto nvarchar(150)=NULL,@Telefono nvarchar(50)=NULL,@Correo nvarchar(150)=NULL,@Direccion nvarchar(250)=NULL,@Provincia nvarchar(100)=NULL,@Canton nvarchar(100)=NULL,@Distrito nvarchar(100)=NULL,@FuenteExterna nvarchar(100)=NULL,@IdExterno nvarchar(100)=NULL,@TipoIdentificacion nvarchar(30)=NULL,@IdentificacionFiscal nvarchar(50)=NULL,@PaisIdentificacion char(2)=NULL,@EsProveedorAutorizado bit=0,@FechaUltimaSincronizacion datetime2(7)=NULL
 ```
 
-### SP_Proveedor_Listar
+### usp_Proveedor_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Proveedor_Listar
+CREATE   PROCEDURE dbo.usp_Proveedor_Listar
  @SoloActivos bit=0,@Buscar nvarchar(150)=NULL
 ```
 
-### SP_Proveedor_ObtenerPorId
+### usp_Proveedor_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_Proveedor_ObtenerPorId
+CREATE   PROCEDURE dbo.usp_Proveedor_ObtenerPorId
  @IdProveedor int
 ```
 
-### SP_UnidadesMedida_ListarParaDropdown
+### usp_UnidadMedida_ListarParaDropdown
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadesMedida_ListarParaDropdown
+CREATE   PROCEDURE dbo.usp_UnidadMedida_ListarParaDropdown
 ```
 
-### SP_UnidadMedida_Actualizar
+### usp_UnidadMedida_Actualizar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadMedida_Actualizar
+CREATE   PROCEDURE dbo.usp_UnidadMedida_Actualizar
  @IdUnidadMedida int,@Codigo nvarchar(20),@Nombre nvarchar(50),@TipoBase nvarchar(20),@FactorConversion decimal(18,6),@EsUnidadBase bit
 ```
 
-### SP_UnidadMedida_Desactivar
+### usp_UnidadMedida_Desactivar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadMedida_Desactivar
+CREATE   PROCEDURE dbo.usp_UnidadMedida_Desactivar
  @IdUnidadMedida int
 ```
 
-### SP_UnidadMedida_Insertar
+### usp_UnidadMedida_Insertar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadMedida_Insertar
+CREATE   PROCEDURE dbo.usp_UnidadMedida_Insertar
  @Codigo nvarchar(20),@Nombre nvarchar(50),@TipoBase nvarchar(20),@FactorConversion decimal(18,6),@EsUnidadBase bit
 ```
 
-### SP_UnidadMedida_Listar
+### usp_UnidadMedida_Listar
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadMedida_Listar
+CREATE   PROCEDURE dbo.usp_UnidadMedida_Listar
  @SoloActivos bit=0
 ```
 
-### SP_UnidadMedida_ObtenerPorId
+### usp_UnidadMedida_ObtenerPorId
 
 ```sql
-CREATE   PROCEDURE dbo.SP_UnidadMedida_ObtenerPorId
+CREATE   PROCEDURE dbo.usp_UnidadMedida_ObtenerPorId
  @IdUnidadMedida int
 ```
 
@@ -475,10 +415,10 @@ CREATE PROCEDURE dbo.usp_Compra_RegistrarDocumento
  @NumeroFactura nvarchar(100)=NULL,@Observaciones nvarchar(500)=NULL
 ```
 
-### usp_Cotizaciones_CompararSolicitud
+### usp_Cotizacion_CompararSolicitud
 
 ```sql
-CREATE   PROCEDURE dbo.usp_Cotizaciones_CompararSolicitud
+CREATE   PROCEDURE dbo.usp_Cotizacion_CompararSolicitud
  @IdSolicitudCotizacion bigint,@Moneda varchar(10),@BaseTotalLinea varchar(30),@FechaReferencia date,
  @IncluirAlternativas bit=1,@IdSolicitudCotizacionDetalle bigint=NULL,@TipoBase nvarchar(20)=NULL
 ```

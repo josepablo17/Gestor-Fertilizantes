@@ -55,7 +55,7 @@ BEGIN
      SET @Exceso=JSON_VALUE(@Imputacion,'$.motivoExceso');
      IF @Imputacion IS NOT NULL AND @Distribucion IS NULL THROW 52000,N'Falta la distribución presupuestaria del renglón.',1;
      SET @OperacionLinea=CONVERT(uniqueidentifier,SUBSTRING(HASHBYTES('SHA2_256',CONCAT(CONVERT(nvarchar(36),@IdOperacion),N':',@Numero)),1,16));
-     EXEC dbo.SP_Compra_Insertar @Producto,@IdProveedor,@Presentacion,@FechaCompra,@Cantidad,@Precio,@Moneda,@Nota,
+     EXEC dbo.usp_Compra_Insertar @Producto,@IdProveedor,@Presentacion,@FechaCompra,@Cantidad,@Precio,@Moneda,@Nota,
        @Distribucion,@OperacionLinea,@Motivo,@Exceso,@Id,@Numero,@DevolverResultado=0;
      SET @Numero+=1;
    END;

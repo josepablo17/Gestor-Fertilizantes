@@ -23,7 +23,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
             using var conexion = _conexionBD.ObtenerConexion();
 
             var resultado = await conexion.QueryAsync<Compra>(
-                "SP_Compra_Listar",
+                "usp_Compra_Listar",
                 commandType: CommandType.StoredProcedure
             );
 
@@ -38,7 +38,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
             parametros.Add("@IdCompra", idCompra);
 
             var resultado = await conexion.QueryFirstOrDefaultAsync<Compra>(
-                "SP_Compra_ObtenerPorId",
+                "usp_Compra_ObtenerPorId",
                 parametros,
                 commandType: CommandType.StoredProcedure
             );
@@ -70,7 +70,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
 
             try
             {
-                return await conexion.ExecuteScalarAsync<int>("SP_Compra_Insertar", parametros,
+                return await conexion.ExecuteScalarAsync<int>("usp_Compra_Insertar", parametros,
                     commandType: CommandType.StoredProcedure);
             }
             catch (SqlException error) when (imputacion is not null && ErroresPresupuestoSql.EsErrorConocido(error))
@@ -96,7 +96,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
 
             try
             {
-                var filasAfectadas = await conexion.QueryFirstAsync<int>("SP_Compra_Actualizar", parametros,
+                var filasAfectadas = await conexion.QueryFirstAsync<int>("usp_Compra_Actualizar", parametros,
                     commandType: CommandType.StoredProcedure);
                 return filasAfectadas > 0;
             }
@@ -114,7 +114,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
             parametros.Add("@IdProducto", idProducto);
 
             var resultado = await conexion.QueryAsync<Compra>(
-                "SP_Compra_HistorialPorProducto",
+                "usp_Compra_HistorialPorProducto",
                 parametros,
                 commandType: CommandType.StoredProcedure
             );
@@ -135,7 +135,7 @@ namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorio
             parametros.Add("@IdCompraLimite", idCompraLimite);
 
             return await conexion.QueryFirstOrDefaultAsync<Compra>(new CommandDefinition(
-                "SP_Compra_UltimoPrecio", parametros, commandType: CommandType.StoredProcedure, cancellationToken: cancelacion));
+                "usp_Compra_UltimoPrecio", parametros, commandType: CommandType.StoredProcedure, cancellationToken: cancelacion));
         }
     }
 }

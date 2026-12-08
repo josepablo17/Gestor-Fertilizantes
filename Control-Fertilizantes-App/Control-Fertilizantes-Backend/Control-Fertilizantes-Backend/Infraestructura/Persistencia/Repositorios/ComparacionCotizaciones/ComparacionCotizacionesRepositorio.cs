@@ -21,7 +21,7 @@ public sealed class ComparacionCotizacionesRepositorio(IConexionBD conexionBD) :
         parametros.Add("@IncluirReferenciaCompra", true, DbType.Boolean);
 
         using var conexion = conexionBD.ObtenerConexion();
-        var comando = new CommandDefinition("dbo.usp_Cotizaciones_CompararSolicitud", parametros,
+        var comando = new CommandDefinition("dbo.usp_Cotizacion_CompararSolicitud", parametros,
             commandType: CommandType.StoredProcedure, cancellationToken: cancelacion);
         using var resultados = await conexion.QueryMultipleAsync(comando);
         var ofertas = (await resultados.ReadAsync<ComparacionFila>()).AsList();

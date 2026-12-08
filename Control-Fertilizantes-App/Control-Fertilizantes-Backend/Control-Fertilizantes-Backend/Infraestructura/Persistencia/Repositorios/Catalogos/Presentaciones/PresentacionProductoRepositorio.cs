@@ -15,7 +15,7 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
         var parametros = new DynamicParameters();
         parametros.Add("@SoloActivos", soloActivos, DbType.Boolean);
         parametros.Add("@IdProducto", idProducto, DbType.Int32);
-        return await conexion.QueryAsync<PresentacionProducto>("dbo.SP_PresentacionesProducto_Listar", parametros, commandType: CommandType.StoredProcedure);
+        return await conexion.QueryAsync<PresentacionProducto>("dbo.usp_PresentacionProducto_Listar", parametros, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<PresentacionProducto?> ObtenerPorIdAsync(int id)
@@ -23,13 +23,13 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdPresentacionProducto", id, DbType.Int32);
-        return await conexion.QuerySingleOrDefaultAsync<PresentacionProducto>("dbo.SP_PresentacionesProducto_ObtenerPorId", parametros, commandType: CommandType.StoredProcedure);
+        return await conexion.QuerySingleOrDefaultAsync<PresentacionProducto>("dbo.usp_PresentacionProducto_ObtenerPorId", parametros, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<int> InsertarAsync(PresentacionProductoGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
-        return await conexion.QuerySingleAsync<int>("dbo.SP_PresentacionesProducto_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
+        return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
     public async Task<bool> ActualizarAsync(PresentacionProductoGuardar datos)
@@ -37,7 +37,7 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdPresentacionProducto", datos.IdPresentacionProducto, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.SP_PresentacionesProducto_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
     }
 
     public async Task<bool> DesactivarAsync(int id)
@@ -46,7 +46,7 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
         var parametros = new DynamicParameters();
         parametros.Add("@IdPresentacionProducto", id, DbType.Int32);
 
-        return await conexion.QuerySingleAsync<int>("dbo.SP_PresentacionesProducto_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
     }
 
     private static DynamicParameters Parametros(PresentacionProductoGuardar datos)
@@ -62,12 +62,12 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
     public async Task<IEnumerable<ProductoDropdownDTO>> ListarProductosParaDropdownAsync()
     {
         using var conexion = conexionBD.ObtenerConexion();
-        return await conexion.QueryAsync<ProductoDropdownDTO>("dbo.SP_Productos_ListarParaDropdown", commandType: CommandType.StoredProcedure);
+        return await conexion.QueryAsync<ProductoDropdownDTO>("dbo.usp_Producto_ListarParaDropdown", commandType: CommandType.StoredProcedure);
     }
 
     public async Task<IEnumerable<UnidadMedidaDropdownDTO>> ListarUnidadesMedidaParaDropdownAsync()
     {
         using var conexion = conexionBD.ObtenerConexion();
-        return await conexion.QueryAsync<UnidadMedidaDropdownDTO>("dbo.SP_UnidadesMedida_ListarParaDropdown", commandType: CommandType.StoredProcedure);
+        return await conexion.QueryAsync<UnidadMedidaDropdownDTO>("dbo.usp_UnidadMedida_ListarParaDropdown", commandType: CommandType.StoredProcedure);
     }
 }

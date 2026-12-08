@@ -15,7 +15,7 @@ BEGIN
    THROW 52004,N'El renglón no pertenece a esta compra.',1;
  IF @Version IS NULL OR NOT EXISTS(SELECT 1 FROM dbo.ComprasCabecera WHERE IdCompraCabecera=@IdCompraCabecera AND Version=@Version)
    THROW 52009,N'La compra cambió. Recargue la página antes de guardar.',1;
- EXEC dbo.SP_Compra_Actualizar @IdCompra,@IdProducto,@Proveedor,@IdPresentacionProducto,@Fecha,@CantidadComprada,@PrecioTotal,@Moneda,@Observaciones;
+ EXEC dbo.usp_Compra_Actualizar @IdCompra,@IdProducto,@Proveedor,@IdPresentacionProducto,@Fecha,@CantidadComprada,@PrecioTotal,@Moneda,@Observaciones;
  IF @TranInicial=0 COMMIT;
  END TRY BEGIN CATCH
  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;

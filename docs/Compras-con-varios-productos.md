@@ -11,7 +11,7 @@ El listado muestra una fila por compra y busca por número, proveedor, factura o
 - `ComprasCabecera` guarda proveedor, fecha, moneda, factura, observaciones, control de operación y versión.
 - `Compras` conserva los identificadores existentes y representa los renglones. Se añaden `IdCompraCabecera` y `NumeroLinea`, su llave foránea y un índice único por cabecera/renglón. Así se conservan las relaciones presupuestarias y las referencias históricas de precios.
 - El postdespliegue crea una cabecera individual por registro antiguo, sin intentar deducir facturas por fecha o proveedor. La migración puede reaplicarse y conserva los importes y los identificadores originales. Los enlaces históricos de edición siguen funcionando y enlazan a la compra completa.
-- `SP_Compra_Insertar` continúa disponible para consumidores antiguos y crea una cabecera de un renglón. Los cambios de datos comunes de una compra con varios renglones se realizan mediante su cabecera completa.
+- `usp_Compra_Insertar` continúa disponible para consumidores antiguos y crea una cabecera de un renglón. Los cambios de datos comunes de una compra con varios renglones se realizan mediante su cabecera completa.
 
 ## API
 
