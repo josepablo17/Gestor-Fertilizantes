@@ -10,7 +10,7 @@ CREATE TABLE dbo.MovimientosPresupuesto
     IdCompromisoDetalle bigint NULL,
     IdCompra bigint NULL,
     IdMovimientoRevertido bigint NULL,
-    MotivoExceso nvarchar(500) NULL,
+    MotivoExceso nvarchar(1000) NULL,
     CONSTRAINT CK_MovimientosPresupuesto_Importes CHECK
     (
         (Tipo = 'Aprobacion' AND CambioAprobado > 0 AND CambioComprometido = 0 AND CambioEjecutado = 0

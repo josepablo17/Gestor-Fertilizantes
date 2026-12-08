@@ -6,7 +6,7 @@ public class OperacionPresupuestoDTO
 {
     public Guid IdOperacion { get; init; }
 
-    [Required, StringLength(500)]
+    [Required, StringLength(1000)]
     public string Motivo { get; init; } = string.Empty;
 }
 
@@ -31,7 +31,7 @@ public sealed class CrearPresupuestoDTO : OperacionPresupuestoDTO
     public DateOnly FechaInicio { get; init; }
     public DateOnly FechaFin { get; init; }
 
-    [Required, RegularExpression("CRC|USD")]
+    [Required, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")]
     public string Moneda { get; init; } = string.Empty;
 
     public int? IdFinca { get; init; }
@@ -49,7 +49,7 @@ public sealed class RegistrarCompromisoDTO : OperacionPresupuestoDTO
 {
     public DateOnly FechaCompromiso { get; init; }
 
-    [Required, RegularExpression("CRC|USD")]
+    [Required, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")]
     public string Moneda { get; init; } = string.Empty;
 
     public long? IdSolicitudCotizacion { get; init; }
@@ -66,7 +66,7 @@ public sealed class FinalizarCompromisoDTO : OperacionPresupuestoDTO
 
 public sealed class ImputacionCompraDTO : OperacionPresupuestoDTO
 {
-    [StringLength(500)]
+    [StringLength(1000)]
     public string? MotivoExceso { get; init; }
 
     [Required, MinLength(1), MaxLength(100)]

@@ -1,5 +1,5 @@
 CREATE PROCEDURE dbo.usp_Presupuesto_RegistrarOperacion
-    @IdOperacion uniqueidentifier, @Tipo varchar(24), @Motivo nvarchar(500)
+    @IdOperacion uniqueidentifier, @Tipo varchar(24), @Motivo nvarchar(1000)
 AS
 BEGIN
     SET NOCOUNT ON;

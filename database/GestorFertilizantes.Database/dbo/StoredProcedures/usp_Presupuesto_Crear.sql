@@ -1,6 +1,6 @@
 CREATE PROCEDURE dbo.usp_Presupuesto_Crear @Nombre nvarchar(150), @FechaInicio date, @FechaFin date,
     @Moneda nvarchar(10), @PartidasJson nvarchar(max), @IdOperacion uniqueidentifier,
-    @Motivo nvarchar(500), @IdPresupuesto bigint OUTPUT, @IdFinca int = NULL
+    @Motivo nvarchar(1000), @IdPresupuesto bigint OUTPUT, @IdFinca int = NULL
 AS
 BEGIN
     SET NOCOUNT ON;

@@ -1,6 +1,5 @@
 using System.Net;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using Control_Fertilizantes_Backend.Comun.Errores;
 using Control_Fertilizantes_Backend.Comun.Paginacion;
 using Control_Fertilizantes_Backend.Comun.Validacion;
@@ -131,8 +130,6 @@ public sealed class RespuestaCotizacionServicio(
         var c = entrada.Cabecera;
         ValidacionCatalogo.Validar(c);
         if (c.FechaVencimiento < c.FechaProforma) throw new ReglaNegocio("El vencimiento no puede ser anterior a la fecha de la proforma.");
-        if (c.Moneda is not null && !Regex.IsMatch(c.Moneda, @"\A[A-Z]{3}\z"))
-            throw new ReglaNegocio("Indique una moneda de tres letras mayúsculas.");
         ValidarObjeto(c.DatosProveedorOriginal);
         ValidarObjeto(c.DatosClienteOriginal);
         var datos = new CabeceraGuardarRespuesta

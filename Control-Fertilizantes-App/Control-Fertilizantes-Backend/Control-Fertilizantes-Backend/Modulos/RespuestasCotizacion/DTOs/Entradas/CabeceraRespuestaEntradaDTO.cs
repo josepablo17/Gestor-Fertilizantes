@@ -13,7 +13,7 @@ public sealed class CabeceraRespuestaEntradaDTO
     public DateOnly? FechaVencimiento { get; init; }
     [Range(0, int.MaxValue, ErrorMessage = "Los días de crédito no pueden ser negativos.")] public int? DiasCredito { get; init; }
     [StringLength(50, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? TipoDocumento { get; init; }
-    [StringLength(3, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? Moneda { get; init; }
+    [RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")] public string? Moneda { get; init; }
     [StringLength(200, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? NombreProveedorPdf { get; init; }
     [StringLength(250, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? NombreNegocio { get; init; }
     [StringLength(250, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? RazonSocial { get; init; }

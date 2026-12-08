@@ -79,8 +79,8 @@ public static class PreparadorBorradorRespuesta
             Aviso("FechaInconsistente", "El vencimiento es anterior a la fecha de la proforma.", "cabecera_fechaVencimiento");
         }
         var moneda = Texto("cabecera_moneda", 3);
-        if (moneda is not null && (calcular ? moneda is not ("CRC" or "USD") : !Regex.IsMatch(moneda, @"\A[A-Z]{3}\z")))
-            Aviso("MonedaInvalida", calcular ? "Seleccione CRC o USD." : "Indique una moneda de tres letras mayúsculas.", "cabecera_moneda");
+        if (moneda is not null && moneda is not ("CRC" or "USD"))
+            Aviso("MonedaInvalida", "Seleccione CRC o USD.", "cabecera_moneda");
         else cabecera.Moneda = moneda;
         cabecera.Subtotal = calcular ? null : Numero("cabecera_subtotal", 18, 4);
         cabecera.Descuento = Numero("cabecera_descuento", 18, 4);

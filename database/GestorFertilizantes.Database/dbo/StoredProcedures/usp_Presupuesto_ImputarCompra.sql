@@ -1,5 +1,5 @@
 CREATE PROCEDURE dbo.usp_Presupuesto_ImputarCompra @IdCompra bigint, @DistribucionJson nvarchar(max),
-    @IdOperacion uniqueidentifier, @Motivo nvarchar(500), @MotivoExceso nvarchar(500) = NULL
+    @IdOperacion uniqueidentifier, @Motivo nvarchar(1000), @MotivoExceso nvarchar(1000) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;

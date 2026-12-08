@@ -21,9 +21,9 @@ export function CamposImputacion({ compra, datos, cambiar, ocupado }) {
     <DistribucionPresupuesto filas={datos.filas} cambiar={asignar("filas")} fecha={fechaCorta(fechaCompra)}
       moneda={moneda} idProducto={idProducto} idPresentacionProducto={idPresentacionProducto} idProveedor={idProveedor} ocupado={ocupado} />
     <div className="form-row form-row--3">
-      <Campo etiqueta="Motivo de la imputación" valor={datos.motivo} cambiar={asignar("motivo")} maxLength={500} required disabled={ocupado} />
+      <Campo etiqueta="Motivo de la imputación" valor={datos.motivo} cambiar={asignar("motivo")} maxLength={1000} required disabled={ocupado} />
       <Campo etiqueta="Justificación del exceso (si aplica)" valor={datos.motivoExceso}
-        cambiar={asignar("motivoExceso")} maxLength={500} disabled={ocupado} />
+        cambiar={asignar("motivoExceso")} maxLength={1000} disabled={ocupado} />
     </div>
   </>;
 }
@@ -59,7 +59,7 @@ export default function ImputacionCompra({ compra }) {
                 estado.recargar();
               }, "Distribución revertida.");
             }}>
-              <Campo etiqueta="Motivo de la reversión" valor={reversion} cambiar={setReversion} maxLength={500} required disabled={operacion.ocupado} />
+              <Campo etiqueta="Motivo de la reversión" valor={reversion} cambiar={setReversion} maxLength={1000} required disabled={operacion.ocupado} />
               <div className="form-actions">
                 <button type="button" className="btn btn--secondary" disabled={operacion.ocupado} onClick={() => setReversion(null)}>Cancelar</button>
                 <button className="btn btn--primary" disabled={operacion.ocupado}>Confirmar reversión</button>

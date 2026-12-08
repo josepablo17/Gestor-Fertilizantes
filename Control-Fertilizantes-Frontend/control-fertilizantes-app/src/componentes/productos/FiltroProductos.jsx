@@ -11,7 +11,7 @@ function FiltrosProductos({
   return (
     <div className="toolbar">
       <div className="toolbar__search">
-        <input
+        <input maxLength={150}
           type="text"
           placeholder="Buscar por nombre, categoría, marca o descripción..."
           value={busqueda}

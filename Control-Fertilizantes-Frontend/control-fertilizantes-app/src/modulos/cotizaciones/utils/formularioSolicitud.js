@@ -3,8 +3,8 @@ import { numeroEditable } from "../../../utils/numeros.js";
 
 export const camposCliente = [
   ["nombre", "Nombre del cliente", 150],
-  ["identificacion", "Identificación", 100],
-  ["direccion", "Dirección", 500],
+  ["identificacion", "Identificación", 50],
+  ["direccion", "Dirección", 250],
   ["telefono", "Teléfono", 50, "tel"],
   ["correo", "Correo", 150, "email"],
 ];

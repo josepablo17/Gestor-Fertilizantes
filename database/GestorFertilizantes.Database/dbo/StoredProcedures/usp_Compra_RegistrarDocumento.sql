@@ -45,7 +45,7 @@ BEGIN
    VALUES(@IdProveedor,@FechaCompra,@Moneda,@NumeroFactura,@Observaciones,@IdOperacion,@Huella);
    SET @Id=CONVERT(bigint,SCOPE_IDENTITY());
    DECLARE @Numero int=1,@Producto int,@Presentacion int,@Cantidad decimal(18,4),@Precio decimal(18,4),
-     @Nota nvarchar(500),@Imputacion nvarchar(max),@Distribucion nvarchar(max),@Motivo nvarchar(500),@Exceso nvarchar(500),@OperacionLinea uniqueidentifier;
+     @Nota nvarchar(500),@Imputacion nvarchar(max),@Distribucion nvarchar(max),@Motivo nvarchar(1000),@Exceso nvarchar(1000),@OperacionLinea uniqueidentifier;
    WHILE @Numero<=(SELECT COUNT(*) FROM @Lineas)
    BEGIN
      SELECT @Producto=IdProducto,@Presentacion=IdPresentacionProducto,@Cantidad=Cantidad,@Precio=Precio,

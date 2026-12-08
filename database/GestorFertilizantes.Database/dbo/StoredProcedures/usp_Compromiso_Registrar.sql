@@ -1,5 +1,5 @@
 CREATE PROCEDURE dbo.usp_Compromiso_Registrar @FechaCompromiso date, @Moneda nvarchar(10), @DistribucionJson nvarchar(max),
-    @IdOperacion uniqueidentifier, @Motivo nvarchar(500), @IdCompromisoCompra bigint OUTPUT, @IdSolicitudCotizacion bigint = NULL
+    @IdOperacion uniqueidentifier, @Motivo nvarchar(1000), @IdCompromisoCompra bigint OUTPUT, @IdSolicitudCotizacion bigint = NULL
 AS
 BEGIN
     SET NOCOUNT ON;

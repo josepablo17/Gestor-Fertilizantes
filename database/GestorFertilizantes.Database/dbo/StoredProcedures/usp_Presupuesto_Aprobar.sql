@@ -1,4 +1,4 @@
-CREATE PROCEDURE dbo.usp_Presupuesto_Aprobar @IdPresupuesto bigint, @IdOperacion uniqueidentifier, @Motivo nvarchar(500)
+CREATE PROCEDURE dbo.usp_Presupuesto_Aprobar @IdPresupuesto bigint, @IdOperacion uniqueidentifier, @Motivo nvarchar(1000)
 AS
 BEGIN
     SET NOCOUNT ON;

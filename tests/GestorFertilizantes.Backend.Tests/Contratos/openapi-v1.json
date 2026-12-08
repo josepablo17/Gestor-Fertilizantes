@@ -25,7 +25,7 @@
             "in": "query",
             "required": true,
             "schema": {
-              "pattern": "^[A-Z]{3}$",
+              "pattern": "^(CRC|USD)$",
               "type": "string"
             }
           },
@@ -4093,7 +4093,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
@@ -4258,8 +4258,7 @@
             "nullable": true
           },
           "moneda": {
-            "maxLength": 3,
-            "minLength": 0,
+            "pattern": "^(CRC|USD)$",
             "type": "string",
             "nullable": true
           },
@@ -4459,13 +4458,13 @@
             "type": "string"
           },
           "identificacion": {
-            "maxLength": 100,
+            "maxLength": 50,
             "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "direccion": {
-            "maxLength": 500,
+            "maxLength": 250,
             "minLength": 0,
             "type": "string",
             "nullable": true
@@ -4575,8 +4574,8 @@
             "format": "double"
           },
           "moneda": {
-            "maxLength": 10,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "observaciones": {
@@ -4607,7 +4606,7 @@
           },
           "moneda": {
             "minLength": 1,
-            "pattern": "CRC|USD",
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "numeroFactura": {
@@ -4669,8 +4668,8 @@
             "format": "double"
           },
           "moneda": {
-            "maxLength": 10,
-            "minLength": 0,
+            "minLength": 1,
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "observaciones": {
@@ -4704,7 +4703,7 @@
           },
           "moneda": {
             "minLength": 1,
-            "pattern": "CRC|USD",
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "numeroFactura": {
@@ -5106,7 +5105,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
@@ -5125,7 +5124,7 @@
           },
           "moneda": {
             "minLength": 1,
-            "pattern": "CRC|USD",
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "idFinca": {
@@ -5317,7 +5316,7 @@
           },
           "moneda": {
             "minLength": 1,
-            "pattern": "CRC|USD",
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "partidas": {
@@ -5344,7 +5343,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
@@ -5371,7 +5370,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
@@ -5503,12 +5502,12 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
           "motivoExceso": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string",
             "nullable": true
@@ -6282,7 +6281,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           }
@@ -7497,7 +7496,7 @@
             "format": "uuid"
           },
           "motivo": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string"
           },
@@ -7507,7 +7506,7 @@
           },
           "moneda": {
             "minLength": 1,
-            "pattern": "CRC|USD",
+            "pattern": "^(CRC|USD)$",
             "type": "string"
           },
           "idSolicitudCotizacion": {
