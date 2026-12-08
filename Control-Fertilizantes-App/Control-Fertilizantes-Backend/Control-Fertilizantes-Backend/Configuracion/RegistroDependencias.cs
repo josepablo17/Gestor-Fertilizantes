@@ -13,7 +13,6 @@ using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Ca
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Compras;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Presupuestos;
 using Control_Fertilizantes_Backend.Modulos.Presupuestos.Contratos;
-using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Importaciones;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Proformas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Servicios;
@@ -25,10 +24,6 @@ using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Servicios;
 using Control_Fertilizantes_Backend.Modulos.Compras.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Compras.Servicios;
-using Control_Fertilizantes_Backend.Modulos.Importaciones.Contratos;
-using Control_Fertilizantes_Backend.Modulos.Importaciones.Servicios;
-using Control_Fertilizantes_Backend.Modulos.Proformas.Contratos;
-using Control_Fertilizantes_Backend.Modulos.Proformas.Servicios;
 using Microsoft.Extensions.Options;
 using Control_Fertilizantes_Backend.Infraestructura.Archivos;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Solicitudes;
@@ -54,8 +49,6 @@ public static class RegistroDependencias
         servicios.AddScoped<IConexionBD, ConexionBD>();
         AgregarCatalogos(servicios);
         AgregarCompras(servicios);
-        AgregarImportaciones(servicios);
-        AgregarProformas(servicios);
         servicios.AddSingleton(TimeProvider.System);
         servicios.AddOptions<OpcionesDocumentos>().BindConfiguration("Documentos")
             .Validate(x => !string.IsNullOrWhiteSpace(x.RutaRaiz), "La carpeta de documentos debe estar configurada.").ValidateOnStart();
@@ -94,18 +87,5 @@ public static class RegistroDependencias
         servicios.AddScoped<ICompraRepositorio, CompraRepositorio>();
         servicios.AddScoped<ICompraServicio, CompraServicio>();
         servicios.AddScoped<IPresupuestoRepositorio, PresupuestoRepositorio>();
-    }
-
-    private static void AgregarImportaciones(IServiceCollection servicios)
-    {
-        servicios.AddScoped<IProformaPdfServicio, ProformaPdfServicio>();
-        servicios.AddScoped<ICompraAutomaticaRepositorio, CompraAutomaticaRepositorio>();
-        servicios.AddScoped<ICompraAutomaticaServicio, CompraAutomaticaServicio>();
-    }
-
-    private static void AgregarProformas(IServiceCollection servicios)
-    {
-        servicios.AddScoped<IProformaProveedorRepositorio, ProformaProveedorRepositorio>();
-        servicios.AddScoped<IProformaProveedorServicio, ProformaProveedorServicio>();
     }
 }
