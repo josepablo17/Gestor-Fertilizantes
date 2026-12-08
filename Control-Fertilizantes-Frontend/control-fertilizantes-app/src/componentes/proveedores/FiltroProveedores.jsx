@@ -8,7 +8,7 @@ function FiltroProveedores({
     return (
         <div className="toolbar">
             <div className="toolbar__search">
-                <input
+                <input maxLength={150}
                     id="busquedaProveedor"
                     className="input"
                     type="text"

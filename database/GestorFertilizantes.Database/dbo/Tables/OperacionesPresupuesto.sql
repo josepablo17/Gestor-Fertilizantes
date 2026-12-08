@@ -2,7 +2,7 @@ CREATE TABLE dbo.OperacionesPresupuesto
 (
     IdOperacion uniqueidentifier NOT NULL CONSTRAINT PK_OperacionesPresupuesto PRIMARY KEY,
     Tipo varchar(24) NOT NULL,
-    Motivo nvarchar(500) NOT NULL,
+    Motivo nvarchar(1000) NOT NULL,
     UsuarioSql sysname NOT NULL CONSTRAINT DF_OperacionesPresupuesto_Usuario DEFAULT (ORIGINAL_LOGIN()),
     FechaRegistro datetime2(3) NOT NULL CONSTRAINT DF_OperacionesPresupuesto_Fecha DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT CK_OperacionesPresupuesto_Tipo CHECK

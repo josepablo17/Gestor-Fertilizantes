@@ -48,7 +48,7 @@ export default function FormularioPresupuesto({ catalogos, borrador, alGuardar, 
           <Campo etiqueta="Moneda" valor={datos.moneda} cambiar={asignar("moneda")} opciones={monedas} required />
           <Campo etiqueta="Fecha de inicio" valor={datos.fechaInicio} cambiar={asignar("fechaInicio")} type="date" required />
           <Campo etiqueta="Fecha de fin" valor={datos.fechaFin} cambiar={asignar("fechaFin")} type="date" min={datos.fechaInicio} required />
-          {!p && <Campo etiqueta="Motivo de creación" valor={datos.motivo} cambiar={asignar("motivo")} maxLength={500} required />}
+          {!p && <Campo etiqueta="Motivo de creación" valor={datos.motivo} cambiar={asignar("motivo")} maxLength={1000} required />}
         </div>
         {partidas.map((fila, i) => <div className="form-row form-row--3" key={fila.clave}>
           <Campo etiqueta={`Rubro ${i + 1}`} valor={fila.idRubroPresupuesto} cambiar={asignarPartida(fila.clave, "idRubroPresupuesto")} required

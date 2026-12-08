@@ -5,6 +5,7 @@ import {
   camposCabecera, camposParte, confirmarNombresCabecera, cuerpoCabecera, partesCabecera,
   camposPendientesCabecera, requiereMotivoCabecera, valoresCabecera,
 } from "../utils/formularioRespuesta.js";
+import { monedas } from "../../presupuestos/utils/presupuesto.js";
 
 const identificacion = ["numeroProforma", "fechaProforma", "fechaVencimiento", "moneda"];
 const importes = ["subtotal", "total"];
@@ -24,8 +25,6 @@ export default function EditorCabecera({ cabecera, respuesta, solicitud, guardar
   const proveedor = respuesta.nombreProveedor;
   const faltanNombres = !String(valores.datosClienteOriginal.nombre ?? "").trim() ||
     !String(valores.datosProveedorOriginal.nombre ?? "").trim();
-  const monedas = [...new Set(["CRC", "USD", valores.moneda].filter(Boolean))]
-    .map((value) => ({ value, label: value === "CRC" ? "Colón costarricense (CRC)" : value === "USD" ? "Dólar estadounidense (USD)" : value }));
 
   function renderizarCampos(nombres) {
     return nombres.map((nombre) => {

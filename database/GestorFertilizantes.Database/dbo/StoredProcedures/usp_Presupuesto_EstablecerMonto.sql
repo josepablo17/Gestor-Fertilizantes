@@ -1,6 +1,6 @@
 CREATE PROCEDURE dbo.usp_Presupuesto_EstablecerMonto
  @IdPartidaPresupuesto bigint,@NuevoMonto decimal(18,4),@MontoAprobadoEsperado decimal(28,4),
- @IdOperacion uniqueidentifier,@Motivo nvarchar(500)
+ @IdOperacion uniqueidentifier,@Motivo nvarchar(1000)
 AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT ON;

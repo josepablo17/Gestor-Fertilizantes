@@ -1,5 +1,5 @@
 CREATE PROCEDURE dbo.usp_Compromiso_Finalizar @IdCompromisoCompra bigint, @Estado varchar(12),
-    @IdOperacion uniqueidentifier, @Motivo nvarchar(500)
+    @IdOperacion uniqueidentifier, @Motivo nvarchar(1000)
 AS
 BEGIN
     SET NOCOUNT ON;

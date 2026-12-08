@@ -147,7 +147,7 @@ function FormularioMovimiento({ accion, aplicar, cancelar, ocupado }) {
       <div className="form-row form-row--3">
         {finalizacion && <Campo etiqueta="Estado final" valor={estado} cambiar={setEstado} required
           opciones={[{ value: "Cerrado", label: "Cerrar" }, { value: "Cancelado", label: "Cancelar compromiso" }]} />}
-        <Campo etiqueta="Motivo de la operación" valor={motivo} cambiar={setMotivo} textoLargo maxLength={500} required />
+        <Campo etiqueta="Motivo de la operación" valor={motivo} cambiar={setMotivo} textoLargo maxLength={1000} required />
       </div>
       <div className="form-actions">
         <button type="button" className="btn btn--secondary" disabled={ocupado} onClick={cancelar}>Volver</button>

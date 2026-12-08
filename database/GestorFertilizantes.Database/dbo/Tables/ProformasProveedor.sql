@@ -41,7 +41,7 @@ CREATE TABLE [dbo].[ProformasProveedor] (
     CONSTRAINT [CK_Proformas_ConciliacionMotivo] CHECK ([EstadoConciliacion]<>'ConDiferencias' OR [JustificacionConciliacion] IS NOT NULL AND len(ltrim(rtrim([JustificacionConciliacion])))>(0)),
     CONSTRAINT [CK_Proformas_Estado] CHECK ([Estado]='Reemplazada' OR [Estado]='Cancelada' OR [Estado]='Validada' OR [Estado]='EnRevision' OR [Estado]='Borrador'),
     CONSTRAINT [CK_Proformas_Importacion] CHECK ([IdImportacionDocumento] IS NULL OR [IdDocumentoOrigen] IS NOT NULL),
-    CONSTRAINT [CK_Proformas_Moneda] CHECK ([Moneda] IS NULL OR len([Moneda])=(3) AND NOT ([Moneda]) collate Latin1_General_100_BIN2 like '%[^A-Z]%'),
+    CONSTRAINT [CK_Proformas_Moneda] CHECK ([Moneda] IS NULL OR (([Moneda]) collate Latin1_General_100_BIN2='USD' OR ([Moneda]) collate Latin1_General_100_BIN2='CRC')),
     CONSTRAINT [CK_Proformas_Montos] CHECK (([Subtotal] IS NULL OR [Subtotal]>=(0)) AND ([Descuento] IS NULL OR [Descuento]>=(0)) AND ([IVA] IS NULL OR [IVA]>=(0)) AND ([Total] IS NULL OR [Total]>=(0)) AND ([OtrosCargos] IS NULL OR [OtrosCargos]>=(0))),
     CONSTRAINT [CK_Proformas_Numero] CHECK ([NumeroProforma] IS NULL OR len(ltrim(rtrim([NumeroProforma])))>(0)),
     CONSTRAINT [CK_Proformas_ProveedorJson] CHECK ([DatosProveedorOriginalJson] IS NULL OR isjson([DatosProveedorOriginalJson])=(1)),

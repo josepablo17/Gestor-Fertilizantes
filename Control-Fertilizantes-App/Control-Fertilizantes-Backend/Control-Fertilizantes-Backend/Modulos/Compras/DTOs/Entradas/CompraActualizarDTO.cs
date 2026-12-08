@@ -26,7 +26,7 @@ namespace Control_Fertilizantes_Backend.Modulos.Compras.DTOs.Entradas
         public decimal PrecioTotal { get; set; }
 
         [Required(ErrorMessage = "La moneda es obligatoria.")]
-        [StringLength(10, ErrorMessage = "La moneda no puede superar los 10 caracteres.")]
+        [RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")]
         public string Moneda { get; set; } = string.Empty;
 
         [StringLength(500, ErrorMessage = "Las observaciones no pueden superar los 500 caracteres.")]

@@ -359,7 +359,7 @@ try {
   await visible("Sin respuesta validada");
   const tablaAjustes = tarjeta("Ajustes globales por proforma");
   assert.equal(await tablaAjustes.locator("tbody tr").count(), 1);
-  await campo("Moneda de comparación").fill("USD");
+  await campo("Moneda de comparación").selectOption("USD");
   await boton("Comparar").click();
   await visible("Moneda distinta");
   await visible("Sin compras previas en USD");

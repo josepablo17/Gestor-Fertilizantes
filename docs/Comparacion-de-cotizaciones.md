@@ -6,7 +6,7 @@ En Swagger, consulta una solicitud que ya tenga respuestas validadas:
 GET /api/solicitudes-cotizacion/42/comparacion?moneda=CRC&baseTotalLinea=NetoSinImpuestos&fechaReferencia=2026-11-05
 ```
 
-Los tres filtros del ejemplo son obligatorios. La moneda se indica con tres letras mayúsculas; la base del total puede ser `Bruto`, `NetoSinImpuestos` o `ConImpuestos`. La fecha (`AAAA-MM-DD`) decide la vigencia, incluido el día del vencimiento. La consulta usa las versiones validadas actuales; la fecha no reconstruye versiones históricas.
+Los tres filtros del ejemplo son obligatorios. La moneda es `CRC` o `USD` (ver [longitudes de campos](longitudes-campos.md)); la base del total puede ser `Bruto`, `NetoSinImpuestos` o `ConImpuestos`. La fecha (`AAAA-MM-DD`) decide la vigencia, incluido el día del vencimiento. La consulta usa las versiones validadas actuales; la fecha no reconstruye versiones históricas.
 
 Para acotar el resultado, puedes indicar `tipoBase=PESO` o `tipoBase=VOLUMEN`, `idSolicitudCotizacionDetalle` y `incluirAlternativas=false`. Las alternativas se incluyen por defecto si son comparables. `UNIDAD` también se admite para renglones que el catálogo mide por piezas. Un criterio inválido o un renglón ajeno produce 400; una solicitud inexistente, 404.
 

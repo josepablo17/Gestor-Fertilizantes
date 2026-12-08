@@ -7,7 +7,7 @@ public sealed class ComparacionSolicitudConsultaDTO
 {
     [FromQuery(Name = "moneda")]
     [Required(ErrorMessage = "Indique la moneda.")]
-    [RegularExpression("^[A-Z]{3}$", ErrorMessage = "Use un código de moneda de tres letras mayúsculas.")]
+    [RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")]
     public string Moneda { get; init; } = "";
 
     [FromQuery(Name = "baseTotalLinea")]

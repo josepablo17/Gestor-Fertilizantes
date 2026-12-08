@@ -24,7 +24,7 @@ export default function FormularioMontoPartida({ accion, aplicar, cancelar, ocup
       <p>Indica el total que debe quedar aprobado para este rubro. El sistema calculará la diferencia.</p>
       <div className="form-row">
         <Campo etiqueta="Nuevo monto aprobado" valor={monto} cambiar={setMonto} formatoNumerico="decimal" required disabled={ocupado} />
-        <Campo etiqueta="Motivo del ajuste" valor={motivo} cambiar={setMotivo} maxLength={500} textoLargo required disabled={ocupado} />
+        <Campo etiqueta="Motivo del ajuste" valor={motivo} cambiar={setMotivo} maxLength={1000} textoLargo required disabled={ocupado} />
       </div>
       <section aria-label="Vista previa del ajuste" aria-live="polite">
         <p>Aprobado actual: {moneda(accion.partida.aprobado)}</p>

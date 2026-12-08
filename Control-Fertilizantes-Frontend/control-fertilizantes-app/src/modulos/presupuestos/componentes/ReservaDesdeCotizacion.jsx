@@ -57,7 +57,7 @@ export default function ReservaDesdeCotizacion({ resultado }) {
       <div className="form-row form-row--3">
         <Campo etiqueta="Fecha del compromiso" valor={fecha} cambiar={(valor) => { setFecha(valor); setFilas([filaDistribucion()]); }}
           type="date" required disabled={operacion.ocupado} />
-        <Campo etiqueta="Motivo de la reserva" valor={motivo} cambiar={setMotivo} maxLength={500} required disabled={operacion.ocupado} />
+        <Campo etiqueta="Motivo de la reserva" valor={motivo} cambiar={setMotivo} maxLength={1000} required disabled={operacion.ocupado} />
       </div>
       {ofertas.length ? <DistribucionPresupuesto filas={filas} cambiar={setFilas} fecha={fecha}
         moneda={moneda} ofertas={ofertas} ocupado={operacion.ocupado} /> :

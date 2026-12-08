@@ -8,6 +8,7 @@ import Pagina, { EstadoConsulta, Tarjeta } from "../../../componentes/comunes/Pa
 import useConsulta from "../../../hooks/useConsulta.js";
 import { compararSolicitud, obtenerSolicitud } from "../api/cotizacionesApi.js";
 import { basesImporte } from "../utils/formularioRespuesta.js";
+import { monedas } from "../../presupuestos/utils/presupuesto.js";
 import { fechaLocal, mostrarDato } from "../../../utils/datosApi.js";
 
 const dimensiones = [
@@ -43,11 +44,10 @@ function Comparador({ id, solicitud }) {
     <Tarjeta titulo="Criterios de comparación">
       <form className="form comparacion-filtros" onSubmit={(e) => {
         e.preventDefault();
-        setFiltros({ ...valores, moneda: valores.moneda.trim().toUpperCase() });
+        setFiltros(valores);
       }}>
         <div className="form-row form-row--3">
-          <Campo etiqueta="Moneda de comparación" valor={valores.moneda} cambiar={asignar("moneda")} maxLength={3}
-            pattern="[A-Za-z]{3}" required />
+          <Campo etiqueta="Moneda de comparación" valor={valores.moneda} cambiar={asignar("moneda")} opciones={monedas} required />
           <Campo etiqueta="Base de precio" valor={valores.baseTotalLinea} cambiar={asignar("baseTotalLinea")} opciones={basesImporte} required />
           <Campo etiqueta="Fecha para comprobar vigencia" valor={valores.fechaReferencia} cambiar={asignar("fechaReferencia")} type="date" required />
           <Campo etiqueta="Dimensión (opcional)" valor={valores.tipoBase} cambiar={asignar("tipoBase")} opciones={dimensiones} />

@@ -39,7 +39,7 @@ BEGIN
    OR EXISTS(SELECT 1 FROM dbo.PartidasPresupuesto p JOIN dbo.CompromisosCompraDetalle c ON c.IdPartidaPresupuesto=p.IdPartidaPresupuesto
      WHERE p.IdPresupuesto=@IdPresupuesto)
    THROW 52010,N'El borrador contiene movimientos o compromisos y debe revisarse antes de modificarlo.',1;
- DECLARE @Motivo nvarchar(500)=CONCAT(N'Edición de borrador del presupuesto #',@IdPresupuesto,N'.');
+ DECLARE @Motivo nvarchar(1000)=CONCAT(N'Edición de borrador del presupuesto #',@IdPresupuesto,N'.');
  EXEC dbo.usp_Presupuesto_RegistrarOperacion @IdOperacion,'EditarBorrador',@Motivo;
  UPDATE p SET MontoInicial=n.Monto FROM dbo.PartidasPresupuesto p JOIN @Partidas n ON n.IdRubro=p.IdRubroPresupuesto
    WHERE p.IdPresupuesto=@IdPresupuesto;
