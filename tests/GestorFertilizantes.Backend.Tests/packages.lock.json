@@ -12,6 +12,12 @@
           "Microsoft.TestPlatform.TestHost": "18.11.0"
         }
       },
+      "PdfPig": {
+        "type": "Direct",
+        "requested": "[0.1.14, )",
+        "resolved": "0.1.14",
+        "contentHash": "V2Anq0Yvyn3bGGG8WCQxqEAshG0KHIehB0QOotCz14vTkEk1PR3ErPOSmbnEsyOewhdF3G5XpQHywK2L50Xu+A=="
+      },
       "xunit": {
         "type": "Direct",
         "requested": "[2.9.3, )",
@@ -152,11 +158,6 @@
           "Microsoft.TestPlatform.ObjectModel": "18.11.0"
         }
       },
-      "PdfPig": {
-        "type": "Transitive",
-        "resolved": "0.1.14",
-        "contentHash": "V2Anq0Yvyn3bGGG8WCQxqEAshG0KHIehB0QOotCz14vTkEk1PR3ErPOSmbnEsyOewhdF3G5XpQHywK2L50Xu+A=="
-      },
       "PDFsharp": {
         "type": "Transitive",
         "resolved": "6.2.4",
@@ -270,7 +271,6 @@
           "Dapper": "[2.1.72, )",
           "Microsoft.Data.SqlClient": "[7.0.0, )",
           "PDFsharp": "[6.2.4, )",
-          "PdfPig": "[0.1.14, )",
           "Swashbuckle.AspNetCore": "[6.6.2, )",
           "System.Security.Cryptography.Pkcs": "[10.0.14, )"
         }

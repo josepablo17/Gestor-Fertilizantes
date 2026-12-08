@@ -129,7 +129,7 @@ function RevisionRespuesta({ id, datos, solicitud, actualizar }) {
                   <td>{formatearNumero(l.cantidadEmpaques)}</td><td>{formatearNumero(l.precioUnitario)}</td><td>{formatearNumero(l.totalLinea)}</td>
                   <td>{l.estadoRevision}</td>
                   {editable && <td>
-                    <button type="button" className="btn btn--secondary btn--sm" disabled={operacion.ocupado}
+                    <button type="button" className="btn btn--secondary btn--sm" disabled={operacion.ocupado || editorAbierto}
                       onClick={() => setEditarLinea(llave)}>Editar renglón {numero}</button>{" "}
                     <button type="button" className="btn btn--secondary btn--sm" disabled={operacion.ocupado || editorAbierto || l.estadoRevision === "Revisada"}
                       onClick={() => aplicar(() => confirmarLinea(id, llave), "Renglón revisado.")}>Revisar renglón {numero}</button>
@@ -138,7 +138,7 @@ function RevisionRespuesta({ id, datos, solicitud, actualizar }) {
               })}</tbody>
             </table>
           </div>
-          {editable && <button type="button" className="btn btn--secondary" disabled={operacion.ocupado || lineas.length >= 200}
+          {editable && <button type="button" className="btn btn--secondary" disabled={operacion.ocupado || editorAbierto || lineas.length >= 200}
             onClick={() => setEditarLinea("nueva")}>Agregar renglón de respuesta</button>}
           {editable && editarLinea !== null && <EditorLineaRespuesta key={editarLinea} linea={lineaActual} solicitud={solicitud}
             ocupado={operacion.ocupado} cerrar={() => setEditarLinea(null)}

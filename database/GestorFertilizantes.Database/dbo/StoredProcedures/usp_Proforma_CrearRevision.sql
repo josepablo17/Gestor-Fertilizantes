@@ -10,7 +10,7 @@ BEGIN
   IF @Destinatario IS NULL THROW 52004,N'Cotizacion no existe.',1;
   SELECT @Destinatario=IdSolicitudCotizacionProveedor FROM dbo.SolicitudesCotizacionProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdSolicitudCotizacionProveedor=@Destinatario;
   SELECT @Documento=IdDocumentoOrigen,@Importacion=IdImportacionDocumento,@Version=VersionRespuesta FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK)
-  WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Validada','Reemplazada','Cancelada');
+  WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Validada','Cancelada');
   IF @Version IS NULL THROW 52010,N'Solo se revisa una respuesta finalizada.',1;
   IF EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdSolicitudCotizacionProveedor=@Destinatario AND VersionRespuesta>@Version) THROW 52009,N'Ya existe una revision posterior.',1;
   DECLARE @Cabecera nvarchar(max)=(SELECT NumeroProforma AS numeroProforma,FechaProforma AS fechaProforma,FechaVencimiento AS fechaVencimiento,DiasCredito AS diasCredito,

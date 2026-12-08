@@ -47,6 +47,31 @@ public class RecepcionPdfPruebas
     }
 
     [Fact]
+    public void Una_coma_seguida_de_tres_digitos_avisa_un_posible_separador_de_miles()
+    {
+        var solicitud = SolicitudesPdfPruebas.Ejemplo(1);
+        var destino = solicitud.Destinatarios[0];
+        var pdf = Cambiar(new GeneradorSolicitudPdf().Generar(solicitud, destino), new Dictionary<string, string>
+        {
+            ["cabecera_moneda"] = "CRC",
+            ["linea_3001_estadoOferta"] = "Cotizada",
+            ["linea_3001_cantidadEmpaques"] = "1,000",
+            ["linea_3001_precioUnitario"] = "7546,5",
+            ["linea_3001_baseTotalLinea"] = "NetoSinImpuestos"
+        });
+
+        var borrador = PreparadorBorradorRespuesta.Preparar(solicitud, lector.Leer(pdf, solicitud, destino, Version));
+
+        // La coma decimal se sigue aceptando, pero «1,000» puede significar mil empaques.
+        Assert.Equal(1m, borrador.Lineas[0].CantidadEmpaques);
+        Assert.Contains(borrador.Extraccion.Advertencias,
+            x => x.Codigo == "PosibleSeparadorMiles" && x.Campo == "linea_3001_cantidadEmpaques");
+        Assert.Equal(7546.5m, borrador.Lineas[0].PrecioUnitario);
+        Assert.DoesNotContain(borrador.Extraccion.Advertencias,
+            x => x.Codigo == "PosibleSeparadorMiles" && x.Campo == "linea_3001_precioUnitario");
+    }
+
+    [Fact]
     public void El_lector_no_redondea_importes_ni_asocia_alternativas_en_observaciones()
     {
         var solicitud = SolicitudesPdfPruebas.Ejemplo(1);
