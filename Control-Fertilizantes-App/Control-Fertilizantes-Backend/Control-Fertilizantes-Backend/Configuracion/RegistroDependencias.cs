@@ -13,6 +13,7 @@ using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Ca
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Compras;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Presupuestos;
 using Control_Fertilizantes_Backend.Modulos.Presupuestos.Contratos;
+using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.ComparacionCotizaciones;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Proformas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Servicios;

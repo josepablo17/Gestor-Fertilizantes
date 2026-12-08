@@ -40,7 +40,7 @@ BEGIN
  FROM dbo.SolicitudesCotizacionDetalle s JOIN dbo.SolicitudesCotizacionProveedor sp ON sp.IdSolicitudCotizacion=s.IdSolicitudCotizacion
  JOIN dbo.Proveedores pr ON pr.IdProveedor=sp.IdProveedor JOIN dbo.Productos ps ON ps.IdProducto=s.IdProducto
  LEFT JOIN Ultimas p ON p.IdSolicitudCotizacionProveedor=sp.IdSolicitudCotizacionProveedor AND p.rn=1
- LEFT JOIN dbo.ProformasProveedorDetalle d ON d.IdProformaProveedor=p.IdProformaProveedor AND d.IdSolicitudCotizacionDetalle=s.IdSolicitudCotizacionDetalle
+ LEFT JOIN dbo.ProformasProveedorDetalle d ON d.IdProformaProveedor=p.IdProformaProveedor AND d.IdSolicitudCotizacionDetalle=s.IdSolicitudCotizacionDetalle AND d.EstadoRevision='Revisada'
  LEFT JOIN dbo.Productos po ON po.IdProducto=d.IdProducto LEFT JOIN dbo.ProductosBase b ON b.IdProductoBase=po.IdProductoBase
  WHERE s.IdSolicitudCotizacion=@IdSolicitudCotizacion AND (@IdSolicitudCotizacionDetalle IS NULL OR s.IdSolicitudCotizacionDetalle=@IdSolicitudCotizacionDetalle)
  AND (@TipoBase IS NULL OR s.TipoBaseOriginal=@TipoBase)
@@ -48,7 +48,8 @@ BEGIN
  SELECT *,CONVERT(bit,CASE WHEN CondicionComparacion='Comparable' THEN 1 ELSE 0 END) AS EsComparable,
  CASE WHEN CondicionComparacion='Comparable' THEN TRY_CONVERT(decimal(28,8),TotalLinea/NULLIF(ContenidoTotalOfrecido,0)) END AS PrecioPorUnidadBase,
  CONVERT(bit,CASE WHEN ContenidoTotalOfrecido>=ContenidoTotalSolicitado THEN 1 ELSE 0 END) AS CubreCantidadSolicitada,
- CONVERT(bit,CASE WHEN FechaVencimiento IS NULL THEN NULL WHEN FechaVencimiento>=@FechaReferencia THEN 1 ELSE 0 END) AS Vigente
+ -- Misma regla que vw_OfertasValidadasVigentes / usp_Compromiso_Registrar: la fecha debe caer dentro del periodo de la proforma.
+ CONVERT(bit,CASE WHEN FechaVencimiento IS NULL OR FechaProforma IS NULL THEN NULL WHEN @FechaReferencia BETWEEN FechaProforma AND FechaVencimiento THEN 1 ELSE 0 END) AS Vigente
  FROM Datos
  ),Minimos AS(
  SELECT *,MIN(PrecioPorUnidadBase) OVER(PARTITION BY IdSolicitudCotizacionDetalle) AS MenorPrecioPorUnidadBase,
