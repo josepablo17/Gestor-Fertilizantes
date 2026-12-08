@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Contratos;
 using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Modelos;
 using Dapper;
 
-namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Proformas;
+namespace Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.ComparacionCotizaciones;
 
 public sealed class ComparacionCotizacionesRepositorio(IConexionBD conexionBD) : IComparacionCotizacionesRepositorio
 {
