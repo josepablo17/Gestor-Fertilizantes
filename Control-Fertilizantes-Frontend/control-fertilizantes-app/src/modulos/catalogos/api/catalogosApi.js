@@ -1,5 +1,5 @@
-import { formatearNumero } from "../utils/numeros.js";
-import { consulta, solicitar } from "./cliente.js";
+import { formatearNumero } from "../../../utils/numeros.js";
+import { consulta, solicitar } from "../../../api/cliente.js";
 
 const rutas = {
   productos: ["Producto", "ListarProducto", "idProducto"],

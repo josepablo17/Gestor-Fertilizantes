@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { obtenerProveedores, desactivarProveedor } from "../../api/proveedorApi.js";
-import ContenidoListado from "../comunes/ContenidoListado.jsx";
-import { Mensajes } from "../comunes/Pagina.jsx";
-import useConsulta from "../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../hooks/useDesactivarRegistro.js";
-import Paginador from "../comunes/Paginador.jsx";
-import usePaginacion from "../../hooks/usePaginacion.js";
+import { obtenerProveedores, desactivarProveedor } from "../../api/proveedoresApi.js";
+import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
+import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
+import useConsulta from "../../../../hooks/useConsulta.js";
+import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import Paginador from "../../../../componentes/comunes/Paginador.jsx";
+import usePaginacion from "../../../../hooks/usePaginacion.js";
 import { filtrarProveedores } from "../../utils/proveedores.js";
 import FiltroProveedores from "./FiltroProveedores.jsx";
 import TablaProveedores from "./TablaProveedores.jsx";

@@ -1,4 +1,4 @@
-import Loader from "../Loader.jsx";
+import Loader from "./Loader.jsx";
 
 export default function Pagina({ titulo, descripcion, acciones, children }) {
   return <section className="page">

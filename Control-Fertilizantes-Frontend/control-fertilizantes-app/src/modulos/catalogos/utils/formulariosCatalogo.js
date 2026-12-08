@@ -1,5 +1,5 @@
-import { decimalOpcional, enteroOpcional, textoOpcional } from "./datosApi.js";
-import { numeroEditable } from "./numeros.js";
+import { decimalOpcional, enteroOpcional, textoOpcional } from "../../../utils/datosApi.js";
+import { numeroEditable } from "../../../utils/numeros.js";
 
 const campo = (nombre, etiqueta, maxLength, otros) => ({ nombre, etiqueta, maxLength, ...otros });
 const nombre = campo("nombre", "Nombre", 150, { required: true });

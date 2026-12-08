@@ -1,4 +1,4 @@
-import { formatearNumero } from "./numeros.js";
+import { formatearNumero } from "../../../utils/numeros.js";
 export function formatearEstado(activo) {
     return activo ? "Activo" : "Inactivo";
 }

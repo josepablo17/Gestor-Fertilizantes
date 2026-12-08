@@ -1,4 +1,4 @@
-import AccionesRegistro from "../comunes/AccionesRegistro.jsx";
+import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
 function TablaProductos({ productos, onDesactivar, ocupado }) {
   return (

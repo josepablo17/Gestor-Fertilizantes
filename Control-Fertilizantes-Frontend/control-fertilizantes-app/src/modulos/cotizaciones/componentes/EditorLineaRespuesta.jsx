@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import Campo from "../../../componentes/comunes/Campo.jsx";
 import { EstadoConsulta } from "../../../componentes/comunes/Pagina.jsx";
-import { etiquetaPresentacion, listarCatalogo, productosElegibles } from "../../../api/catalogosApi.js";
+import { etiquetaPresentacion, listarCatalogo, productosElegibles } from "../../catalogos/api/catalogosApi.js";
 import useConsulta from "../../../hooks/useConsulta.js";
 import { basesImporte, cuerpoLinea, importesLinea, valoresLinea } from "../utils/formularioRespuesta.js";
 import { mismoId } from "../../../utils/datosApi.js";

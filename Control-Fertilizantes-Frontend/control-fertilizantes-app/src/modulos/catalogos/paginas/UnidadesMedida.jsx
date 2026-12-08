@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Pagina, { Tarjeta } from "../componentes/comunes/Pagina.jsx";
+import Pagina, { Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
 import ListaUnidadesMedida from "../componentes/unidadesMedida/ListaUnidadesMedida.jsx";
 
 export default function UnidadesMedida() {

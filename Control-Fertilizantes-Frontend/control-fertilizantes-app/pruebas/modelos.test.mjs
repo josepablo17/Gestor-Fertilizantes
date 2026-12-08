@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { decimalOpcional, enteroOpcional, idRuta, leerJson } from "../src/utils/datosApi.js";
 import { formatearCantidadComprada, formatearNumero, numeroEditable } from "../src/utils/numeros.js";
-import { cuerpoCatalogo, valoresCatalogo } from "../src/utils/formulariosCatalogo.js";
+import { cuerpoCatalogo, valoresCatalogo } from "../src/modulos/catalogos/utils/formulariosCatalogo.js";
 import { cuerpoSolicitud, valoresSolicitud } from "../src/modulos/cotizaciones/utils/formularioSolicitud.js";
 import { camposPendientesCabecera, confirmarNombresCabecera, cuerpoCabecera, cuerpoLinea, requiereMotivoCabecera, valoresCabecera, valoresLinea } from "../src/modulos/cotizaciones/utils/formularioRespuesta.js";
 import { etiquetaConciliacion, etiquetaCotizacion } from "../src/modulos/cotizaciones/utils/etiquetasCotizacion.js";

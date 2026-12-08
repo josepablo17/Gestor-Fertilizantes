@@ -1,5 +1,5 @@
 import { listarCatalogo } from "./catalogosApi.js";
-import { solicitar } from "./cliente.js";
+import { solicitar } from "../../../api/cliente.js";
 
 export const obtenerProveedores = async (signal) => (await listarCatalogo("proveedores", undefined, signal)) ?? [];
 

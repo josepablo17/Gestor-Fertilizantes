@@ -4,7 +4,7 @@ import Campo from "../../../componentes/comunes/Campo.jsx";
 import Pagina, { EstadoConsulta, Mensajes, Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../hooks/useConsulta.js";
 import useOperacion from "../../../hooks/useOperacion.js";
-import { etiquetaPresentacion } from "../../../api/catalogosApi.js";
+import { etiquetaPresentacion } from "../../catalogos/api/catalogosApi.js";
 import { cargarCatalogoCotizacion, guardarSolicitud, obtenerSolicitud } from "../api/cotizacionesApi.js";
 import { camposCliente, cuerpoSolicitud, nuevaLineaSolicitud, valoresSolicitud } from "../utils/formularioSolicitud.js";
 import { mismoId } from "../../../utils/datosApi.js";

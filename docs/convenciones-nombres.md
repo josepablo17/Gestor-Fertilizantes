@@ -36,3 +36,22 @@ El perfil de publicación usa `DropObjectsNotInSource=False`, así que el DACPAC
 - **Cada controlador fija su ruta** con `[Route("api/...")]` y nunca usa `[controller]`. Si la URL dependiera del nombre de la clase, renombrarla rompería el frontend. La prueba `Las_rutas_no_dependen_del_nombre_de_la_clase_del_controlador` lo comprueba.
 - **La carpeta del repositorio es la de su módulo**: `Infraestructura/Persistencia/Repositorios/<Modulo>/`, con el mismo nombre que `Modulos/<Modulo>/`.
 - Los namespaces siguen las carpetas.
+
+## Frontend (React)
+
+Cada módulo de negocio vive en `src/modulos/<modulo>/` con la misma estructura:
+
+```
+src/modulos/<modulo>/
+  api/          llamadas HTTP del módulo (<recurso>Api.js)
+  componentes/  piezas que usan sus páginas
+  paginas/      una por ruta
+  utils/        funciones puras del módulo (fáciles de probar con node --test)
+```
+
+Los módulos son `catalogos`, `compras`, `cotizaciones` y `presupuestos`. Fuera de `modulos/` solo queda lo compartido: `api/cliente.js`, `componentes/comunes`, `componentes/layout`, `hooks` y `utils`.
+
+- **Componentes y páginas en PascalCase**, y el archivo se llama igual que su `export default` (`PresentacionesProducto.jsx` exporta `PresentacionesProducto`).
+- **Carpetas, utilidades y archivos de API en camelCase** (`presentacionesProducto/`, `productosApi.js`).
+- **El recurso va en plural**, igual que en el backend: `ListaProductos`, `TablaPresentacionesProducto`, `proveedoresApi.js`.
+- Mover archivos no cambia las URLs de la aplicación: las rutas se definen en `App.jsx`.

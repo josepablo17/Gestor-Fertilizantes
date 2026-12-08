@@ -1,5 +1,5 @@
-import { formatearNumero } from "../../utils/numeros.js";
-import AccionesRegistro from "../comunes/AccionesRegistro.jsx";
+import { formatearNumero } from "../../../../utils/numeros.js";
+import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
 function TablaPresentacionesProducto({ presentacionesProducto, onDesactivar, ocupado }) {
   return (

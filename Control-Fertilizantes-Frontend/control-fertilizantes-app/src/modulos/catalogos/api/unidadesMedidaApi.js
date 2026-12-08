@@ -1,4 +1,4 @@
-import { solicitar } from "./cliente.js";
+import { solicitar } from "../../../api/cliente.js";
 
 export const obtenerUnidadesMedida = async (signal) =>
   (await solicitar("/UnidadMedida/ListarUnidadMedida", { decimalesExactos: false, signal })) ?? [];
