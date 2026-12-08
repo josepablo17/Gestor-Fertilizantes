@@ -72,13 +72,6 @@ public sealed class PresupuestoRepositorio(IConexionBD conexionBD) : IPresupuest
     public Task Cerrar(long id, OperacionPresupuestoDTO datos, CancellationToken ct) =>
         Ejecutar("usp_Presupuesto_Cerrar", new { IdPresupuesto = id, datos.IdOperacion, datos.Motivo }, ct);
 
-    public Task Ajustar(long id, AjustarPartidaDTO datos, CancellationToken ct)
-    {
-        var parametros = new DynamicParameters(new { IdPartidaPresupuesto = id, datos.IdOperacion, datos.Motivo });
-        parametros.Add("Ajuste", datos.Ajuste, DbType.Decimal, precision: 18, scale: 4);
-        return Ejecutar("usp_Presupuesto_AjustarPartida", parametros, ct);
-    }
-
     public Task<long> RegistrarCompromiso(RegistrarCompromisoDTO datos, CancellationToken ct) =>
         GuardarConId<long>("usp_Compromiso_Registrar", new
         {

@@ -11,5 +11,5 @@ public sealed class EditarBorradorPresupuestoDTO
     public DateOnly FechaInicio { get; init; }
     public DateOnly FechaFin { get; init; }
     [Required, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")] public string Moneda { get; init; } = string.Empty;
-    [Required, MinLength(1), MaxLength(100)] public PartidaBorradorDTO[] Partidas { get; init; } = [];
+    [Required, MinLength(1), MaxLength(100)] public PartidaInicialDTO[] Partidas { get; init; } = [];
 }

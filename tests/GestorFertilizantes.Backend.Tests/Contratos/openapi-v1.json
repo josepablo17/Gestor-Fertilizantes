@@ -1087,7 +1087,7 @@
             "name": "moneda",
             "in": "query",
             "schema": {
-              "pattern": "CRC|USD",
+              "pattern": "^(CRC|USD)$",
               "type": "string"
             }
           },
@@ -1095,7 +1095,7 @@
             "name": "estado",
             "in": "query",
             "schema": {
-              "pattern": "Borrador|Aprobado|Cerrado",
+              "pattern": "^(Borrador|Aprobado|Cerrado)$",
               "type": "string"
             }
           }
@@ -1559,66 +1559,6 @@
         }
       }
     },
-    "/api/presupuestos/partidas/{id}/ajustes": {
-      "post": {
-        "tags": [
-          "Presupuestos"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "minimum": 1,
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AjustarPartidaDTO"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AjustarPartidaDTO"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/AjustarPartidaDTO"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ObjectApiRespuesta"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ObjectApiRespuesta"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ObjectApiRespuesta"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/presupuestos/compromisos": {
       "post": {
         "tags": [
@@ -1746,7 +1686,7 @@
             "in": "query",
             "required": true,
             "schema": {
-              "pattern": "CRC|USD",
+              "pattern": "^(CRC|USD)$",
               "type": "string"
             }
           },
@@ -4082,28 +4022,6 @@
         },
         "additionalProperties": false
       },
-      "AjustarPartidaDTO": {
-        "required": [
-          "motivo"
-        ],
-        "type": "object",
-        "properties": {
-          "idOperacion": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "motivo": {
-            "maxLength": 1000,
-            "minLength": 0,
-            "type": "string"
-          },
-          "ajuste": {
-            "type": "number",
-            "format": "double"
-          }
-        },
-        "additionalProperties": false
-      },
       "AjustesGlobalesDTO": {
         "type": "object",
         "properties": {
@@ -5324,7 +5242,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PartidaBorradorDTO"
+              "$ref": "#/components/schemas/PartidaInicialDTO"
             }
           }
         },
@@ -5376,7 +5294,7 @@
           },
           "estado": {
             "minLength": 1,
-            "pattern": "Cerrado|Cancelado",
+            "pattern": "^(Cerrado|Cancelado)$",
             "type": "string"
           }
         },
@@ -6288,26 +6206,12 @@
         },
         "additionalProperties": false
       },
-      "PartidaBorradorDTO": {
+      "PartidaInicialDTO": {
         "type": "object",
         "properties": {
           "idRubroPresupuesto": {
             "maximum": 2147483647,
             "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "monto": {
-            "type": "number",
-            "format": "double"
-          }
-        },
-        "additionalProperties": false
-      },
-      "PartidaInicialDTO": {
-        "type": "object",
-        "properties": {
-          "idRubroPresupuesto": {
             "type": "integer",
             "format": "int32"
           },

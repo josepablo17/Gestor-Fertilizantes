@@ -17,7 +17,7 @@ BEGIN
         INSERT @Partidas SELECT IdRubro, Monto FROM OPENJSON(@PartidasJson)
             WITH (IdRubro bigint '$.idRubroPresupuesto', Monto decimal(18,4) '$.monto');
         IF EXISTS (SELECT IdRubro FROM @Partidas GROUP BY IdRubro HAVING COUNT(*) > 1)
-            THROW 52009, N'El rubro se repite en el presupuesto.', 1;
+            THROW 52000, N'El rubro se repite en el presupuesto.', 1;
 
         EXEC dbo.usp_Presupuesto_RegistrarOperacion @IdOperacion, 'CrearPresupuesto', @Motivo;
         IF @IdFinca IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dbo.Fincas WITH (HOLDLOCK) WHERE IdFinca = @IdFinca AND Activa = 1)

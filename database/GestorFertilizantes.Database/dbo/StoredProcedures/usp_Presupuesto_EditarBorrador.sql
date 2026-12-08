@@ -24,7 +24,7 @@ BEGIN
  EXEC dbo.usp_Presupuesto_ValidarLineas @PartidasJson,N'idRubroPresupuesto';
  DECLARE @Partidas table(IdRubro int PRIMARY KEY,Monto decimal(18,4));
  IF EXISTS(SELECT IdRubro FROM OPENJSON(@PartidasJson) WITH(IdRubro bigint '$.idRubroPresupuesto') GROUP BY IdRubro HAVING COUNT(*)>1)
-   THROW 52009,N'El rubro se repite en el presupuesto.',1;
+   THROW 52000,N'El rubro se repite en el presupuesto.',1;
  IF EXISTS(SELECT 1 FROM OPENJSON(@PartidasJson) WITH(IdRubro bigint '$.idRubroPresupuesto') WHERE IdRubro>2147483647)
    THROW 52000,N'El identificador de rubro está fuera del rango permitido.',1;
  INSERT @Partidas SELECT IdRubro,Monto FROM OPENJSON(@PartidasJson)

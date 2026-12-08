@@ -13,7 +13,7 @@ BEGIN
         INSERT @Lineas SELECT IdPartida, IdCompromisoDetalle, Monto FROM OPENJSON(@DistribucionJson)
             WITH (IdPartida bigint '$.idPartidaPresupuesto', IdCompromisoDetalle bigint '$.idCompromisoDetalle', Monto decimal(18,4) '$.monto');
         IF EXISTS (SELECT IdPartida FROM @Lineas GROUP BY IdPartida HAVING COUNT(*) > 1)
-            THROW 52009, N'La distribución admite una imputación por partida.', 1;
+            THROW 52000, N'La distribución admite una imputación por partida.', 1;
 
         EXEC dbo.usp_Presupuesto_RegistrarOperacion @IdOperacion, 'ImputarCompra', @Motivo;
         DECLARE @Fecha date, @Moneda nvarchar(10), @Total decimal(18,4), @Producto int, @Presentacion int, @Proveedor int;

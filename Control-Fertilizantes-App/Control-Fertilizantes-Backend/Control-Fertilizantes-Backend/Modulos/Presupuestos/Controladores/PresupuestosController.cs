@@ -15,8 +15,8 @@ public sealed class PresupuestosController(IPresupuestoRepositorio repositorio) 
 {
     [HttpGet]
     public async Task<ApiRespuesta<IReadOnlyList<PresupuestoResumenDTO>>> Listar(
-        [FromQuery] int? idFinca, [FromQuery, RegularExpression("CRC|USD")] string? moneda,
-        [FromQuery, RegularExpression("Borrador|Aprobado|Cerrado")] string? estado, CancellationToken ct) =>
+        [FromQuery] int? idFinca, [FromQuery, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")] string? moneda,
+        [FromQuery, RegularExpression("^(Borrador|Aprobado|Cerrado)$", ErrorMessage = "El estado debe ser Borrador, Aprobado o Cerrado.")] string? estado, CancellationToken ct) =>
         ApiRespuesta<IReadOnlyList<PresupuestoResumenDTO>>.CrearExito("Presupuestos consultados.",
             await repositorio.Listar(idFinca, moneda, estado, ct));
 
@@ -56,15 +56,11 @@ public sealed class PresupuestosController(IPresupuestoRepositorio repositorio) 
     [HttpPut("{id:long:min(1)}/borrador")]
     public async Task<ApiRespuesta<PresupuestoDetalleDTO>> EditarBorrador(long id, EditarBorradorPresupuestoDTO datos, CancellationToken ct)
     {
-        ValidacionCatalogo.Validar(datos);
         if (datos.Version == Guid.Empty || datos.IdOperacion == Guid.Empty)
             throw new ReglaNegocio("Recargue el presupuesto para obtener una versión válida y vuelva a guardar.");
         if (datos.FechaInicio == default || datos.FechaFin == default || datos.FechaFin < datos.FechaInicio)
             throw new ReglaNegocio("Indique un período válido para el presupuesto.");
         ValidacionCatalogo.IdOpcional(datos.IdFinca);
-        foreach (var partida in datos.Partidas) ValidacionCatalogo.Validar(partida);
-        if (datos.Partidas.Select(p => p.IdRubroPresupuesto).Distinct().Count() != datos.Partidas.Length)
-            throw new ReglaNegocio("Use una sola partida por rubro.");
         await repositorio.EditarBorrador(id, datos, ct);
         return ApiRespuesta<PresupuestoDetalleDTO>.CrearExito("Borrador actualizado.", await repositorio.Consultar(id, ct));
     }
@@ -72,7 +68,6 @@ public sealed class PresupuestosController(IPresupuestoRepositorio repositorio) 
     [HttpPost("partidas/{id:long:min(1)}/monto")]
     public async Task<ApiRespuesta<object>> EstablecerMonto(long id, EstablecerMontoPartidaDTO datos, CancellationToken ct)
     {
-        ValidacionCatalogo.Validar(datos);
         if (datos.IdOperacion == Guid.Empty) throw new ReglaNegocio("Falta el identificador de la operación.");
         await repositorio.EstablecerMonto(id, datos, ct);
         return ApiRespuesta<object>.CrearExito("Monto de la partida actualizado.");
@@ -83,17 +78,6 @@ public sealed class PresupuestosController(IPresupuestoRepositorio repositorio) 
     {
         await repositorio.Cerrar(id, datos, ct);
         return ApiRespuesta<object>.CrearExito("Presupuesto cerrado.");
-    }
-
-    [HttpPost("partidas/{id:long:min(1)}/ajustes")]
-    public async Task<ApiRespuesta<object>> Ajustar(long id, AjustarPartidaDTO datos, CancellationToken ct)
-    {
-        if (datos.Ajuste is 0 or > 99999999999999.9999m or < -99999999999999.9999m
-            || decimal.Round(datos.Ajuste, 4) != datos.Ajuste)
-            throw new ReglaNegocio("Indique un ajuste distinto de cero con un máximo de cuatro decimales.");
-
-        await repositorio.Ajustar(id, datos, ct);
-        return ApiRespuesta<object>.CrearExito("Partida ajustada.");
     }
 
     [HttpPost("compromisos")]
@@ -114,7 +98,7 @@ public sealed class PresupuestosController(IPresupuestoRepositorio repositorio) 
 
     [HttpGet("opciones")]
     public async Task<ApiRespuesta<OpcionesImputacionDTO>> Opciones([FromQuery] DateOnly fecha,
-        [FromQuery, Required, RegularExpression("CRC|USD")] string moneda, [FromQuery] int? idProducto,
+        [FromQuery, Required, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")] string moneda, [FromQuery] int? idProducto,
         [FromQuery] int? idPresentacionProducto, [FromQuery] int? idProveedor, CancellationToken ct)
     {
         if (fecha == default || idProducto is <= 0 || idPresentacionProducto is <= 0 || idProveedor is <= 0)

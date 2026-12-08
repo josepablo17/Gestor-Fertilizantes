@@ -13,7 +13,6 @@ export const editarBorradorPresupuesto = (id, datos) => solicitar(`${ruta}/${idR
 export const establecerMontoPartida = (id, datos) => enviar(`/partidas/${idRuta(id)}/monto`, datos);
 export const aprobarPresupuesto = (id, datos) => enviar(`/${idRuta(id)}/aprobar`, datos);
 export const cerrarPresupuesto = (id, datos) => enviar(`/${idRuta(id)}/cerrar`, datos);
-export const ajustarPartida = (id, datos) => enviar(`/partidas/${idRuta(id)}/ajustes`, datos);
 export const registrarCompromiso = (datos) => enviar("/compromisos", datos);
 export const finalizarCompromiso = (id, datos) => enviar(`/compromisos/${idRuta(id)}/finalizar`, datos);
 export const obtenerOpciones = (filtros, signal) => solicitar(`${ruta}/opciones` + consulta(filtros), { signal });
