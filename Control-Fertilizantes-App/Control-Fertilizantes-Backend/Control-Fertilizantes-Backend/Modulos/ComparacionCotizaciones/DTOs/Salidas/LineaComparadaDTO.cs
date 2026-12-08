@@ -14,5 +14,3 @@ public sealed record LineaComparadaDTO(
     decimal? MenorPrecioConCoberturaYVigencia,
     IReadOnlyList<OfertaComparadaDTO> Ofertas,
     ReferenciaCompraDTO? UltimaCompra);
-
-public sealed record ReferenciaCompraDTO(int IdCompra, DateOnly FechaCompra, string? NombreProveedor, decimal PrecioPorUnidadBase);
