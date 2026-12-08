@@ -22,6 +22,50 @@ DROP PROCEDURE IF EXISTS dbo.SP_Compra_EvaluarCompra;
 DROP PROCEDURE IF EXISTS dbo.SP_Compra_HistorialPreciosPorProducto;
 DROP PROCEDURE IF EXISTS dbo.SP_Compra_ResumenInteligentePrecios;
 
+-- Convención de nombres (usp_<Entidad>_<Accion>, ufn_): retirar los nombres anteriores y los
+-- procedimientos del flujo viejo de compra automática, también en instalaciones existentes.
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_BuscarEquivalencia;
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_BuscarPresentacion;
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_BuscarProducto;
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_BuscarProveedor;
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_InsertarCompraDesdeProforma;
+DROP PROCEDURE IF EXISTS dbo.SP_CompraAutomatica_InsertarEquivalencia;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_HistorialPorProducto;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_Compra_UltimoPrecio;
+DROP PROCEDURE IF EXISTS dbo.SP_PresentacionesProducto_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.SP_PresentacionesProducto_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.SP_PresentacionesProducto_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_PresentacionesProducto_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_PresentacionesProducto_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_Producto_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.SP_Producto_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.SP_Producto_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_Producto_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_Producto_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_Productos_ListarParaDropdown;
+DROP PROCEDURE IF EXISTS dbo.SP_ProformaProveedorDetalle_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_ProformaProveedorDetalle_ListarPorProforma;
+DROP PROCEDURE IF EXISTS dbo.SP_ProformaProveedor_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_ProformaProveedor_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_ProformaProveedor_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_Proveedor_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.SP_Proveedor_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.SP_Proveedor_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_Proveedor_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_Proveedor_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_Insertar;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_Listar;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_ObtenerPorId;
+DROP PROCEDURE IF EXISTS dbo.SP_UnidadesMedida_ListarParaDropdown;
+DROP PROCEDURE IF EXISTS dbo.usp_Cotizaciones_CompararSolicitud;
+DROP FUNCTION IF EXISTS dbo.fn_Compra_UltimoPrecio;
+
 -- Cada compra histórica conserva su IdCompra y sus referencias presupuestarias.
 -- No se agrupan documentos antiguos por coincidencias de proveedor y fecha.
 INSERT dbo.ComprasCabecera(IdProveedor,FechaCompra,Moneda,Observaciones,IdCompraMigrada)

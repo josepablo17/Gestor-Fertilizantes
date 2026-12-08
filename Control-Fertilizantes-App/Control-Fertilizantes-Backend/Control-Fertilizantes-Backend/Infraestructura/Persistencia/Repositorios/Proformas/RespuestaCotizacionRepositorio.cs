@@ -90,7 +90,7 @@ public sealed class RespuestaCotizacionRepositorio(IConexionBD conexionBD) : IRe
     {
         using var conexion = conexionBD.ObtenerConexion();
         var args = new { IdSolicitudCotizacion = idSolicitud, IdProveedor = idProveedor, Pagina = pagina, TamanoPagina = tamano };
-        return (await conexion.QueryAsync<RespuestaRegistro>(Comando("SP_ProformaProveedor_Listar", args, ct))).AsList();
+        return (await conexion.QueryAsync<RespuestaRegistro>(Comando("usp_Proforma_Listar", args, ct))).AsList();
     }
 
     public async Task<ImportacionRespuestaRegistro?> ObtenerImportacionAsync(long idDocumento, long idImportacion, CancellationToken ct)

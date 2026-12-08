@@ -14,7 +14,7 @@ public class ProveedorRepositorio(IConexionBD conexionBD) : IProveedorRepositori
         var parametros = new DynamicParameters();
         parametros.Add("@SoloActivos", soloActivos, DbType.Boolean);
         parametros.Add("@Buscar", buscar, DbType.String, size: 150);
-        return await conexion.QueryAsync<Proveedor>("dbo.SP_Proveedor_Listar", parametros, commandType: CommandType.StoredProcedure);
+        return await conexion.QueryAsync<Proveedor>("dbo.usp_Proveedor_Listar", parametros, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<Proveedor?> ObtenerPorIdAsync(int id)
@@ -22,13 +22,13 @@ public class ProveedorRepositorio(IConexionBD conexionBD) : IProveedorRepositori
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdProveedor", id, DbType.Int32);
-        return await conexion.QuerySingleOrDefaultAsync<Proveedor>("dbo.SP_Proveedor_ObtenerPorId", parametros, commandType: CommandType.StoredProcedure);
+        return await conexion.QuerySingleOrDefaultAsync<Proveedor>("dbo.usp_Proveedor_ObtenerPorId", parametros, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<int> InsertarAsync(ProveedorGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
-        return await conexion.QuerySingleAsync<int>("dbo.SP_Proveedor_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
+        return await conexion.QuerySingleAsync<int>("dbo.usp_Proveedor_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
     public async Task<bool> ActualizarAsync(ProveedorGuardar datos)
@@ -36,7 +36,7 @@ public class ProveedorRepositorio(IConexionBD conexionBD) : IProveedorRepositori
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdProveedor", datos.IdProveedor, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.SP_Proveedor_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        return await conexion.QuerySingleAsync<int>("dbo.usp_Proveedor_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
     }
 
     public async Task<bool> DesactivarAsync(int id)
@@ -45,7 +45,7 @@ public class ProveedorRepositorio(IConexionBD conexionBD) : IProveedorRepositori
         var parametros = new DynamicParameters();
         parametros.Add("@IdProveedor", id, DbType.Int32);
 
-        return await conexion.QuerySingleAsync<int>("dbo.SP_Proveedor_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        return await conexion.QuerySingleAsync<int>("dbo.usp_Proveedor_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
     }
 
     private static DynamicParameters Parametros(ProveedorGuardar datos)

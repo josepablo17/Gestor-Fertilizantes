@@ -56,7 +56,7 @@ La API y las pruebas fijan System.Security.Cryptography.Pkcs 10.0.14 para correg
 
 ## Base de datos
 
-El DACPAC permite asociar el PDF original a un destinatario antes de registrar el envío. El acceso del rol `rol_gestor_api` se limita a ejecutar 92 procedimientos públicos. Los usuarios, las contraseñas y los SIDs se preparan fuera del DACPAC.
+El DACPAC permite asociar el PDF original a un destinatario antes de registrar el envío. El acceso del rol `rol_gestor_api` se limita a ejecutar 91 procedimientos públicos. Los usuarios, las contraseñas y los SIDs se preparan fuera del DACPAC.
 
 Docker usa SDK 10.0.403 y runtime 10.0.14 sobre Ubuntu Noble, fijados por digest. SqlPackage 170.5.96, distribuido para net8.0, se ejecuta sobre runtime 10 mediante DOTNET_ROLL_FORWARD=Major. No es necesario instalar runtime 8 o 9 en las imágenes.
 

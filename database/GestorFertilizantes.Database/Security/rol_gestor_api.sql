@@ -16,85 +16,69 @@ GRANT EXECUTE ON OBJECT::dbo.usp_Compra_ActualizarCabecera TO rol_gestor_api;
 GO
 GRANT EXECUTE ON OBJECT::dbo.usp_Compra_ActualizarRenglon TO rol_gestor_api;
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_Actualizar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_HistorialPorProducto] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_HistorialPorProducto] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_Listar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_ObtenerPorId] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Compra_UltimoPrecio] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_UltimoPrecio] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_BuscarEquivalencia] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_BuscarPresentacion] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Desactivar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_BuscarProducto] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_BuscarProveedor] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_InsertarCompraDesdeProforma] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_CompraAutomatica_InsertarEquivalencia] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_PresentacionesProducto_Actualizar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Desactivar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_PresentacionesProducto_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_PresentacionesProducto_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_PresentacionesProducto_Listar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_PresentacionesProducto_ObtenerPorId] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_ListarParaDropdown] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Producto_Actualizar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Producto_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Producto_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_ProformaDetalle_ListarPorProforma] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Producto_Listar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Producto_ObtenerPorId] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Desactivar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Productos_ListarParaDropdown] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_ProformaProveedor_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_ProformaProveedor_Listar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_ProformaProveedor_ObtenerPorId] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_ListarParaDropdown] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_ProformaProveedorDetalle_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_ProformaProveedorDetalle_ListarPorProforma] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Desactivar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Proveedor_Actualizar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Insertar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Proveedor_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Proveedor_Insertar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Proveedor_Listar] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_Proveedor_ObtenerPorId] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadesMedida_ListarParaDropdown] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadMedida_Actualizar] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadMedida_Desactivar] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadMedida_Insertar] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadMedida_Listar] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[SP_UnidadMedida_ObtenerPorId] TO [rol_gestor_api];
-GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Cotizaciones_CompararSolicitud] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Cotizacion_CompararSolicitud] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Documento_ObtenerPorId] TO [rol_gestor_api];
 GO

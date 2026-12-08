@@ -159,7 +159,47 @@ try
         "SP_Compra_AlertasPorProducto",
         "SP_Compra_EvaluarCompra",
         "SP_Compra_HistorialPreciosPorProducto",
-        "SP_Compra_ResumenInteligentePrecios"
+        "SP_Compra_ResumenInteligentePrecios",
+        "SP_CompraAutomatica_BuscarEquivalencia",
+        "SP_CompraAutomatica_BuscarPresentacion",
+        "SP_CompraAutomatica_BuscarProducto",
+        "SP_CompraAutomatica_BuscarProveedor",
+        "SP_CompraAutomatica_InsertarCompraDesdeProforma",
+        "SP_CompraAutomatica_InsertarEquivalencia",
+        "SP_Compra_Actualizar",
+        "SP_Compra_HistorialPorProducto",
+        "SP_Compra_Insertar",
+        "SP_Compra_Listar",
+        "SP_Compra_ObtenerPorId",
+        "SP_Compra_UltimoPrecio",
+        "SP_PresentacionesProducto_Actualizar",
+        "SP_PresentacionesProducto_Desactivar",
+        "SP_PresentacionesProducto_Insertar",
+        "SP_PresentacionesProducto_Listar",
+        "SP_PresentacionesProducto_ObtenerPorId",
+        "SP_Producto_Actualizar",
+        "SP_Producto_Desactivar",
+        "SP_Producto_Insertar",
+        "SP_Producto_Listar",
+        "SP_Producto_ObtenerPorId",
+        "SP_Productos_ListarParaDropdown",
+        "SP_ProformaProveedorDetalle_Insertar",
+        "SP_ProformaProveedorDetalle_ListarPorProforma",
+        "SP_ProformaProveedor_Insertar",
+        "SP_ProformaProveedor_Listar",
+        "SP_ProformaProveedor_ObtenerPorId",
+        "SP_Proveedor_Actualizar",
+        "SP_Proveedor_Desactivar",
+        "SP_Proveedor_Insertar",
+        "SP_Proveedor_Listar",
+        "SP_Proveedor_ObtenerPorId",
+        "SP_UnidadMedida_Actualizar",
+        "SP_UnidadMedida_Desactivar",
+        "SP_UnidadMedida_Insertar",
+        "SP_UnidadMedida_Listar",
+        "SP_UnidadMedida_ObtenerPorId",
+        "SP_UnidadesMedida_ListarParaDropdown",
+        "usp_Cotizaciones_CompararSolicitud"
     ];
     await using (var legado = new SqlCommand("", connection))
     {
@@ -266,7 +306,7 @@ static async Task CreateHistory(SqlConnection connection, string fixture)
 
 static async Task VerifySchema(SqlConnection connection)
 {
-    var expected = new Dictionary<string, int> { ["U"] = 25, ["P"] = 103, ["TR"] = 16, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 25, ["F"] = 56, ["C"] = 95 };
+    var expected = new Dictionary<string, int> { ["U"] = 25, ["P"] = 95, ["TR"] = 16, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 25, ["F"] = 56, ["C"] = 95 };
     await using var command = new SqlCommand("SELECT RTRIM(type),COUNT(*) FROM sys.objects WHERE schema_id=SCHEMA_ID(N'dbo') AND is_ms_shipped=0 GROUP BY type", connection);
     await using (var reader = await command.ExecuteReaderAsync())
         while (await reader.ReadAsync())

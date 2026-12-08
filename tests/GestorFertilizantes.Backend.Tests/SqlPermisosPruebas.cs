@@ -38,7 +38,7 @@ public class SqlPermisosPruebas
         Assert.Equal(1, lector.GetInt32(2));
         Assert.Equal(0, lector.GetInt32(3));
         await lector.DisposeAsync();
-        await using var procedimiento = new SqlCommand("dbo.SP_UnidadMedida_Listar", conexion)
+        await using var procedimiento = new SqlCommand("dbo.usp_UnidadMedida_Listar", conexion)
             { CommandType = CommandType.StoredProcedure };
         await using var unidades = await procedimiento.ExecuteReaderAsync();
         Assert.True(await unidades.ReadAsync());
@@ -84,7 +84,7 @@ public class SqlPermisosPruebas
             baseProducto.Parameters.Add("@Codigo", SqlDbType.NVarChar, 40).Value = "T-" + sufijo;
             baseProducto.Parameters.Add("@Nombre", SqlDbType.NVarChar, 150).Value = "Base prueba " + sufijo;
             var idBase = Convert.ToInt32(await baseProducto.ExecuteScalarAsync());
-            await using var producto = new SqlCommand("dbo.SP_Producto_Insertar", conexion, transaccion)
+            await using var producto = new SqlCommand("dbo.usp_Producto_Insertar", conexion, transaccion)
                 { CommandType = CommandType.StoredProcedure };
             producto.Parameters.Add("@Nombre", SqlDbType.NVarChar, 150).Value = "Producto prueba " + sufijo;
             producto.Parameters.Add("@IdProductoBase", SqlDbType.Int).Value = idBase;
