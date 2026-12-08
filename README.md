@@ -17,6 +17,20 @@ Desde la raíz:
 
 Up prepara el usuario SQL limitado y la conexión del backend en appsettings.local.json. Ese archivo está excluido de Git y de publicación. La API lo carga solo en Development; ConnectionStrings__ConexionSql y los argumentos tienen prioridad. Fuera de Development se requiere configuración externa. La API valida la conexión al arrancar y rechaza configuración vacía, bases de sistema, ausencia de cifrado y usuario sa.
 
+### Datos de demostración
+
+Con la base y el backend levantados, carga un recorrido completo con un comando:
+
+    node scripts/cargar-demo.mjs
+
+Luego levanta el frontend (`npm ci` y `npm run dev` en `Control-Fertilizantes-Frontend/control-fertilizantes-app`) y abre `http://localhost:5173`. El script crea catálogos, una solicitud emitida a tres proveedores con sus respuestas validadas, un presupuesto aprobado, una reserva con la mejor oferta, la compra que la ejecuta y una segunda solicitud en borrador. Todo pasa por la API, con las mismas validaciones que la aplicación. Si los datos ya existen, no carga nada.
+
+| Comparación por kg | Revisión de una respuesta |
+|---|---|
+| ![Comparación de ofertas por kg](docs/capturas/comparacion.png) | ![Revisión de la proforma](docs/capturas/respuesta.png) |
+| **Presupuesto con reserva y compra** | **Compra con varios productos** |
+| ![Saldos del presupuesto](docs/capturas/presupuesto.png) | ![Detalle de una compra](docs/capturas/compra.png) |
+
 Productos base, marcas, productos, presentaciones, unidades y proveedores usan los contratos SQL nuevos. Los cuerpos antiguos de productos/presentaciones y las pantallas anteriores requieren migración. Consultar los [contratos](database/contracts/Contratos-backend.md).
 
 El flujo de [solicitudes y PDF](docs/Solicitudes-y-PDF.md) se puede probar desde Swagger en Development. El original se guarda en disco; respaldar la carpeta de documentos junto con la base.
