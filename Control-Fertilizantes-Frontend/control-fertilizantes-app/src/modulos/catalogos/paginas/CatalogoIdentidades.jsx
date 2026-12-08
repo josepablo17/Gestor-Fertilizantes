@@ -1,13 +1,13 @@
 import { useCallback } from "react";
 import { Link } from "react-router-dom";
-import Pagina, { Mensajes, Tarjeta } from "../componentes/comunes/Pagina.jsx";
-import AccionesRegistro from "../componentes/comunes/AccionesRegistro.jsx";
-import ContenidoListado from "../componentes/comunes/ContenidoListado.jsx";
+import Pagina, { Mensajes, Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
+import AccionesRegistro from "../../../componentes/comunes/AccionesRegistro.jsx";
+import ContenidoListado from "../../../componentes/comunes/ContenidoListado.jsx";
 import { cambiarActivoCatalogo, campoIdCatalogo, listarCatalogo } from "../api/catalogosApi.js";
-import useConsulta from "../hooks/useConsulta.js";
-import useOperacion from "../hooks/useOperacion.js";
+import useConsulta from "../../../hooks/useConsulta.js";
+import useOperacion from "../../../hooks/useOperacion.js";
 import { formulariosCatalogo } from "../utils/formulariosCatalogo.js";
-import { mostrarConfirmacion } from "../utils/alertas.js";
+import { mostrarConfirmacion } from "../../../utils/alertas.js";
 
 export default function CatalogoIdentidades({ tipo }) {
   const esBase = tipo === "productosBase";

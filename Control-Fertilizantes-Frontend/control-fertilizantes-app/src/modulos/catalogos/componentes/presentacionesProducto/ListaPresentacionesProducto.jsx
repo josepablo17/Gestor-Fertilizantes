@@ -1,18 +1,18 @@
 import { useMemo, useState } from "react";
-import { obtenerPresentacionesProducto, desactivarPresentacionProducto } from "../../api/presentacionProductoApi.js";
-import ContenidoListado from "../comunes/ContenidoListado.jsx";
-import { Mensajes } from "../comunes/Pagina.jsx";
-import useConsulta from "../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../hooks/useDesactivarRegistro.js";
-import Paginador from "../comunes/Paginador.jsx";
-import usePaginacion from "../../hooks/usePaginacion.js";
-import { filtrarPresentacionesProducto, obtenerProductosDisponibles, obtenerUnidadesMedidaDisponibles } from "../../utils/presentacionProductos.js";
-import FiltrosPresentacionesProducto from "./FiltroPresentacionProducto.jsx";
-import TablaPresentacionProductos from "./TablaPresentacionProductos.jsx";
+import { obtenerPresentacionesProducto, desactivarPresentacionProducto } from "../../api/presentacionesProductoApi.js";
+import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
+import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
+import useConsulta from "../../../../hooks/useConsulta.js";
+import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import Paginador from "../../../../componentes/comunes/Paginador.jsx";
+import usePaginacion from "../../../../hooks/usePaginacion.js";
+import { filtrarPresentacionesProducto, obtenerProductosDisponibles, obtenerUnidadesMedidaDisponibles } from "../../utils/presentacionesProducto.js";
+import FiltrosPresentacionesProducto from "./FiltroPresentacionesProducto.jsx";
+import TablaPresentacionesProducto from "./TablaPresentacionesProducto.jsx";
 
 const sinRegistros = [];
 
-export default function ListaPresentacionProductos() {
+export default function ListaPresentacionesProducto() {
   const estado = useConsulta(obtenerPresentacionesProducto);
   const presentaciones = estado.datos ?? sinRegistros;
   const operacion = useDesactivarRegistro(desactivarPresentacionProducto, estado.recargar);
@@ -57,7 +57,7 @@ export default function ListaPresentacionProductos() {
           unidadesMedidaDisponibles={unidadesMedidaDisponibles}
           onLimpiarFiltros={limpiarFiltros}
         />}>
-        <TablaPresentacionProductos presentacionesProducto={itemsPaginados}
+        <TablaPresentacionesProducto presentacionesProducto={itemsPaginados}
           ocupado={operacion.ocupado}
           onDesactivar={(item) => operacion.desactivar(item.idPresentacionProducto, item.descripcion)} />
         <Paginador {...paginador} />

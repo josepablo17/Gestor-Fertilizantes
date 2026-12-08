@@ -1,4 +1,4 @@
-import { etiquetaPresentacion, listarCatalogo, productosElegibles } from "../../../api/catalogosApi.js";
+import { etiquetaPresentacion, listarCatalogo, productosElegibles } from "../../catalogos/api/catalogosApi.js";
 import { decimalOpcional, enteroOpcional, textoOpcional } from "../../../utils/datosApi.js";
 import { numeroEditable } from "../../../utils/numeros.js";
 import { desdeDiezMilesimas, importeEnDiezMilesimas, importePositivo, prepararImputacion } from "../../presupuestos/utils/presupuesto.js";

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { obtenerCompraPorId } from "../../../api/compraApi.js";
+import { obtenerCompraPorId } from "../api/comprasApi.js";
 import Pagina, { EstadoConsulta } from "../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../hooks/useConsulta.js";
 

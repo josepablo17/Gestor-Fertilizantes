@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Pagina, { Tarjeta } from "../componentes/comunes/Pagina.jsx";
+import Pagina, { Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
 import ListaProductos from "../componentes/productos/ListaProductos.jsx";
 
 export default function Productos() {

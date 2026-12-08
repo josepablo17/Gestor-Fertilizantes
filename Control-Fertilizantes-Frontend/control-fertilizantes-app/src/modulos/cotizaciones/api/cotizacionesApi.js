@@ -1,4 +1,4 @@
-import { listarCatalogo, productosElegibles } from "../../../api/catalogosApi.js";
+import { listarCatalogo, productosElegibles } from "../../catalogos/api/catalogosApi.js";
 import { consulta, solicitar } from "../../../api/cliente.js";
 import { idRuta } from "../../../utils/datosApi.js";
 

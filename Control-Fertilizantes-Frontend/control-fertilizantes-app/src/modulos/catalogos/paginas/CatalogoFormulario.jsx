@@ -1,12 +1,12 @@
 import { useCallback, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Campo from "../componentes/comunes/Campo.jsx";
-import Pagina, { EstadoConsulta, Mensajes, Tarjeta } from "../componentes/comunes/Pagina.jsx";
-import useConsulta from "../hooks/useConsulta.js";
-import useOperacion from "../hooks/useOperacion.js";
+import Campo from "../../../componentes/comunes/Campo.jsx";
+import Pagina, { EstadoConsulta, Mensajes, Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
+import useConsulta from "../../../hooks/useConsulta.js";
+import useOperacion from "../../../hooks/useOperacion.js";
 import { campoIdCatalogo, guardarCatalogo, listarCatalogo, obtenerCatalogo, productosElegibles, unidadesElegibles } from "../api/catalogosApi.js";
 import { cuerpoCatalogo, formulariosCatalogo, valoresCatalogo } from "../utils/formulariosCatalogo.js";
-import { mismoId } from "../utils/datosApi.js";
+import { mismoId } from "../../../utils/datosApi.js";
 
 function cargarOpciones(catalogo, signal) {
   if (catalogo === "productos") return productosElegibles(signal);

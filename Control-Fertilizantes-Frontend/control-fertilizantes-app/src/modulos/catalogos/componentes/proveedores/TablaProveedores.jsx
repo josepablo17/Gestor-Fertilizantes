@@ -1,81 +1,75 @@
-import AccionesRegistro from "../comunes/AccionesRegistro.jsx";
+import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
-import {
-    formatearEstado,
-    formatearFactorConversion,
-    formatearUnidadBase
-} from "../../utils/unidadesMedida";
-
-function TablaUnidadesMedida({ unidadesMedida, onDesactivar, ocupado }) {
+function TablaProveedores({ proveedores, onDesactivar, ocupado }) {
     return (
         <div className="table-wrapper">
             <table className="table">
                 <thead>
                     <tr>
-                        <th>Código</th>
-                        <th>Nombre</th>
-                        <th>Tipo base</th>
-                        <th>Factor de conversión</th>
-                        <th>¿Es unidad base?</th>
+                        <th>Proveedor</th>
+                        <th>Contacto</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
                         <th>Estado</th>
+                        <th>Autorizado</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    {unidadesMedida.map((unidadMedida) => (
-                        <tr key={unidadMedida.idUnidadMedida}>
+                    {proveedores.map((proveedor) => (
+                        <tr key={proveedor.idProveedor}>
                             <td>
                                 <span className="table__cell-strong">
-                                    {unidadMedida.codigo || "Sin código"}
+                                    {proveedor.nombre || "Sin nombre"}
                                 </span>
                             </td>
 
                             <td>
                                 <span className="table__cell-muted">
-                                    {unidadMedida.nombre || "Sin nombre"}
+                                    {proveedor.contacto || "Sin contacto"}
                                 </span>
                             </td>
 
                             <td>
                                 <span className="table__cell-muted">
-                                    {unidadMedida.tipoBase || "Sin tipo base"}
+                                    {proveedor.telefono || "Sin teléfono"}
                                 </span>
                             </td>
 
                             <td>
                                 <span className="table__cell-muted">
-                                    {formatearFactorConversion(unidadMedida.factorConversion)}
+                                    {proveedor.correo || "Sin correo"}
                                 </span>
                             </td>
 
                             <td>
                                 <span
                                     className={
-                                        unidadMedida.esUnidadBase
+                                        proveedor.activo
                                             ? "badge badge--success"
                                             : "badge badge--neutral"
                                     }
                                 >
-                                    {formatearUnidadBase(unidadMedida.esUnidadBase)}
+                                    {proveedor.activo ? "Activo" : "Inactivo"}
                                 </span>
                             </td>
 
                             <td>
                                 <span
                                     className={
-                                        unidadMedida.activo
+                                        proveedor.esProveedorAutorizado
                                             ? "badge badge--success"
                                             : "badge badge--neutral"
                                     }
                                 >
-                                    {formatearEstado(unidadMedida.activo)}
+                                    {proveedor.esProveedorAutorizado ? "Sí" : "No"}
                                 </span>
                             </td>
 
                             <td>
-                                <AccionesRegistro rutaEdicion={`/unidadesMedida/editar/${unidadMedida.idUnidadMedida}`}
-                                  onCambiarEstado={unidadMedida.activo ? () => onDesactivar(unidadMedida) : undefined}
+                                <AccionesRegistro rutaEdicion={`/proveedores/editar/${proveedor.idProveedor}`}
+                                  onCambiarEstado={proveedor.activo ? () => onDesactivar(proveedor) : undefined}
                                   ocupado={ocupado} />
                             </td>
                         </tr>
@@ -86,4 +80,4 @@ function TablaUnidadesMedida({ unidadesMedida, onDesactivar, ocupado }) {
     );
 }
 
-export default TablaUnidadesMedida;
+export default TablaProveedores;

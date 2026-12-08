@@ -1,4 +1,4 @@
-import { consulta, solicitar } from "./cliente.js";
+import { consulta, solicitar } from "../../../api/cliente.js";
 
 export const obtenerCompraPorId = async (idCompra, signal) =>
   (await solicitar(`/Compra/ObtenerCompra/${idCompra}`, { signal })) ?? null;

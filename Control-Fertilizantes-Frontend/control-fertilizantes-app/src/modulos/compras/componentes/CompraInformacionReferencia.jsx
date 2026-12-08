@@ -1,9 +1,9 @@
 import { useCallback } from "react";
-import { obtenerUltimoPrecioCompra } from "../../api/compraApi.js";
-import useConsulta from "../../hooks/useConsulta.js";
-import { decimalOpcional } from "../../utils/datosApi.js";
-import { formatearMoneda } from "../../utils/moneda.js";
-import { EstadoConsulta, Tarjeta } from "../comunes/Pagina.jsx";
+import { obtenerUltimoPrecioCompra } from "../api/comprasApi.js";
+import useConsulta from "../../../hooks/useConsulta.js";
+import { decimalOpcional } from "../../../utils/datosApi.js";
+import { formatearMoneda } from "../../../utils/moneda.js";
+import { EstadoConsulta, Tarjeta } from "../../../componentes/comunes/Pagina.jsx";
 
 function precioPorEmpaque(cantidad, precio) {
   const empaques = Number(cantidad);

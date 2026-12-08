@@ -1,6 +1,6 @@
 import Campo from "../../../componentes/comunes/Campo.jsx";
 import { useState } from "react";
-import CompraInformacionReferencia from "../../../componentes/compras/CompraInformacionReferencia.jsx";
+import CompraInformacionReferencia from "./CompraInformacionReferencia.jsx";
 import { CamposImputacion } from "../../presupuestos/componentes/ImputacionCompra.jsx";
 import { nuevaImputacion } from "../../presupuestos/utils/presupuesto.js";
 import { criteriosImputacionCompra, opcionesPresentacion } from "../utils/documentoCompra.js";

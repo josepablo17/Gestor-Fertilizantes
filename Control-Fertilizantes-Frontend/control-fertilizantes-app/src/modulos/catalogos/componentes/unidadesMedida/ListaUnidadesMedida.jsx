@@ -1,8 +1,8 @@
-import { obtenerUnidadesMedida, desactivarUnidadMedida } from "../../api/unidadMedidaApi.js";
-import ContenidoListado from "../comunes/ContenidoListado.jsx";
-import { Mensajes } from "../comunes/Pagina.jsx";
-import useConsulta from "../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../hooks/useDesactivarRegistro.js";
+import { obtenerUnidadesMedida, desactivarUnidadMedida } from "../../api/unidadesMedidaApi.js";
+import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
+import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
+import useConsulta from "../../../../hooks/useConsulta.js";
+import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
 import { obtenerTextoResumen } from "../../utils/unidadesMedida.js";
 import TablaUnidadesMedida from "./TablaUnidadesMedida.jsx";
 

@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import { obtenerProductos, desactivarProducto } from "../../api/productosApi.js";
-import ContenidoListado from "../comunes/ContenidoListado.jsx";
-import { Mensajes } from "../comunes/Pagina.jsx";
-import useConsulta from "../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../hooks/useDesactivarRegistro.js";
-import Paginador from "../comunes/Paginador.jsx";
-import usePaginacion from "../../hooks/usePaginacion.js";
+import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
+import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
+import useConsulta from "../../../../hooks/useConsulta.js";
+import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import Paginador from "../../../../componentes/comunes/Paginador.jsx";
+import usePaginacion from "../../../../hooks/usePaginacion.js";
 import { filtrarProductos, obtenerCategoriasDisponibles } from "../../utils/productos.js";
 import FiltrosProductos from "./FiltroProductos.jsx";
 import TablaProductos from "./TablaProductos.jsx";

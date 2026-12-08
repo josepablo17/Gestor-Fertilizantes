@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ErrorApi, solicitar } from "../src/api/cliente.js";
-import { obtenerUltimoPrecioCompra } from "../src/api/compraApi.js";
+import { obtenerUltimoPrecioCompra } from "../src/modulos/compras/api/comprasApi.js";
 
 test("conserva el estado HTTP en errores de sesión y permisos, también para PDF", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 401 }));
