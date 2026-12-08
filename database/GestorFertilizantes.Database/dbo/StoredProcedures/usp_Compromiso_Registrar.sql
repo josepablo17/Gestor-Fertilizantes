@@ -15,7 +15,7 @@ BEGIN
         INSERT @Lineas SELECT IdPartida, IdOferta, Monto FROM OPENJSON(@DistribucionJson)
             WITH (IdPartida bigint '$.idPartidaPresupuesto', IdOferta bigint '$.idProformaProveedorDetalle', Monto decimal(18,4) '$.monto');
         IF EXISTS (SELECT IdPartida, IdOferta FROM @Lineas GROUP BY IdPartida, IdOferta HAVING COUNT(*) > 1)
-            THROW 52009, N'La oferta se repite dentro de la misma partida.', 1;
+            THROW 52000, N'La oferta se repite dentro de la misma partida.', 1;
         IF EXISTS (SELECT 1 FROM @Lineas WHERE (@IdSolicitudCotizacion IS NULL AND IdOferta IS NOT NULL)
             OR (@IdSolicitudCotizacion IS NOT NULL AND IdOferta IS NULL))
             THROW 52000, N'Los compromisos desde una solicitud requieren una oferta por renglón.', 1;

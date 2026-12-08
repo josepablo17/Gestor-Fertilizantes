@@ -15,7 +15,6 @@ public interface IPresupuestoRepositorio
     Task EstablecerMonto(long id, EstablecerMontoPartidaDTO datos, CancellationToken ct);
     Task Aprobar(long id, OperacionPresupuestoDTO datos, CancellationToken ct);
     Task Cerrar(long id, OperacionPresupuestoDTO datos, CancellationToken ct);
-    Task Ajustar(long id, AjustarPartidaDTO datos, CancellationToken ct);
     Task<long> RegistrarCompromiso(RegistrarCompromisoDTO datos, CancellationToken ct);
     Task FinalizarCompromiso(long id, FinalizarCompromisoDTO datos, CancellationToken ct);
     Task<OpcionesImputacionDTO> Opciones(DateOnly fecha, string moneda, int? idProducto, int? idPresentacionProducto,

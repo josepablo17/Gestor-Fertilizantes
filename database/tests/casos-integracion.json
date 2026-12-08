@@ -946,7 +946,7 @@
     "Setup": "\nDECLARE @BorradorEd bigint,@OpCrearEd uniqueidentifier=NEWID(),@OpEditarEd uniqueidentifier=NEWID();\nDECLARE @VersionEd uniqueidentifier,@PartidaEd bigint,@PartidasEd nvarchar(max)=(SELECT @Rubro AS idRubroPresupuesto,100 AS monto FOR JSON PATH);\nEXEC dbo.usp_Presupuesto_Crear N'Borrador a corregir','20270101','20271231',N'CRC',@PartidasEd,@OpCrearEd,N'Plan inicial',@BorradorEd OUTPUT,@FincaNorte;\nSET @VersionEd=@OpCrearEd;\nSELECT @PartidaEd=IdPartidaPresupuesto FROM dbo.PartidasPresupuesto WHERE IdPresupuesto=@BorradorEd;\n",
     "Sql": "SET @PartidasEd=(SELECT * FROM (SELECT @Rubro AS idRubroPresupuesto,100 AS monto UNION ALL SELECT @Rubro,200) l FOR JSON PATH); EXEC dbo.usp_Presupuesto_EditarBorrador @BorradorEd,@VersionEd,N'Duplicado','20270101','20271231',N'CRC',@PartidasEd,@OpEditarEd,@FincaNorte;",
     "Errors": [
-      52009
+      52000
     ]
   },
   {
@@ -1030,5 +1030,15 @@
     "Name": "Presupuesto: cuenta limitada puede editar borrador y establecer monto",
     "UsaPresupuesto": true,
     "Sql": "\nDECLARE @BorradorEd bigint,@OpCrearEd uniqueidentifier=NEWID(),@OpEditarEd uniqueidentifier=NEWID();\nDECLARE @VersionEd uniqueidentifier,@PartidaEd bigint,@PartidasEd nvarchar(max)=(SELECT @Rubro AS idRubroPresupuesto,100 AS monto FOR JSON PATH);\nEXEC dbo.usp_Presupuesto_Crear N'Borrador a corregir','20270101','20271231',N'CRC',@PartidasEd,@OpCrearEd,N'Plan inicial',@BorradorEd OUTPUT,@FincaNorte;\nSET @VersionEd=@OpCrearEd;\nSELECT @PartidaEd=IdPartidaPresupuesto FROM dbo.PartidasPresupuesto WHERE IdPresupuesto=@BorradorEd;\n\nCREATE USER EditorPresupuestoPrueba WITHOUT LOGIN;\nALTER ROLE rol_gestor_api ADD MEMBER EditorPresupuestoPrueba;\nEXECUTE AS USER=N'EditorPresupuestoPrueba';\nBEGIN TRY\n EXEC dbo.usp_Presupuesto_EditarBorrador @BorradorEd,@VersionEd,N'Plan revisado','20270101','20271231',N'CRC',@PartidasEd,@OpEditarEd,@FincaNorte;\n DECLARE @AprobarEd uniqueidentifier=NEWID(),@MontoEd uniqueidentifier=NEWID();\n EXEC dbo.usp_Presupuesto_Aprobar @BorradorEd,@AprobarEd,N'Aprobado';\n EXEC dbo.usp_Presupuesto_EstablecerMonto @PartidaEd,150,100,@MontoEd,N'Ampliado';\nEND TRY BEGIN CATCH\n REVERT; THROW;\nEND CATCH;\nREVERT;\nIF NOT EXISTS(SELECT 1 FROM dbo.vw_SaldosPresupuesto WHERE IdPartidaPresupuesto=@PartidaEd AND Aprobado=150)\n THROW 51901,N'No guardó con cuenta limitada',1;\n"
+  },
+  {
+    "Name": "Presupuesto: rechaza un identificador de operación vacío",
+    "Sql": "EXEC dbo.usp_Presupuesto_AjustarPartida @PartidaNorte,100,'00000000-0000-0000-0000-000000000000',N'Ajuste sin operación';",
+    "Errors": [
+      52000
+    ],
+    "Setup": "",
+    "BeforeEmit": "",
+    "UsaPresupuesto": true
   }
 ]
