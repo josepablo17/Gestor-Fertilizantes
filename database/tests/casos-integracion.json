@@ -111,6 +111,13 @@
     ]
   },
   {
+    "Name": "Moneda distinta de CRC o USD rechazada",
+    "Sql": "UPDATE dbo.ProformasProveedor SET Moneda='EUR' WHERE IdProformaProveedor=@Q;",
+    "Errors": [
+      547
+    ]
+  },
+  {
     "Name": "Cantidad negativa rechazada",
     "Sql": "UPDATE dbo.ProformasProveedorDetalle SET Cantidad=-1 WHERE IdProformaProveedorDetalle=@QD;",
     "Errors": [
