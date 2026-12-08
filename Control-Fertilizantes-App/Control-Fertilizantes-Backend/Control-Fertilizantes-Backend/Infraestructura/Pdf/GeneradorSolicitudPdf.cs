@@ -424,7 +424,9 @@ public class GeneradorSolicitudPdf : IGeneradorSolicitudPdf
             var fondo = calculado ? "0.93 0.97 0.95" : "0.94 0.97 1";
             var flecha = opciones is null ? "" : FormattableString.Invariant($"0.24 0.38 0.40 rg {ancho - 12} {alto / 2 + 2} m {ancho - 5} {alto / 2 + 2} l {ancho - 8.5} {alto / 2 - 2} l h f ");
             var comandos = FormattableString.Invariant($"q {fondo} rg 0 0 {ancho} {alto} re f 0.55 0.67 0.76 RG 0.5 w 0.5 0.5 {ancho - 1} {alto - 1} re S {flecha}/Tx BMC q 2 2 {Math.Max(0, ancho - 4)} {Math.Max(0, alto - 4)} re W n BT /Helv 10 Tf 0 g 3 {Math.Max(2, alto - 12)} Td ({literal}) Tj ET Q EMC Q");
-            aparicion.CreateStream(Encoding.ASCII.GetBytes(comandos)); documento.Internals.AddObject(aparicion);
+            // La fuente del formulario usa WinAnsiEncoding: las letras con tilde y la ñ ocupan
+            // los mismos bytes en Latin-1, que .NET trae sin registrar páginas de códigos.
+            aparicion.CreateStream(Encoding.Latin1.GetBytes(comandos)); documento.Internals.AddObject(aparicion);
             var ap = new PdfDictionary(documento); ap.Elements["/N"] = aparicion.Reference; campo.Elements["/AP"] = ap;
             documento.Internals.AddObject(campo);
             var referencia = campo.Reference ?? throw new InvalidOperationException("El campo PDF no fue registrado.");

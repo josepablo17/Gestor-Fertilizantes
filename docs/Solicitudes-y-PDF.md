@@ -18,9 +18,9 @@ Las operaciones están en `/api/solicitudes-cotizacion`:
 | Emitir | `POST /{id}/emision` | Requiere nombre del cliente, renglones y proveedores. Congela los datos de los renglones. |
 | Crear PDF | `POST /{id}/destinatarios/{dest}/documento` | 200 con metadatos, plantilla y SHA-256. Devuelve el mismo original al repetir. |
 | Descargar | `GET /{id}/destinatarios/{dest}/documento` | Adjunto `application/pdf`. |
-| Registrar envío | `POST /{id}/destinatarios/{dest}/envios` | Registra el envío real una vez. Acepta `{}` para usar la hora actual o `fechaEnvio` con zona horaria. |
+| Registrar envío | `POST /{id}/destinatarios/{dest}/envios` | Registra el envío real una vez. Acepta `{}` para usar la hora actual o `fechaEnvio` con zona horaria. Si la proforma ya se cargó, `fechaEnvio` es obligatoria, no puede ser posterior a la primera respuesta y el destinatario pasa directo a `Respondida`. |
 | Crear revisión | `POST /{id}/revisiones` | 201 con un borrador de nueva versión, sin documentos ni envíos heredados. |
-| Cerrar o cancelar | `PUT /{id}/estado` | Recibe `Cerrada` o `Cancelada` en la propiedad `estado`. |
+| Cerrar o cancelar | `PUT /{id}/estado` | Recibe `Cerrada` (solo desde `Emitida`) o `Cancelada` (desde `Borrador` o `Emitida`) en la propiedad `estado`. Otro cambio responde 409. |
 
 Ejemplo de cuerpo para crear o reemplazar un borrador (sustituir los IDs por los de la base):
 
@@ -42,7 +42,7 @@ Ejemplo de cuerpo para crear o reemplazar un borrador (sustituir los IDs por los
 }
 ```
 
-El máximo es de 100 renglones y 50 proveedores por solicitud. La cantidad expresa empaques (hasta cuatro decimales). SQL copia la presentación, el contenido, la unidad y los datos comerciales del catálogo. El nombre del proveedor en el PDF se toma al generar el original. Una vez generado, descargarlo o volver a solicitar su generación conserva los bytes originales y deja el envío pendiente hasta registrarlo explícitamente.
+El máximo es de 100 renglones y 50 proveedores por solicitud; SQL también lo impone. Un renglón o proveedor repetido es un error de datos (400). Los estados de un destinatario son `PendienteEnvio`, `Enviada` y `Respondida`. La cantidad expresa empaques (hasta cuatro decimales). SQL copia la presentación, el contenido, la unidad y los datos comerciales del catálogo. El nombre del proveedor en el PDF se toma al generar el original. Una vez generado, descargarlo o volver a solicitar su generación conserva los bytes originales y deja el envío pendiente hasta registrarlo explícitamente.
 
 ## Contrato del formulario GF-SOL-2
 

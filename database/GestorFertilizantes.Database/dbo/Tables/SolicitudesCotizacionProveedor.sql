@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[SolicitudesCotizacionProveedor] (
     [Observaciones]                  NVARCHAR (1000) NULL,
     CONSTRAINT [PK_SolicitudesProveedor] PRIMARY KEY CLUSTERED ([IdSolicitudCotizacionProveedor] ASC),
     CONSTRAINT [CK_SolicitudesProveedor_Envio] CHECK (NOT ([Estado]='Respondida' OR [Estado]='Enviada') OR [FechaEnvio] IS NOT NULL AND [IdDocumentoEnviado] IS NOT NULL),
-    CONSTRAINT [CK_SolicitudesProveedor_Estado] CHECK ([Estado]='Cancelada' OR [Estado]='Declinada' OR [Estado]='Respondida' OR [Estado]='Enviada' OR [Estado]='PendienteEnvio'),
+    CONSTRAINT [CK_SolicitudesProveedor_Estado] CHECK ([Estado]='Respondida' OR [Estado]='Enviada' OR [Estado]='PendienteEnvio'),
     CONSTRAINT [CK_SolicitudesProveedor_Fechas] CHECK ([FechaRespuesta] IS NULL OR [FechaEnvio] IS NULL OR [FechaRespuesta]>=[FechaEnvio]),
     CONSTRAINT [CK_SolicitudesProveedor_Respuesta] CHECK ([Estado]<>'Respondida' OR [FechaRespuesta] IS NOT NULL),
     CONSTRAINT [FK_SolicitudesProveedor_Documento] FOREIGN KEY ([IdDocumentoEnviado]) REFERENCES [dbo].[Documentos] ([IdDocumento]),

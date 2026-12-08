@@ -736,6 +736,39 @@
     "BeforeEmit": ""
   },
   {
+    "Name": "Solicitud: registrar el envío después de cargar la respuesta deja el destinatario Respondida",
+    "Setup": "DECLARE @Q3 int,@Doc3 bigint;\nEXEC dbo.usp_Proforma_GuardarBorrador @SP3,@DocumentoOtro,NULL,@Cabecera,@Lineas,@Q3 OUTPUT;\nINSERT dbo.Documentos(NombreOriginal,RutaAlmacenamiento,Sha256,TamanoBytes,Origen,VersionPlantilla)\nVALUES(N'envio-tardio.pdf',N'pruebas-rollback/envio-tardio.pdf',HASHBYTES('SHA2_256',N'envio-tardio'),100,'Generado',N'1');\nSET @Doc3=SCOPE_IDENTITY();\nEXEC dbo.usp_Solicitud_AsignarDocumento @S1,@SP3,@Doc3;\n",
+    "Sql": "DECLARE @Antes datetime2(3)=DATEADD(minute,-5,SYSUTCDATETIME());\nEXEC dbo.usp_Solicitud_RegistrarEnvio @SP3,@Doc3,@Antes;\nIF NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionProveedor WHERE IdSolicitudCotizacionProveedor=@SP3 AND Estado='Respondida' AND FechaEnvio=@Antes AND FechaRespuesta>=@Antes) THROW 51901,N'El destinatario con respuesta quedo sin marcar como Respondida',1;",
+    "BeforeEmit": "DECLARE @SP3 bigint;\nINSERT dbo.SolicitudesCotizacionProveedor(IdSolicitudCotizacion,IdProveedor) VALUES(@S1,@OtroProveedor);\nSET @SP3=SCOPE_IDENTITY();\n"
+  },
+  {
+    "Name": "Solicitud: no se registra un envío posterior a la respuesta recibida",
+    "Setup": "DECLARE @Q3 int,@Doc3 bigint;\nEXEC dbo.usp_Proforma_GuardarBorrador @SP3,@DocumentoOtro,NULL,@Cabecera,@Lineas,@Q3 OUTPUT;\nINSERT dbo.Documentos(NombreOriginal,RutaAlmacenamiento,Sha256,TamanoBytes,Origen,VersionPlantilla)\nVALUES(N'envio-tardio.pdf',N'pruebas-rollback/envio-tardio.pdf',HASHBYTES('SHA2_256',N'envio-tardio'),100,'Generado',N'1');\nSET @Doc3=SCOPE_IDENTITY();\nEXEC dbo.usp_Solicitud_AsignarDocumento @S1,@SP3,@Doc3;\n",
+    "Sql": "DECLARE @Despues datetime2(3)=DATEADD(minute,5,(SELECT MIN(FechaCreacion) FROM dbo.ProformasProveedor WHERE IdSolicitudCotizacionProveedor=@SP3));\nEXEC dbo.usp_Solicitud_RegistrarEnvio @SP3,@Doc3,@Despues;",
+    "Errors": [
+      52000
+    ],
+    "BeforeEmit": "DECLARE @SP3 bigint;\nINSERT dbo.SolicitudesCotizacionProveedor(IdSolicitudCotizacion,IdProveedor) VALUES(@S1,@OtroProveedor);\nSET @SP3=SCOPE_IDENTITY();\n"
+  },
+  {
+    "Name": "Solicitud: no admite mas de 100 renglones",
+    "Setup": "",
+    "Sql": "DECLARE @Nueva101 bigint=NULL,@L101 nvarchar(max)=(SELECT TOP(101) ROW_NUMBER() OVER(ORDER BY (SELECT NULL)) AS numeroLinea,@P AS idProducto,@PP AS idPresentacionProducto,1 AS cantidadEmpaques FROM sys.all_objects FOR JSON PATH);\nEXEC dbo.usp_Solicitud_GuardarBorrador N'X','2026-10-16',NULL,NULL,NULL,@L101,N'[]',@Nueva101 OUTPUT;",
+    "Errors": [
+      52000
+    ],
+    "BeforeEmit": ""
+  },
+  {
+    "Name": "Solicitud: cerrar un borrador se rechaza por su estado",
+    "Setup": "DECLARE @Borrador bigint;\nEXEC dbo.usp_Solicitud_GuardarBorrador @FechaSolicitud='20260401',@LineasJson=N'[]',@ProveedoresJson=N'[]',@IdSolicitudCotizacion=@Borrador OUTPUT;\n",
+    "Sql": "EXEC dbo.usp_Solicitud_CambiarEstado @Borrador,'Cerrada';",
+    "Errors": [
+      52010
+    ],
+    "BeforeEmit": ""
+  },
+  {
     "Name": "Conciliación: cabecera que cuadra registra comprobación sin motivo manual",
     "Sql": "EXEC dbo.usp_Proforma_Conciliar @IdProformaProveedor=@Q,@EstadoConciliacion='Conciliada';\nIF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@Q AND EstadoConciliacion='Conciliada' AND JustificacionConciliacion LIKE N'%Comprobacion aritmetica de cabecera%') THROW 51901,N'No registró la comprobación',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.CambiosCotizacion WHERE IdProformaProveedor=@Q AND Motivo LIKE N'%Comprobacion aritmetica de cabecera%') THROW 51901,N'No registró la auditoría',1;",
     "Setup": "",

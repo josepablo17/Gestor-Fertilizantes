@@ -82,6 +82,7 @@ public class SolicitudRepositorio(IConexionBD conexionBD) : ISolicitudRepositori
         using var conexion = (SqlConnection)conexionBD.ObtenerConexion();
         await conexion.OpenAsync(cancelacion);
         await using var transaccion = (SqlTransaction)await conexion.BeginTransactionAsync(cancelacion);
+        var confirmando = false;
         try
         {
             var p = new DynamicParameters();
@@ -97,8 +98,14 @@ public class SolicitudRepositorio(IConexionBD conexionBD) : ISolicitudRepositori
             await conexion.ExecuteAsync(Comando("usp_Solicitud_AsignarDocumento", new
             { IdSolicitudCotizacion = idSolicitud, IdSolicitudCotizacionProveedor = idDestinatario, IdDocumento = id }, cancelacion, transaccion));
             // Una cancelacion del cliente no debe interrumpir la confirmacion iniciada.
+            confirmando = true;
             await transaccion.CommitAsync(CancellationToken.None);
             return id;
+        }
+        catch (Exception error) when (confirmando)
+        {
+            // El resultado del COMMIT es incierto: el archivo puede estar registrado.
+            throw new ConfirmacionRegistroIncierta(error);
         }
         catch (SqlException error) when (error.Number == 52009)
         {
@@ -107,7 +114,8 @@ public class SolicitudRepositorio(IConexionBD conexionBD) : ISolicitudRepositori
         }
         catch
         {
-            try { await transaccion.RollbackAsync(CancellationToken.None); } catch (Exception) { /* Conservar el archivo si el resultado del commit es incierto. */ }
+            // Aun no se envio COMMIT; cerrar la conexion tambien revierte la transaccion.
+            try { await transaccion.RollbackAsync(CancellationToken.None); } catch (Exception error) when (error is SqlException or InvalidOperationException) { }
             throw;
         }
     }
