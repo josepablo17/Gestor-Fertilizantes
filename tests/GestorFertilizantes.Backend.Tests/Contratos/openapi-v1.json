@@ -98,7 +98,7 @@
     "/api/Compra/ListarCompra": {
       "get": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "responses": {
           "200": {
@@ -110,7 +110,7 @@
     "/api/Compra/ObtenerCompra/{idCompra}": {
       "get": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "parameters": [
           {
@@ -133,7 +133,7 @@
     "/api/Compra/InsertarCompra": {
       "post": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "requestBody": {
           "content": {
@@ -164,7 +164,7 @@
     "/api/Compra/ActualizarCompra": {
       "put": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "requestBody": {
           "content": {
@@ -195,7 +195,7 @@
     "/api/Compra/HistorialPorProducto/{idProducto}": {
       "get": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "parameters": [
           {
@@ -218,7 +218,7 @@
     "/api/Compra/ObtenerUltimoPrecio": {
       "get": {
         "tags": [
-          "Compra"
+          "Compras"
         ],
         "parameters": [
           {
@@ -550,7 +550,7 @@
     "/api/Marca/ListarMarca": {
       "get": {
         "tags": [
-          "Marca"
+          "Marcas"
         ],
         "parameters": [
           {
@@ -596,7 +596,7 @@
     "/api/Marca/ObtenerMarca/{idMarca}": {
       "get": {
         "tags": [
-          "Marca"
+          "Marcas"
         ],
         "parameters": [
           {
@@ -636,7 +636,7 @@
     "/api/Marca/InsertarMarca": {
       "post": {
         "tags": [
-          "Marca"
+          "Marcas"
         ],
         "requestBody": {
           "content": {
@@ -684,7 +684,7 @@
     "/api/Marca/ActualizarMarca": {
       "put": {
         "tags": [
-          "Marca"
+          "Marcas"
         ],
         "requestBody": {
           "content": {
@@ -732,7 +732,7 @@
     "/api/Marca/CambiarActivo/{idMarca}": {
       "put": {
         "tags": [
-          "Marca"
+          "Marcas"
         ],
         "parameters": [
           {
@@ -791,7 +791,7 @@
     "/api/PresentacionProducto/ListarPresentacionesProducto": {
       "get": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "parameters": [
           {
@@ -838,7 +838,7 @@
     "/api/PresentacionProducto/ObtenerPresentacionProducto/{idPresentacionProducto}": {
       "get": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "parameters": [
           {
@@ -878,7 +878,7 @@
     "/api/PresentacionProducto/InsertarPresentacionProducto": {
       "post": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "requestBody": {
           "content": {
@@ -926,7 +926,7 @@
     "/api/PresentacionProducto/ActualizarPresentacionProducto": {
       "put": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "requestBody": {
           "content": {
@@ -974,7 +974,7 @@
     "/api/PresentacionProducto/Desactivar/{idPresentacionProducto}": {
       "delete": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "parameters": [
           {
@@ -1014,7 +1014,7 @@
     "/api/PresentacionProducto/ListarProductosDropdown": {
       "get": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "responses": {
           "200": {
@@ -1043,7 +1043,7 @@
     "/api/PresentacionProducto/ListarUnidadesMedidaDropdown": {
       "get": {
         "tags": [
-          "PresentacionProducto"
+          "PresentacionesProducto"
         ],
         "responses": {
           "200": {
@@ -1963,7 +1963,7 @@
     "/api/Producto/ListarProducto": {
       "get": {
         "tags": [
-          "Producto"
+          "Productos"
         ],
         "parameters": [
           {
@@ -2025,7 +2025,7 @@
     "/api/Producto/ObtenerProducto/{idProducto}": {
       "get": {
         "tags": [
-          "Producto"
+          "Productos"
         ],
         "parameters": [
           {
@@ -2065,7 +2065,7 @@
     "/api/Producto/InsertarProducto": {
       "post": {
         "tags": [
-          "Producto"
+          "Productos"
         ],
         "requestBody": {
           "content": {
@@ -2113,7 +2113,7 @@
     "/api/Producto/ActualizarProducto": {
       "put": {
         "tags": [
-          "Producto"
+          "Productos"
         ],
         "requestBody": {
           "content": {
@@ -2161,7 +2161,7 @@
     "/api/Producto/Desactivar/{idProducto}": {
       "delete": {
         "tags": [
-          "Producto"
+          "Productos"
         ],
         "parameters": [
           {
@@ -2201,7 +2201,7 @@
     "/api/ProductoBase/ListarProductoBase": {
       "get": {
         "tags": [
-          "ProductoBase"
+          "ProductosBase"
         ],
         "parameters": [
           {
@@ -2247,7 +2247,7 @@
     "/api/ProductoBase/ObtenerProductoBase/{idProductoBase}": {
       "get": {
         "tags": [
-          "ProductoBase"
+          "ProductosBase"
         ],
         "parameters": [
           {
@@ -2287,7 +2287,7 @@
     "/api/ProductoBase/InsertarProductoBase": {
       "post": {
         "tags": [
-          "ProductoBase"
+          "ProductosBase"
         ],
         "requestBody": {
           "content": {
@@ -2335,7 +2335,7 @@
     "/api/ProductoBase/ActualizarProductoBase": {
       "put": {
         "tags": [
-          "ProductoBase"
+          "ProductosBase"
         ],
         "requestBody": {
           "content": {
@@ -2383,7 +2383,7 @@
     "/api/ProductoBase/CambiarActivo/{idProductoBase}": {
       "put": {
         "tags": [
-          "ProductoBase"
+          "ProductosBase"
         ],
         "parameters": [
           {
@@ -2442,7 +2442,7 @@
     "/api/Proveedor/ListarProveedor": {
       "get": {
         "tags": [
-          "Proveedor"
+          "Proveedores"
         ],
         "parameters": [
           {
@@ -2488,7 +2488,7 @@
     "/api/Proveedor/ObtenerProveedor/{idProveedor}": {
       "get": {
         "tags": [
-          "Proveedor"
+          "Proveedores"
         ],
         "parameters": [
           {
@@ -2528,7 +2528,7 @@
     "/api/Proveedor/InsertarProveedor": {
       "post": {
         "tags": [
-          "Proveedor"
+          "Proveedores"
         ],
         "requestBody": {
           "content": {
@@ -2576,7 +2576,7 @@
     "/api/Proveedor/ActualizarProveedor": {
       "put": {
         "tags": [
-          "Proveedor"
+          "Proveedores"
         ],
         "requestBody": {
           "content": {
@@ -2624,7 +2624,7 @@
     "/api/Proveedor/Desactivar/{idProveedor}": {
       "delete": {
         "tags": [
-          "Proveedor"
+          "Proveedores"
         ],
         "parameters": [
           {
@@ -2664,7 +2664,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/destinatarios/{idDestinatario}/respuestas": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2734,7 +2734,7 @@
       },
       "get": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2801,7 +2801,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}": {
       "get": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2841,7 +2841,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/documento": {
       "get": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2872,7 +2872,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/cabecera": {
       "put": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2931,7 +2931,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/lineas": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -2990,7 +2990,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/lineas/{idLinea}": {
       "put": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3058,7 +3058,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/lineas/{idLinea}/revision": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3126,7 +3126,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/conciliacion": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3185,7 +3185,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/validacion": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3225,7 +3225,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/cancelacion": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3284,7 +3284,7 @@
     "/api/respuestas-cotizacion/{idRespuesta}/revisiones": {
       "post": {
         "tags": [
-          "RespuestaCotizacion"
+          "RespuestasCotizacion"
         ],
         "parameters": [
           {
@@ -3324,7 +3324,7 @@
     "/api/solicitudes-cotizacion": {
       "get": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3390,7 +3390,7 @@
       },
       "post": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "requestBody": {
           "content": {
@@ -3438,7 +3438,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}": {
       "get": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3478,7 +3478,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/borrador": {
       "put": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3537,7 +3537,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/emision": {
       "post": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3577,7 +3577,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/revisiones": {
       "post": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3617,7 +3617,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/estado": {
       "put": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3676,7 +3676,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/destinatarios/{idDestinatario}/documento": {
       "post": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3723,7 +3723,7 @@
       },
       "get": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3763,7 +3763,7 @@
     "/api/solicitudes-cotizacion/{idSolicitud}/destinatarios/{idDestinatario}/envios": {
       "post": {
         "tags": [
-          "SolicitudCotizacion"
+          "SolicitudesCotizacion"
         ],
         "parameters": [
           {
@@ -3831,7 +3831,7 @@
     "/api/UnidadMedida/ListarUnidadMedida": {
       "get": {
         "tags": [
-          "UnidadMedida"
+          "UnidadesMedida"
         ],
         "parameters": [
           {
@@ -3870,7 +3870,7 @@
     "/api/UnidadMedida/ObtenerUnidadMedida/{idUnidadMedida}": {
       "get": {
         "tags": [
-          "UnidadMedida"
+          "UnidadesMedida"
         ],
         "parameters": [
           {
@@ -3910,7 +3910,7 @@
     "/api/UnidadMedida/InsertarUnidadMedida": {
       "post": {
         "tags": [
-          "UnidadMedida"
+          "UnidadesMedida"
         ],
         "requestBody": {
           "content": {
@@ -3958,7 +3958,7 @@
     "/api/UnidadMedida/ActualizarUnidadMedida": {
       "put": {
         "tags": [
-          "UnidadMedida"
+          "UnidadesMedida"
         ],
         "requestBody": {
           "content": {
@@ -4006,7 +4006,7 @@
     "/api/UnidadMedida/Desactivar/{idUnidadMedida}": {
       "delete": {
         "tags": [
-          "UnidadMedida"
+          "UnidadesMedida"
         ],
         "parameters": [
           {

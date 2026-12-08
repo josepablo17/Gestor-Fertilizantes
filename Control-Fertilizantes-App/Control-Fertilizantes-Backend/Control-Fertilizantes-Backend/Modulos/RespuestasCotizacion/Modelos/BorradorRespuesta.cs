@@ -1,0 +1,3 @@
+namespace Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Modelos;
+
+public sealed record BorradorRespuesta(CabeceraGuardarRespuesta Cabecera, IReadOnlyList<LineaGuardarRespuesta> Lineas, ExtraccionProforma Extraccion);

@@ -21,3 +21,18 @@ El perfil de publicación usa `DropObjectsNotInSource=False`, así que el DACPAC
 1. Agregar `DROP PROCEDURE IF EXISTS dbo.<NombreAnterior>;` en `Scripts/PostDeployment.sql`.
 2. Agregar el nombre anterior a `procedimientosRetirados` en `database/tests/GestorFertilizantes.Database.Tests/Program.cs`. La prueba lo crea en una base existente y comprueba que el despliegue lo elimina.
 3. Actualizar el `GRANT EXECUTE` de `Security/rol_gestor_api.sql` y el conteo de procedimientos de esa misma prueba.
+
+## Backend (C#)
+
+| Elemento | Patrón | Ejemplo |
+| --- | --- | --- |
+| Controlador | `<Recurso en plural>Controller` | `ProductosController`, `SolicitudesCotizacionController` |
+| Servicio | `<Entidad>Servicio` + `I<Entidad>Servicio` | `ProductoServicio` |
+| Repositorio | `<Entidad>Repositorio` + `I<Entidad>Repositorio` | `ProductoRepositorio` |
+| DTO de entrada | `<Entidad><Accion>DTO` en `DTOs/Entradas` | `ProductoCrearDTO` |
+| DTO de salida | `<Entidad><Vista>DTO` en `DTOs/Salidas` | `ProductoListarDTO` |
+
+- **Un tipo público por archivo**, y el archivo se llama igual que el tipo. Así `PartidaInicialDTO` se encuentra en `PartidaInicialDTO.cs` y no dentro de un archivo con otros diez tipos.
+- **Cada controlador fija su ruta** con `[Route("api/...")]` y nunca usa `[controller]`. Si la URL dependiera del nombre de la clase, renombrarla rompería el frontend. La prueba `Las_rutas_no_dependen_del_nombre_de_la_clase_del_controlador` lo comprueba.
+- **La carpeta del repositorio es la de su módulo**: `Infraestructura/Persistencia/Repositorios/<Modulo>/`, con el mismo nombre que `Modulos/<Modulo>/`.
+- Los namespaces siguen las carpetas.

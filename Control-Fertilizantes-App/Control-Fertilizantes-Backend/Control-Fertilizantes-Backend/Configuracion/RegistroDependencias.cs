@@ -14,7 +14,7 @@ using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Co
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Presupuestos;
 using Control_Fertilizantes_Backend.Modulos.Presupuestos.Contratos;
 using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.ComparacionCotizaciones;
-using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Proformas;
+using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.RespuestasCotizacion;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Servicios;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.Contratos;
@@ -27,7 +27,7 @@ using Control_Fertilizantes_Backend.Modulos.Compras.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Compras.Servicios;
 using Microsoft.Extensions.Options;
 using Control_Fertilizantes_Backend.Infraestructura.Archivos;
-using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.Solicitudes;
+using Control_Fertilizantes_Backend.Infraestructura.Persistencia.Repositorios.SolicitudesCotizacion;
 using Control_Fertilizantes_Backend.Modulos.Documentos.Contratos;
 using Control_Fertilizantes_Backend.Modulos.SolicitudesCotizacion.Contratos;
 using Control_Fertilizantes_Backend.Modulos.SolicitudesCotizacion.Servicios;

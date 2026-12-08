@@ -30,7 +30,7 @@ public class OrganizacionPruebas
             ValidateScopes = true
         });
         using var alcance = proveedor.CreateScope();
-        var controladores = typeof(ProductoController).Assembly.GetTypes()
+        var controladores = typeof(ProductosController).Assembly.GetTypes()
             .Where(tipo => !tipo.IsAbstract && typeof(ControllerBase).IsAssignableFrom(tipo))
             .ToArray();
         Assert.NotEmpty(controladores);
@@ -39,6 +39,19 @@ public class OrganizacionPruebas
             var controlador = ActivatorUtilities.CreateInstance(alcance.ServiceProvider, tipo);
             Assert.IsAssignableFrom<ControllerBase>(controlador);
         }
+    }
+
+    [Fact]
+    public void Las_rutas_no_dependen_del_nombre_de_la_clase_del_controlador()
+    {
+        // Con [controller] la URL cambia si se renombra la clase. Cada controlador fija su ruta.
+        var sinRutaFija = typeof(ProductosController).Assembly.GetTypes()
+            .Where(tipo => !tipo.IsAbstract && typeof(ControllerBase).IsAssignableFrom(tipo))
+            .Where(tipo => tipo.GetCustomAttributes(typeof(RouteAttribute), true).Cast<RouteAttribute>()
+                .All(ruta => ruta.Template.Contains("[controller]")))
+            .Select(tipo => tipo.Name)
+            .ToArray();
+        Assert.Empty(sinRutaFija);
     }
 }
 
