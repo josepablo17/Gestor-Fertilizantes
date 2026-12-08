@@ -4,7 +4,7 @@ CREATE FUNCTION dbo.ufn_Compra_UltimoPrecio
     @IdPresentacionProducto int,
     @Moneda nvarchar(10),
     @FechaLimite date,
-    @IdCompraLimite int
+    @IdCompraLimite bigint
 )
 RETURNS TABLE
 AS

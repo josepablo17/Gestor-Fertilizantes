@@ -2,7 +2,7 @@ namespace Control_Fertilizantes_Backend.Modulos.Compras.DTOs.Salidas
 {
     public class CompraDetalleDTO
     {
-        public int IdCompra { get; set; }
+        public long IdCompra { get; set; }
         public long? IdCompraCabecera { get; set; }
 
         public int IdProducto { get; set; }
@@ -24,7 +24,7 @@ namespace Control_Fertilizantes_Backend.Modulos.Compras.DTOs.Salidas
         public string? Moneda { get; set; }
         public decimal PrecioUnitarioCalculado { get; set; }
 
-        public int? IdCompraAnterior { get; set; }
+        public long? IdCompraAnterior { get; set; }
         public decimal? PrecioUnitarioAnterior { get; set; }
         public decimal? DiferenciaPrecio { get; set; }
         public decimal? PorcentajeCambioPrecio { get; set; }

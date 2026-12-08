@@ -172,12 +172,6 @@ Las firmas siguientes se extraen de la instancia aplicada. La definición comple
 CREATE   PROCEDURE dbo.usp_Compra_Actualizar @IdCompra bigint,@IdProducto int,@IdProveedor int,@IdPresentacionProducto int,@FechaCompra date,@CantidadComprada decimal(18,4),@PrecioTotal decimal(18,4),@Moneda nvarchar(10),@Observaciones nvarchar(500)=NULL
 ```
 
-### usp_Compra_HistorialPorProducto
-
-```sql
-CREATE   PROCEDURE dbo.usp_Compra_HistorialPorProducto @IdProducto int,@Moneda nvarchar(10)=NULL
-```
-
 ### usp_Compra_Insertar
 
 ```sql
@@ -185,12 +179,6 @@ CREATE   PROCEDURE dbo.usp_Compra_Insertar @IdProducto int,@IdProveedor int,@IdP
  @DistribucionPresupuestoJson nvarchar(max)=NULL,@IdOperacionPresupuesto uniqueidentifier=NULL,
  @MotivoPresupuesto nvarchar(500)=NULL,@MotivoExcesoPresupuesto nvarchar(500)=NULL,
  @IdCompraCabecera bigint=NULL,@NumeroLinea int=NULL,@IdCompraInsertada bigint=NULL OUTPUT,@DevolverResultado bit=1
-```
-
-### usp_Compra_Listar
-
-```sql
-CREATE   PROCEDURE dbo.usp_Compra_Listar @Moneda nvarchar(10)=NULL,@Pagina int=1,@TamanoPagina int=50
 ```
 
 ### usp_Compra_ObtenerPorId
@@ -435,25 +423,6 @@ CREATE   PROCEDURE dbo.usp_Documento_ObtenerPorId @IdDocumento bigint
 CREATE   PROCEDURE dbo.usp_Documento_Registrar
  @NombreOriginal nvarchar(255),@RutaAlmacenamiento nvarchar(800),@Sha256 varbinary(max),@TamanoBytes bigint,
  @Origen varchar(20),@VersionPlantilla nvarchar(40)=NULL,@IdDocumento bigint OUTPUT
-```
-
-### usp_Equivalencia_Actualizar
-
-```sql
-CREATE   PROCEDURE dbo.usp_Equivalencia_Actualizar
- @IdEquivalencia int,@CodigoProveedor nvarchar(100)=NULL,@DescripcionProveedor nvarchar(300),@IdProducto int,@IdPresentacionProducto int=NULL
-```
-
-### usp_Equivalencia_CambiarActivo
-
-```sql
-CREATE   PROCEDURE dbo.usp_Equivalencia_CambiarActivo @IdEquivalencia int,@Activo bit
-```
-
-### usp_Equivalencia_Listar
-
-```sql
-CREATE   PROCEDURE dbo.usp_Equivalencia_Listar @IdProveedor int,@SoloActivos bit=1
 ```
 
 ### usp_Importacion_ListarPorDocumento

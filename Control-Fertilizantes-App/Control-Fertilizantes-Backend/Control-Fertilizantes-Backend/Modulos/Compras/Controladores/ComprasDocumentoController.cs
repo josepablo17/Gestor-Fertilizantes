@@ -15,7 +15,7 @@ public sealed class ComprasDocumentoController(ICompraDocumentoRepositorio repos
 {
     [HttpGet]
     public async Task<ApiRespuesta<ComprasDocumentoPaginaDTO>> Listar(
-        [FromQuery, StringLength(150)] string? busqueda, [FromQuery, RegularExpression("CRC|USD")] string? moneda,
+        [FromQuery, StringLength(150)] string? busqueda, [FromQuery, RegularExpression("^(CRC|USD)$", ErrorMessage = "La moneda debe ser CRC o USD.")] string? moneda,
         [FromQuery] DateOnly? fecha, [FromQuery, Range(1, int.MaxValue)] int pagina = 1,
         [FromQuery, Range(1, 100)] int tamanoPagina = 20, CancellationToken ct = default) =>
         ApiRespuesta<ComprasDocumentoPaginaDTO>.CrearExito("Compras consultadas.",

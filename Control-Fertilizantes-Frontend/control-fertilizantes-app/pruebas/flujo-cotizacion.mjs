@@ -329,14 +329,22 @@ try {
   const altaPresentacionSegunda = await pagina.request.post(new URL("/api/PresentacionProducto/InsertarPresentacionProducto", origen).href,
     { data: { idProducto: idSegundo, idUnidadMedida: presentacion.idUnidadMedida, descripcion: "Bolsa secundaria", cantidad: 5 } });
   assert.ok(altaPresentacionSegunda.ok(), await altaPresentacionSegunda.text());
-  const urlCompra = new URL("/api/Compra/InsertarCompra", origen).href;
+  const urlCompra = new URL("/api/compras-documento", origen).href;
   const datosCompra = { idProducto, idPresentacionProducto, idProveedor: anterior.idProveedor,
     fechaCompra: new Date(Date.now() - 86400000).toISOString().slice(0, 10),
     cantidadComprada: 2, precioTotal: 250, moneda: "USD" };
+  // Compra de un solo producto con la API de documentos.
+  function documentoCompra(datos) {
+    const d = { ...datosCompra, ...datos };
+    return { idOperacion: randomUUID(), idProveedor: d.idProveedor, fechaCompra: d.fechaCompra, moneda: d.moneda,
+      numeroFactura: d.numeroFactura ?? null, lineas: [{ idProducto: d.idProducto, idPresentacionProducto: d.idPresentacionProducto,
+        cantidadComprada: d.cantidadComprada, precioTotal: d.precioTotal, observaciones: d.observaciones ?? null,
+        imputacionPresupuesto: d.imputacionPresupuesto ?? null }] };
+  }
   async function registrarCompra(datos) {
-    const respuesta = await pagina.request.post(urlCompra, { data: { ...datosCompra, ...datos } });
+    const respuesta = await pagina.request.post(urlCompra, { data: documentoCompra(datos) });
     assert.ok(respuesta.ok(), `Alta de compra: HTTP ${respuesta.status()} ${await respuesta.text()}`);
-    return (await respuesta.json()).data.idCompra;
+    return (await respuesta.json()).data.lineas[0].idCompra;
   }
   const historica = await registrarCompra({ fechaCompra: "2026-04-14", moneda: "CRC", precioTotal: 300 });
   await registrarCompra({ fechaCompra: "2026-04-16", moneda: "CRC", precioTotal: 900 });
@@ -515,14 +523,14 @@ try {
   console.log("OK: edición de borrador, cancelación, conflicto de versión, nuevo monto con vista previa y protección de reservas.");
 
   const fechaCompraPresupuesto = "2026-04-17";
-  const compraInvalida = await pagina.request.post(urlCompra, { data: { ...datosCompra, moneda: "CRC",
-    fechaCompra: fechaCompraPresupuesto, precioTotal: 180, observaciones: `Fallida ${clave}`,
-    imputacionPresupuesto: { idOperacion: randomUUID(), motivo: "Verificar reversión automática",
+  const compraInvalida = await pagina.request.post(urlCompra, { data: documentoCompra({ moneda: "CRC",
+    fechaCompra: fechaCompraPresupuesto, precioTotal: 180, numeroFactura: `FALLIDA-SIMPLE-${clave}`,
+    imputacionPresupuesto: { motivo: "Verificar reversión automática",
       distribucion: [{ idPartidaPresupuesto: norte.id, monto: 1 }] },
-  } });
+  }) });
   assert.equal(compraInvalida.status(), 400, await compraInvalida.text());
-  assert.match((await compraInvalida.json()).mensaje, /coincidir exactamente/);
-  assert.ok(!(await json("/Compra/ListarCompra")).some((c) => c.observaciones === `Fallida ${clave}`));
+  assert.match((await compraInvalida.json()).mensaje, /debe coincidir con su importe/);
+  assert.equal((await json(`/compras-documento?busqueda=FALLIDA-SIMPLE-${clave}`)).totalRegistros, 0);
   assert.equal((await json(norte.ruta)).partidas[0].comprometido, 100);
 
   await abrir("/compras/nuevo");
@@ -629,9 +637,9 @@ try {
   assert.equal(cerradoMonto.status(), 409, await cerradoMonto.text());
   console.log("OK: presupuesto, reserva de oferta para dos fincas, compra atómica, reversión y cierre.");
 
-  const compraFraccionaria = await pagina.request.post(urlCompra, { data: { ...datosCompra, cantidadComprada: 2.5 } });
+  const compraFraccionaria = await pagina.request.post(urlCompra, { data: documentoCompra({ cantidadComprada: 2.5 }) });
   assert.equal(compraFraccionaria.status(), 400);
-  assert.match((await compraFraccionaria.json()).mensaje, /número entero/);
+  assert.match((await compraFraccionaria.json()).mensaje, /0 decimales/);
   await registrarCompra({ precioTotal: 190 });
   const idCompra = await registrarCompra({});
   const ultimaCompra = await registrarCompra({ precioTotal: 320 });
@@ -643,10 +651,10 @@ try {
   await campo("Buscar compras").fill(producto);
   await boton("Buscar").click();
   const compraHistorica = await json(`/Compra/ObtenerCompra/${idCompra}`);
-  const compraListado = (await json("/Compra/ListarCompra")).find((c) => c.idCompra === idCompra);
-  const compraHistorial = (await json(`/Compra/HistorialPorProducto/${idProducto}`)).find((c) => c.idCompra === idCompra);
-  for (const c of [compraHistorica, compraListado, compraHistorial]) {
-    assert.ok(c, "La compra debe aparecer en detalle, listado e historial.");
+  const compraDocumentoHistorica = (await json(`/compras-documento/${compraHistorica.idCompraCabecera}`)).lineas
+    .find((c) => c.idCompra === idCompra);
+  for (const c of [compraHistorica, compraDocumentoHistorica]) {
+    assert.ok(c, "La compra debe aparecer en el detalle del renglón y en su documento.");
     assert.equal(c.presentacion, "Saco de prueba");
     assert.equal(c.cantidadPresentacion, 25);
     assert.equal(c.unidadMedida, "KG");

@@ -19,7 +19,7 @@ test("respeta el contrato numérico de compras y conserva la precisión en cotiz
   t.mock.method(globalThis, "fetch", async () =>
     new Response('{"exito":true,"data":[{"precio":123.4500}]}'));
 
-  assert.deepEqual(await solicitar("/Compra/ListarCompra", { decimalesExactos: false }), [{ precio: 123.45 }]);
+  assert.deepEqual(await solicitar("/compras-documento", { decimalesExactos: false }), [{ precio: 123.45 }]);
   assert.deepEqual(await solicitar("/solicitudes-cotizacion"), [{ precio: "123.4500" }]);
 });
 

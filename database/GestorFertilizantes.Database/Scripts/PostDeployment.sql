@@ -65,6 +65,15 @@ DROP PROCEDURE IF EXISTS dbo.SP_UnidadMedida_ObtenerPorId;
 DROP PROCEDURE IF EXISTS dbo.SP_UnidadesMedida_ListarParaDropdown;
 DROP PROCEDURE IF EXISTS dbo.usp_Cotizaciones_CompararSolicitud;
 DROP FUNCTION IF EXISTS dbo.fn_Compra_UltimoPrecio;
+DROP PROCEDURE IF EXISTS dbo.usp_Compra_Listar;
+DROP PROCEDURE IF EXISTS dbo.usp_Compra_HistorialPorProducto;
+DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_Actualizar;
+DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_CambiarActivo;
+DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_Listar;
+-- Tabla de la compra automática retirada: se borra solo si no tiene datos.
+-- Va en SQL dinámico: en una base nueva la tabla no existe y el lote no compilaría.
+IF OBJECT_ID(N'dbo.CompraAutomaticaEquivalencias',N'U') IS NOT NULL
+    EXEC sys.sp_executesql N'IF NOT EXISTS(SELECT 1 FROM dbo.CompraAutomaticaEquivalencias) DROP TABLE dbo.CompraAutomaticaEquivalencias;';
 
 -- Cada compra histórica conserva su IdCompra y sus referencias presupuestarias.
 -- No se agrupan documentos antiguos por coincidencias de proveedor y fecha.

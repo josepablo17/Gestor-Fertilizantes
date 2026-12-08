@@ -41,6 +41,9 @@ BEGIN
  END
  ELSE
  BEGIN
+   IF @NumeroFactura IS NOT NULL AND EXISTS(SELECT 1 FROM dbo.ComprasCabecera WITH(UPDLOCK,HOLDLOCK)
+     WHERE IdProveedor=@IdProveedor AND NumeroFactura=@NumeroFactura)
+     THROW 52009,N'Ya existe una compra de este proveedor con ese número de factura.',1;
    INSERT dbo.ComprasCabecera(IdProveedor,FechaCompra,Moneda,NumeroFactura,Observaciones,IdOperacion,HuellaSolicitud)
    VALUES(@IdProveedor,@FechaCompra,@Moneda,@NumeroFactura,@Observaciones,@IdOperacion,@Huella);
    SET @Id=CONVERT(bigint,SCOPE_IDENTITY());
