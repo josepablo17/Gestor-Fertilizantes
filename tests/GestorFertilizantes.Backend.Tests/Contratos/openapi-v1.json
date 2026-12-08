@@ -4787,9 +4787,12 @@
           },
           "estadoConciliacion": {
             "minLength": 1,
+            "pattern": "^(Conciliada|ConDiferencias)$",
             "type": "string"
           },
           "tolerancia": {
+            "maximum": 1,
+            "minimum": 0,
             "type": "number",
             "format": "double",
             "nullable": true
@@ -5513,14 +5516,17 @@
           },
           "tipoOferta": {
             "minLength": 1,
+            "pattern": "^(Solicitada|Alternativa|Adicional)$",
             "type": "string"
           },
           "estadoOferta": {
             "minLength": 1,
+            "pattern": "^(Cotizada|SinCotizar|NoDisponible)$",
             "type": "string"
           },
           "baseTotalLinea": {
             "minLength": 1,
+            "pattern": "^(Bruto|NetoSinImpuestos|ConImpuestos|SinDefinir)$",
             "type": "string"
           },
           "cantidadEmpaques": {
@@ -5534,6 +5540,8 @@
             "nullable": true
           },
           "descuentoPorcentaje": {
+            "maximum": 100,
+            "minimum": 0,
             "type": "number",
             "format": "double",
             "nullable": true

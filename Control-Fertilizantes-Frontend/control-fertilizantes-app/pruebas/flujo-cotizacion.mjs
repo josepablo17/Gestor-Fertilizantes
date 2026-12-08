@@ -270,6 +270,9 @@ try {
   if (await confirmarNombres.isVisible()) await confirmarNombres.click();
   await boton("Guardar cabecera").click();
   await boton("Editar renglón 1").click();
+  // Con un editor abierto no se puede abrir otro y perder lo escrito.
+  assert.ok(await boton("Editar renglón 1").isDisabled());
+  assert.ok(await boton("Agregar renglón de respuesta").isDisabled());
   await campo("Estado de la oferta").selectOption("Cotizada");
   await campo("Base del total de línea").selectOption("Bruto");
   await campo("Empaques ofrecidos").fill("2");

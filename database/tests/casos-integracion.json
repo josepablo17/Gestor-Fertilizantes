@@ -562,6 +562,15 @@
     "BeforeEmit": ""
   },
   {
+    "Name": "Respuesta: no admite mas de 200 renglones",
+    "Setup": "DECLARE @L200 nvarchar(max)=JSON_QUERY(@Lineas,'$[0]'),@Id200 int;\nSET @L200=JSON_MODIFY(@L200,'$.idSolicitudDetalle',NULL); SET @L200=JSON_MODIFY(@L200,'$.numeroLinea',NULL); SET @L200=JSON_MODIFY(@L200,'$.tipoOferta','Adicional');\nWHILE (SELECT COUNT(*) FROM dbo.ProformasProveedorDetalle WHERE IdProformaProveedor=@Q)<200\n EXEC dbo.usp_Proforma_AgregarLinea @Q,@L200,N'Relleno hasta el limite',@Id200 OUTPUT;\n",
+    "Sql": "EXEC dbo.usp_Proforma_AgregarLinea @Q,@L200,N'Renglon 201',@Id200 OUTPUT;",
+    "Errors": [
+      52000
+    ],
+    "BeforeEmit": ""
+  },
+  {
     "Name": "Respuesta: corregir cabecera conserva documento e importacion",
     "Sql": "SET @Cabecera=JSON_MODIFY(@Cabecera,'$.observaciones',N'Dato corregido'); EXEC dbo.usp_Proforma_ActualizarCabecera @Q,@Cabecera,N'Correccion manual';\n IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@Q AND Observaciones=N'Dato corregido' AND IdDocumentoOrigen=@DocumentoRecibido AND IdImportacionDocumento=@Importacion AND EstadoConciliacion='Conciliada') THROW 51901,N'Cabecera altero evidencia',1;",
     "Setup": "",

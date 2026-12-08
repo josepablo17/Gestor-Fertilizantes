@@ -6,7 +6,7 @@ using Control_Fertilizantes_Backend.Modulos.SolicitudesCotizacion.Modelos;
 
 namespace Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Servicios;
 
-public static class PreparadorBorradorRespuesta
+public static partial class PreparadorBorradorRespuesta
 {
     private const string FechaIso = "yyyy-MM-dd";
 
@@ -44,7 +44,13 @@ public static class PreparadorBorradorRespuesta
         {
             var valor = Limpiar(campos.GetValueOrDefault(campo));
             if (valor is null) return null;
-            if (calcular) valor = valor.Replace(',', '.');
+            if (calcular)
+            {
+                // La plantilla acepta coma decimal, pero «1,000» también puede ser mil con separador de miles.
+                if (SeparadorMilesPosible().IsMatch(valor))
+                    Aviso("PosibleSeparadorMiles", "La coma puede ser un separador de miles. Compare el valor con el PDF.", campo);
+                valor = valor.Replace(',', '.');
+            }
             var partes = Regex.Match(valor, @"\A([0-9]+)(?:\.([0-9]+))?\z");
             if (partes.Success && partes.Groups[1].Value.TrimStart('0').Length <= precision - escala &&
                 partes.Groups[2].Value.TrimEnd('0').Length <= escala &&
@@ -172,6 +178,9 @@ public static class PreparadorBorradorRespuesta
             Aviso("SinDatosDeOferta", "No hay renglones marcados como cotizados o no disponibles. Verifique si el proveedor completó el formulario.");
         return new(cabecera, lineas, extraccion with { Estado = advertencias.Count == 0 ? "Completada" : "Parcial", Advertencias = advertencias });
     }
+
+    [GeneratedRegex(@"\A[0-9]{1,3},[0-9]{3}\z")]
+    private static partial Regex SeparadorMilesPosible();
 
     private static decimal RedondearImporte(decimal valor) => Math.Round(valor, 4, MidpointRounding.AwayFromZero);
 

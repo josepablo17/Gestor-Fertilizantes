@@ -16,7 +16,7 @@ La carga no valida la respuesta ni registra una compra. SQL actualiza el destina
 ## Interpretar la extracción
 
 - `importacion.camposOriginales` conserva los valores leídos como cadenas, incluso cuando no se pudieron interpretar. `importacion.advertencias` muestra qué campos requieren atención. Los datos de trabajo se devuelven en `cabecera` y `lineas`. Las correcciones no escriben en la extracción.
-- GF-SOL-2 admite coma o punto decimal. GF-SOL-1 usa punto. Los formatos ambiguos, la precisión excesiva y las fechas inválidas quedan pendientes. Un cero escrito y válido se conserva como cero. Los ajustes opcionales vacíos de GF-SOL-2 equivalen a cero para el cálculo.
+- GF-SOL-2 admite coma o punto decimal. Como «1,000» puede ser mil escrito con separador de miles, un valor con una sola coma seguida de exactamente tres dígitos se lee como decimal (1) y deja el aviso `PosibleSeparadorMiles` para compararlo con el PDF. GF-SOL-1 usa punto. Los formatos ambiguos, la precisión excesiva y las fechas inválidas quedan pendientes. Un cero escrito y válido se conserva como cero. Los ajustes opcionales vacíos de GF-SOL-2 equivalen a cero para el cálculo.
 - El lector usa importes de una línea solo si está marcada `Cotizada`. Si contiene una observación, deja pendiente la asociación con la presentación, porque el proveedor pudo ofrecer otra. En GF-SOL-2, el servidor recalcula los totales a partir de los datos válidos y registra una advertencia si difieren del valor guardado en el PDF.
 - Para archivos externos, el contenido visible lo interpreta quien revisa. No se usa OCR ni IA y no se intenta adivinar la estructura del proveedor.
 
@@ -28,12 +28,14 @@ Las siguientes rutas son relativas a `/api/respuestas-cotizacion/{idRespuesta}`:
 | --- | --- | --- |
 | Corregir cabecera | `PUT /cabecera` | `motivo` y objeto completo `cabecera`. |
 | Corregir línea | `PUT /lineas/{idLinea}` | `motivo` y objeto completo `linea`. |
-| Agregar línea | `POST /lineas` | `motivo` y objeto `linea`, para ofertas adicionales o alternativas. |
+| Agregar línea | `POST /lineas` | `motivo` y objeto `linea`, para ofertas adicionales o alternativas. Una respuesta admite hasta 200 renglones; SQL también lo impone. |
 | Confirmar una línea | `POST /lineas/{idLinea}/revision` | Acepta `{}`. La observación `motivo` es opcional y la acción queda registrada. |
 | Conciliar importes | `POST /conciliacion` | `estadoConciliacion` (`Conciliada` o `ConDiferencias`). El `motivo` es obligatorio al aceptar diferencias y opcional si cuadra. La `tolerancia` es opcional (de 0 a 1; por defecto 0.01). |
 | Finalizar la revisión | `POST /validacion` | Sin cuerpo. |
 | Cancelar un borrador | `POST /cancelacion` | `motivo`. Conserva el historial y el archivo. |
 | Revisar una versión finalizada | `POST /revisiones` | Sin cuerpo. Devuelve un nuevo borrador sobre el mismo archivo y extracción. |
+
+Estados de una respuesta: `Borrador`, `EnRevision`, `Validada` y `Cancelada`. Una respuesta validada no se modifica; para corregirla se crea una revisión (v2, v3...). Las versiones anteriores siguen como `Validada`: la oferta vigente de cada destinatario es la versión validada más alta, que es la que toma `vw_OfertasValidadasVigentes`.
 
 Ejemplo de ajuste de línea solicitada; usar el identificador de la solicitud devuelto en `lineas[].idSolicitudDetalle`:
 

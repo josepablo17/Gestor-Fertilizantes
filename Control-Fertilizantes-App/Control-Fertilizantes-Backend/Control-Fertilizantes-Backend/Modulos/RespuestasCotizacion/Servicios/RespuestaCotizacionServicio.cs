@@ -183,11 +183,6 @@ public sealed class RespuestaCotizacionServicio(
     {
         if (l.IdSolicitudDetalle is <= 0 || l.NumeroLinea is <= 0 || l.IdPresentacionProducto is <= 0)
             throw new ReglaNegocio("Los identificadores y el número de renglón deben ser positivos.");
-        if (l.EstadoOferta is not ("Cotizada" or "SinCotizar" or "NoDisponible") ||
-            l.TipoOferta is not ("Solicitada" or "Alternativa" or "Adicional") ||
-            l.BaseTotalLinea is not ("Bruto" or "NetoSinImpuestos" or "ConImpuestos" or "SinDefinir"))
-            throw new ReglaNegocio("El estado, tipo de oferta o base del total no es válido.");
-        if (l.DescuentoPorcentaje > 100) throw new ReglaNegocio("El descuento porcentual no puede superar 100.");
         if (l.EstadoOferta != "Cotizada" && (l.CantidadEmpaques is not null || l.PrecioUnitario is not null || l.TotalLinea is not null ||
             l.DescuentoMonto is not null || l.DescuentoPorcentaje is not null || l.ImpuestoMonto is not null || l.BaseTotalLinea != "SinDefinir"))
             throw new ReglaNegocio("Un renglón sin oferta debe dejar vacíos la cantidad, los importes y el descuento.");
@@ -237,8 +232,6 @@ public sealed class RespuestaCotizacionServicio(
     {
         ValidacionCatalogo.Validar(entrada);
         var tolerancia = entrada.Tolerancia ?? 0.01m;
-        if (entrada.EstadoConciliacion is not ("Conciliada" or "ConDiferencias") || tolerancia < 0 || tolerancia > 1)
-            throw new ReglaNegocio("Indique Conciliada o ConDiferencias y una tolerancia entre 0 y 1.");
         var motivo = Limpiar(entrada.Motivo);
         if (entrada.EstadoConciliacion == "ConDiferencias" && motivo is null)
             throw new ReglaNegocio("Justifique las diferencias antes de aceptar la conciliación.");
