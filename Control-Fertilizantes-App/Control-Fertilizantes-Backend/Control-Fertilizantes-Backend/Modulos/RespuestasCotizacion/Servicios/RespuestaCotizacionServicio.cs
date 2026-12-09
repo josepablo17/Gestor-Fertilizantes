@@ -26,9 +26,8 @@ public sealed class RespuestaCotizacionServicio(
         Stream contenido, long longitud, CancellationToken ct)
     {
         var (solicitud, destino) = await ObtenerDestinatarioAsync(idSolicitud, idDestinatario, ct);
-        if (solicitud.Estado != "Emitida" || solicitud.Lineas.Count is 0 or > 100 ||
-            destino.Estado == "Cancelada")
-            throw new ReglaNegocio("La recepción requiere un destinatario vigente de una solicitud emitida de hasta 100 renglones.", HttpStatusCode.Conflict);
+        if (solicitud.Estado != "Emitida" || solicitud.Lineas.Count is 0 or > 100)
+            throw new ReglaNegocio("La recepción requiere una solicitud emitida de hasta 100 renglones.", HttpStatusCode.Conflict);
 
         var nombre = Path.GetFileName(nombreArchivo.Replace('\\', '/')).Trim();
         if (nombre.Length is 0 or > 255 || nombre.Any(char.IsControl))
@@ -46,7 +45,7 @@ public sealed class RespuestaCotizacionServicio(
         var archivo = await almacen.GuardarRecibidoAsync(identidad, bytes, ct);
         int id;
         try { id = await repositorio.RegistrarAsync(idDestinatario, nombre, archivo, borrador, ct); }
-        catch (ConfirmacionRespuestaIncierta)
+        catch (ConfirmacionRegistroIncierta)
         {
             logger.LogWarning("Confirmación SQL incierta. Se conserva el archivo recibido {Clave}.", archivo.Clave);
             throw;

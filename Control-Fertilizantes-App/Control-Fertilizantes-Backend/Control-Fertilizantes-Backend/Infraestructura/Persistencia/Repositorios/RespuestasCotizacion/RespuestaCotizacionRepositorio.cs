@@ -62,7 +62,7 @@ public sealed class RespuestaCotizacionRepositorio(IConexionBD conexionBD) : IRe
         }
         catch (Exception error) when (confirmando)
         {
-            throw new ConfirmacionRespuestaIncierta(error);
+            throw new ConfirmacionRegistroIncierta(error);
         }
         catch
         {

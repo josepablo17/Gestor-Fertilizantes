@@ -13,6 +13,8 @@ BEGIN
  IF ISNULL(ISJSON(@LineasJson,ARRAY),0)<>1 OR ISNULL(ISJSON(@ProveedoresJson,ARRAY),0)<>1 THROW 52000,N'Lineas y proveedores deben ser arreglos JSON.',1;
  IF EXISTS(SELECT 1 FROM OPENJSON(@LineasJson) WHERE [type]<>5) THROW 52000,N'Cada linea debe ser un objeto.',1;
  IF EXISTS(SELECT 1 FROM OPENJSON(@ProveedoresJson) WHERE [type]<>2 OR TRY_CONVERT(int,[value]) IS NULL) THROW 52000,N'Proveedores debe contener IDs enteros.',1;
+IF (SELECT COUNT(*) FROM OPENJSON(@LineasJson))>100 THROW 52000,N'Se admiten hasta 100 renglones.',1;
+IF (SELECT COUNT(*) FROM OPENJSON(@ProveedoresJson))>50 THROW 52000,N'Se admiten hasta 50 proveedores.',1;
  DECLARE @Propiedades table(Linea int,Clave nvarchar(4000) COLLATE Latin1_General_100_BIN2,Valor nvarchar(max),Tipo int);
  INSERT @Propiedades SELECT CONVERT(int,j.[key]),v.[key],v.[value],v.[type] FROM OPENJSON(@LineasJson)j CROSS APPLY OPENJSON(j.[value])v;
  IF EXISTS(SELECT Linea,Clave FROM @Propiedades GROUP BY Linea,Clave HAVING COUNT(*)>1)
@@ -32,8 +34,8 @@ BEGIN
  Cantidad decimal(18,4) '$.cantidadEmpaques',PermiteAlternativas bit '$.permiteAlternativas',Observaciones nvarchar(1000) '$.observaciones');
  IF EXISTS(SELECT 1 FROM @L WHERE NumeroLinea IS NULL OR NumeroLinea<=0 OR IdProducto IS NULL OR IdPresentacion IS NULL OR Cantidad IS NULL OR Cantidad<=0)
  THROW 52000,N'Lineas con identificacion o cantidades incompletas.',1;
- IF EXISTS(SELECT NumeroLinea FROM @L GROUP BY NumeroLinea HAVING COUNT(*)>1) THROW 52009,N'Numero de linea repetido.',1;
- IF EXISTS(SELECT [value] FROM OPENJSON(@ProveedoresJson) GROUP BY [value] HAVING COUNT(*)>1) THROW 52009,N'Proveedor repetido.',1;
+ IF EXISTS(SELECT NumeroLinea FROM @L GROUP BY NumeroLinea HAVING COUNT(*)>1) THROW 52000,N'Numero de linea repetido.',1;
+ IF EXISTS(SELECT [value] FROM OPENJSON(@ProveedoresJson) GROUP BY [value] HAVING COUNT(*)>1) THROW 52000,N'Proveedor repetido.',1;
  DECLARE @TranInicial int=@@TRANCOUNT;
  IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION GuardarSolicitud;
  BEGIN TRY

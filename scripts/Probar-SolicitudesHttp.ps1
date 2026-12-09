@@ -77,7 +77,7 @@ $null=Invoke-Solicitud PUT "$ruta/$id/borrador" 400 $invalida
 $invalida.lineas=@($linea)*101
 $null=Invoke-Solicitud PUT "$ruta/$id/borrador" 400 $invalida
 $invalida=$datos.Clone(); $invalida.proveedores=@($idProveedor1,$idProveedor1)
-$null=Invoke-Solicitud PUT "$ruta/$id/borrador" 409 $invalida
+$null=Invoke-Solicitud PUT "$ruta/$id/borrador" 400 $invalida
 $primera=Invoke-Solicitud PUT "$ruta/$id/borrador" 200 $datos
 $segunda=Invoke-Solicitud PUT "$ruta/$id/borrador" 200 $datos
 Assert-Solicitud ($segunda.numeroSolicitud -ceq $numero) 'El borrador conserva su número automático'

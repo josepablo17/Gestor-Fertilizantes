@@ -64,7 +64,7 @@ BEGIN
    DescuentoMonto decimal(18,4) '$.descuentoMonto',ImpuestoMonto decimal(18,4) '$.impuestoMonto',BaseTotal varchar(30) '$.baseTotalLinea',
    MotivoAlternativa nvarchar(1000) '$.motivoAlternativa',Observacion nvarchar(1000) '$.observacion');
   UPDATE dbo.SolicitudesCotizacionProveedor SET Estado='Respondida',FechaRespuesta=COALESCE(FechaRespuesta,SYSUTCDATETIME())
-  WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor AND FechaEnvio IS NOT NULL AND Estado IN('Enviada','Respondida','Declinada');
+  WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor AND FechaEnvio IS NOT NULL AND Estado IN('Enviada','Respondida');
   IF @TranInicial=0 COMMIT;
  END TRY BEGIN CATCH
   IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;

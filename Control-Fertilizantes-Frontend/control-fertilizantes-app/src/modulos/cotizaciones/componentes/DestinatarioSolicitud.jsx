@@ -21,7 +21,7 @@ export default function DestinatarioSolicitud({ solicitud, destino, refrescar })
   const operacion = useOperacion();
   const id = solicitud.idSolicitudCotizacion;
   const idDestino = destino.idSolicitudCotizacionProveedor;
-  const vigente = solicitud.estado === "Emitida" && destino.estado !== "Cancelada";
+  const vigente = solicitud.estado === "Emitida";
 
   function descargar() {
     operacion.ejecutar(async () => {
@@ -66,7 +66,9 @@ export default function DestinatarioSolicitud({ solicitud, destino, refrescar })
       </button>
     </div>
     {vigente && destino.idDocumentoGenerado && !destino.fechaEnvio && <form className="form" onSubmit={confirmarEnvio}>
-      <Campo etiqueta="Fecha y hora del envío (opcional)" type="datetime-local"
+      {/* Si la proforma ya se cargó, el envío fue antes: hay que indicar cuándo. */}
+      <Campo etiqueta={destino.cantidadRespuestas > 0 ? "Fecha y hora del envío (anterior a la primera respuesta)" : "Fecha y hora del envío (opcional)"}
+        type="datetime-local" required={destino.cantidadRespuestas > 0}
         valor={fechaEnvio} cambiar={setFechaEnvio} disabled={operacion.ocupado} />
       <div className="form-actions"><button className="btn btn--secondary" disabled={operacion.ocupado}>Registrar envío</button></div>
     </form>}

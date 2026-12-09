@@ -29,10 +29,10 @@ public class SolicitudServicio(ISolicitudRepositorio repositorio, IGeneradorSoli
         if (entrada.DatosCliente is not null) ValidacionCatalogo.Validar(entrada.DatosCliente);
         foreach (var linea in entrada.Lineas) ValidacionCatalogo.Validar(linea);
         if (entrada.Lineas.Select(x => x.NumeroLinea).Distinct().Count() != entrada.Lineas.Count)
-            throw Error("No se puede repetir el número de renglón.", HttpStatusCode.Conflict);
+            throw Error("No se puede repetir el número de renglón.");
         if (entrada.Proveedores.Any(x => x <= 0)) throw Error("Los proveedores deben tener identificadores positivos.");
         if (entrada.Proveedores.Distinct().Count() != entrada.Proveedores.Count)
-            throw Error("No se puede repetir un proveedor.", HttpStatusCode.Conflict);
+            throw Error("No se puede repetir un proveedor.");
         var cliente = entrada.DatosCliente is null ? null : new ClienteSolicitudDTO
         {
             Nombre = entrada.DatosCliente.Nombre.Trim(), Identificacion = Limpiar(entrada.DatosCliente.Identificacion),
@@ -128,10 +128,17 @@ public class SolicitudServicio(ISolicitudRepositorio repositorio, IGeneradorSoli
         {
             idDocumento = await repositorio.RegistrarDocumentoAsync(id, idDestinatario, NombreArchivo(solicitud, destino), generador.VersionPlantilla, archivo, cancelacion);
         }
-        catch
+        catch (ConfirmacionRegistroIncierta)
         {
             // No borrar: una desconexion durante COMMIT puede ocultar una confirmacion exitosa.
-            logger.LogWarning("Se conserva archivo {Clave} para comprobar su registro tras un fallo SQL.", archivo.Clave);
+            logger.LogWarning("Se conserva archivo {Clave} para comprobar su registro tras un COMMIT incierto.", archivo.Clave);
+            throw;
+        }
+        catch
+        {
+            // SQL rechazo el registro antes del COMMIT: el archivo no quedo registrado.
+            try { await almacen.EliminarNoRegistradoAsync(archivo.Clave); }
+            catch (Exception ex) { logger.LogWarning(ex, "Archivo sin registro pendiente de limpieza: {Clave}.", archivo.Clave); }
             throw;
         }
         if (idDocumento is null)
@@ -164,6 +171,8 @@ public class SolicitudServicio(ISolicitudRepositorio repositorio, IGeneradorSoli
         var solicitud = await repositorio.ObtenerAsync(id, cancelacion);
         var destino = Destinatario(solicitud, idDestinatario);
         var documento = destino.IdDocumentoEnviado ?? throw Error("Genere el PDF antes de registrar el envío.", HttpStatusCode.Conflict);
+        if (entrada.FechaEnvio is null && destino.CantidadRespuestas > 0)
+            throw Error("Indique la fecha real del envío: ya hay respuestas cargadas y el envío debe ser anterior a la primera.");
         var fecha = entrada.FechaEnvio ?? reloj.GetUtcNow();
         if (fecha > reloj.GetUtcNow() || (solicitud.FechaEmision is not null && fecha < Utc(solicitud.FechaEmision.Value)))
             throw Error("La fecha de envío debe estar entre la emisión y el momento actual.");
