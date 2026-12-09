@@ -10,12 +10,12 @@ AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT ON;
  IF ISNULL(ISJSON(@CabeceraJson,OBJECT),0)<>1 OR ISNULL(ISJSON(@LineasJson,ARRAY),0)<>1
- THROW 51201,N'La cabecera debe ser un objeto JSON y las lineas un arreglo JSON.',1;
- IF NOT EXISTS(SELECT 1 FROM OPENJSON(@LineasJson)) THROW 51202,N'Debe proporcionar al menos una linea.',1;
- IF EXISTS(SELECT 1 FROM OPENJSON(@LineasJson) WHERE [type]<>5) THROW 51202,N'Cada linea debe ser un objeto JSON.',1;
+ THROW 51201,N'La cabecera debe ser un objeto JSON y las líneas un arreglo JSON.',1;
+ IF NOT EXISTS(SELECT 1 FROM OPENJSON(@LineasJson)) THROW 51202,N'Debe proporcionar al menos una línea.',1;
+ IF EXISTS(SELECT 1 FROM OPENJSON(@LineasJson) WHERE [type]<>5) THROW 51202,N'Cada línea debe ser un objeto JSON.',1;
  IF JSON_VALUE(@CabeceraJson,'$.moneda') IS NOT NULL AND
  (LEN(JSON_VALUE(@CabeceraJson,'$.moneda'))<>3 OR JSON_VALUE(@CabeceraJson,'$.moneda') COLLATE Latin1_General_100_BIN2 LIKE '%[^A-Z]%')
- THROW 51203,N'La moneda debe ser un codigo de tres letras mayusculas.',1;
+ THROW 51203,N'La moneda debe ser un código de tres letras mayúsculas.',1;
  EXEC dbo.usp_Proforma_ComprobarJson @CabeceraJson,@LineasJson;
  DECLARE @TranInicial int=@@TRANCOUNT;
  IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION GuardarProforma;
@@ -28,7 +28,7 @@ BEGIN
   SELECT TOP(1) @Version=VersionRespuesta+1,@Anterior=IdProformaProveedor FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK)
   WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor ORDER BY VersionRespuesta DESC;
   IF EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@Anterior AND Estado NOT IN('Validada','Cancelada'))
-  THROW 51205,N'Ya hay una respuesta en borrador o revision. Complete o cancele esa version.',1;
+  THROW 51205,N'Ya hay una respuesta en borrador o revisión. Complete o cancele esa versión.',1;
   INSERT dbo.ProformasProveedor(IdSolicitudCotizacionProveedor,IdSolicitudCotizacion,IdProveedor,VersionRespuesta,IdProformaAnterior,
    IdDocumentoOrigen,IdImportacionDocumento,NumeroProforma,FechaProforma,FechaVencimiento,DiasCredito,TipoDocumento,Moneda,
    NombreProveedorPdf,NombreNegocio,RazonSocial,Cedula,Telefono,Vendedor,Subtotal,Descuento,IVA,Total,OtrosCargos,

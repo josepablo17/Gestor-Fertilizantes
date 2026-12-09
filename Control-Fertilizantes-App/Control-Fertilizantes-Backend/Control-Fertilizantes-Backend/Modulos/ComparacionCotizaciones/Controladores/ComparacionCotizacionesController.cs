@@ -1,14 +1,14 @@
 using Control_Fertilizantes_Backend.Comun.Respuestas;
 using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.DTOs.Salidas;
-using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Servicios;
+using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Contratos;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Controladores;
 
 [ApiController]
 [Route("api/solicitudes-cotizacion/{idSolicitud:long}/comparacion")]
-public sealed class ComparacionCotizacionesController(ComparacionCotizacionesServicio servicio) : ControllerBase
+public sealed class ComparacionCotizacionesController(IComparacionCotizacionesServicio servicio) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<ApiRespuesta<ComparacionSolicitudDTO>>> Comparar(long idSolicitud,

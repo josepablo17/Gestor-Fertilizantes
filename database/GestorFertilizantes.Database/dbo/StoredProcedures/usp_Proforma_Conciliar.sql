@@ -11,10 +11,10 @@ BEGIN
  EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=@Motivo;
  BEGIN TRY
 
- IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o esta finalizada.',1;
- IF @EstadoConciliacion IS NULL OR @EstadoConciliacion NOT IN('Conciliada','ConDiferencias') THROW 52000,N'Estado de conciliacion invalido.',1;
+ IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o está finalizada.',1;
+ IF @EstadoConciliacion IS NULL OR @EstadoConciliacion NOT IN('Conciliada','ConDiferencias') THROW 52000,N'Estado de conciliación inválido.',1;
  SET @Motivo=NULLIF(LTRIM(RTRIM(@Motivo)),N'');
- IF @EstadoConciliacion='ConDiferencias' AND @Motivo IS NULL THROW 52000,N'Justifique las diferencias antes de aceptar la conciliacion.',1;
+ IF @EstadoConciliacion='ConDiferencias' AND @Motivo IS NULL THROW 52000,N'Justifique las diferencias antes de aceptar la conciliación.',1;
  IF @Tolerancia IS NULL OR @Tolerancia<0 OR @Tolerancia>1 THROW 52000,N'Tolerancia fuera del rango 0 a 1.',1;
  IF EXISTS(SELECT 1 FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@IdProformaProveedor AND
  (Subtotal IS NULL OR Descuento IS NULL OR IVA IS NULL OR Total IS NULL OR OtrosCargos IS NULL)) THROW 52000,N'Complete los importes de cabecera; no se asumen ceros.',1;

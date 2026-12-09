@@ -11,11 +11,11 @@ BEGIN
  EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=@Motivo;
  BEGIN TRY
 
- IF ISNULL(ISJSON(@LineaJson,OBJECT),0)<>1 THROW 52000,N'Linea debe ser un objeto JSON.',1;
+ IF ISNULL(ISJSON(@LineaJson,OBJECT),0)<>1 THROW 52000,N'Línea debe ser un objeto JSON.',1;
  DECLARE @ArrayLinea nvarchar(max)=N'['+@LineaJson+N']'; EXEC dbo.usp_Proforma_ComprobarJson NULL,@ArrayLinea;
  IF NULLIF(LTRIM(RTRIM(@Motivo)),N'') IS NULL THROW 52000,N'El motivo del ajuste es obligatorio.',1;
  DECLARE @IdProformaProveedor int=(SELECT IdProformaProveedor FROM dbo.ProformasProveedorDetalle WHERE IdProformaProveedorDetalle=@IdProformaProveedorDetalle);
- IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o esta finalizada.',1;
+ IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o está finalizada.',1;
  UPDATE d SET IdSolicitudCotizacionDetalle=j.IdSolicitudCotizacionDetalle,NumeroLineaDocumento=j.NumeroLineaDocumento,CodigoProveedor=j.CodigoProveedor,DescripcionProveedor=j.DescripcionProveedor,IdProducto=j.IdProducto,IdPresentacionProducto=j.IdPresentacionProducto,Cantidad=j.Cantidad,PrecioUnitario=j.PrecioUnitario,DescuentoPorcentaje=j.DescuentoPorcentaje,TotalLinea=j.TotalLinea,TipoOferta=COALESCE(j.TipoOferta,'Solicitada'),EstadoOferta=COALESCE(j.EstadoOferta,'Cotizada'),NombreProductoOriginal=j.NombreProductoOriginal,MarcaOriginal=j.MarcaOriginal,PresentacionOriginal=j.PresentacionOriginal,ContenidoEmpaqueOriginal=j.ContenidoEmpaqueOriginal,IdUnidadMedidaOriginal=j.IdUnidadMedidaOriginal,CodigoUnidadOriginal=j.CodigoUnidadOriginal,TipoBaseOriginal=j.TipoBaseOriginal,FactorConversionOriginal=j.FactorConversionOriginal,ContenidoNormalizadoOriginal=j.ContenidoNormalizadoOriginal,DescuentoMonto=j.DescuentoMonto,ImpuestoMonto=j.ImpuestoMonto,BaseTotalLinea=COALESCE(j.BaseTotalLinea,'SinDefinir'),MotivoAlternativa=j.MotivoAlternativa,ObservacionValidacion=j.ObservacionValidacion,EstadoRevision='Pendiente',ProductoEncontrado=0,PresentacionEncontrada=0,SePuedeRegistrar=0,FechaModificacion=SYSUTCDATETIME()
  FROM dbo.ProformasProveedorDetalle d CROSS APPLY OPENJSON(@LineaJson) WITH(IdSolicitudCotizacionDetalle bigint '$.idSolicitudDetalle',
 NumeroLineaDocumento int '$.numeroLinea',

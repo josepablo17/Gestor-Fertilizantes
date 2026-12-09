@@ -52,16 +52,16 @@ BEGIN
  EXCEPT
  SELECT i.IdSolicitudCotizacion,i.NumeroSolicitud,i.VersionSolicitud,i.IdSolicitudAnterior,i.FechaSolicitud,i.FechaLimiteRespuesta,i.DatosClienteOriginalJson,i.Observaciones,i.FechaEmision,i.FechaCreacion
  FROM inserted i JOIN deleted d ON i.IdSolicitudCotizacion=d.IdSolicitudCotizacion WHERE d.Estado<>'Borrador')
- THROW 51107,N'La solicitud emitida conserva su contenido. Cree una nueva version.',1;
+ THROW 51107,N'La solicitud emitida conserva su contenido. Cree una nueva versión.',1;
  IF EXISTS(SELECT 1 FROM inserted i LEFT JOIN dbo.SolicitudesCotizacion a ON a.IdSolicitudCotizacion=i.IdSolicitudAnterior
  WHERE (i.VersionSolicitud=1 AND i.IdSolicitudAnterior IS NOT NULL) OR
  (i.VersionSolicitud>1 AND (a.IdSolicitudCotizacion IS NULL OR a.NumeroSolicitud<>i.NumeroSolicitud OR a.VersionSolicitud<>i.VersionSolicitud-1)))
- THROW 51108,N'La version de solicitud debe enlazar con la version anterior del mismo numero.',1;
+ THROW 51108,N'La versión de solicitud debe enlazar con la versión anterior del mismo número.',1;
  IF EXISTS(SELECT 1 FROM inserted i WHERE i.Estado IN('Emitida','Cerrada') AND
  (NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle d WHERE d.IdSolicitudCotizacion=i.IdSolicitudCotizacion)
  OR NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionProveedor p WHERE p.IdSolicitudCotizacion=i.IdSolicitudCotizacion)
  OR NULLIF(LTRIM(RTRIM(JSON_VALUE(i.DatosClienteOriginalJson,'$.nombre'))),N'') IS NULL))
- THROW 51109,N'Emitir requiere lineas, destinatarios y los datos originales del cliente (JSON: nombre).',1;
+ THROW 51109,N'Emitir requiere líneas, destinatarios y los datos originales del cliente (JSON: nombre).',1;
 END;
 
 GO

@@ -20,7 +20,7 @@ namespace Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Servicios;
 public sealed class RespuestaCotizacionServicio(
     IRespuestaCotizacionRepositorio repositorio, ISolicitudRepositorio solicitudes,
     IPresentacionProductoRepositorio presentaciones, IAlmacenDocumentos almacen,
-    ILectorRespuestaPdf lector, ILogger<RespuestaCotizacionServicio> logger)
+    ILectorRespuestaPdf lector, ILogger<RespuestaCotizacionServicio> logger) : IRespuestaCotizacionServicio
 {
     public async Task<RespuestaCotizacionDTO> RecibirAsync(long idSolicitud, long idDestinatario, string nombreArchivo,
         Stream contenido, long longitud, CancellationToken ct)
@@ -63,8 +63,8 @@ public sealed class RespuestaCotizacionServicio(
     {
         if (pagina < 1 || tamano is < 1 or > 200) throw new ReglaNegocio("La paginación está fuera del rango admitido.");
         var (_, destino) = await ObtenerDestinatarioAsync(idSolicitud, idDestinatario, ct);
-        var filas = await repositorio.ListarAsync(idSolicitud, destino.IdProveedor, pagina, tamano, ct);
-        return new(filas.Select(Resumen).ToList(), filas.FirstOrDefault()?.TotalRegistros ?? 0, pagina, tamano);
+        var (total, filas) = await repositorio.ListarAsync(idSolicitud, destino.IdProveedor, pagina, tamano, ct);
+        return new(filas.Select(Resumen).ToList(), total, pagina, tamano);
     }
 
     public async Task<RespuestaCotizacionDTO> ObtenerAsync(int id, CancellationToken ct)

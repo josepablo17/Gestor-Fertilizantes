@@ -85,6 +85,8 @@ $null=Invoke-Respuesta POST "$otro/respuestas" 409 -Pdf $pdf
 $null=Invoke-Respuesta POST "$dest/respuestas" 400 -Pdf ([Text.Encoding]::ASCII.GetBytes('%PDF-1.7 archivo roto'))
 $recibida=Invoke-Respuesta POST "$dest/respuestas" 201 -Pdf $pdf -Nombre 'Formulario-devuelto.pdf'
 $ruta="respuestas-cotizacion/$($recibida.respuesta.idProformaProveedor)"
+$fueraDeRango=Invoke-Respuesta GET "$dest/respuestas`?pagina=50&tamanoPagina=1" 200
+if($fueraDeRango.totalRegistros -lt 1 -or @($fueraDeRango.elementos).Count -ne 0){throw 'Una página fuera de rango perdió el total de respuestas.'}
 $linea=$recibida.lineas[0].idProformaProveedorDetalle
 $detalle=$Solicitud.lineas[0].idSolicitudCotizacionDetalle
 $detalleLiquido=$Solicitud.lineas[1].idSolicitudCotizacionDetalle

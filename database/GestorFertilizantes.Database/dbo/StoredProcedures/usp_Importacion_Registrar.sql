@@ -6,10 +6,10 @@ AS
 BEGIN
  SET NOCOUNT ON;
  IF NOT EXISTS(SELECT 1 FROM dbo.Documentos WHERE IdDocumento=@IdDocumento AND Origen='Recibido')
- THROW 52000,N'La importacion requiere un PDF recibido registrado.',1;
- IF NULLIF(LTRIM(RTRIM(@VersionLector)),N'') IS NULL THROW 52000,N'Version del lector obligatoria.',1;
- IF @DatosExtraidosJson IS NOT NULL AND ISJSON(@DatosExtraidosJson)<>1 THROW 52000,N'Datos de extraccion JSON invalidos.',1;
- IF @AdvertenciasJson IS NOT NULL AND ISJSON(@AdvertenciasJson)<>1 THROW 52000,N'Advertencias JSON invalidas.',1;
+ THROW 52000,N'La importación requiere un PDF recibido registrado.',1;
+ IF NULLIF(LTRIM(RTRIM(@VersionLector)),N'') IS NULL THROW 52000,N'Versión del lector obligatoria.',1;
+ IF @DatosExtraidosJson IS NOT NULL AND ISJSON(@DatosExtraidosJson)<>1 THROW 52000,N'Datos de extracción JSON inválidos.',1;
+ IF @AdvertenciasJson IS NOT NULL AND ISJSON(@AdvertenciasJson)<>1 THROW 52000,N'Advertencias JSON inválidas.',1;
  INSERT dbo.ImportacionesDocumento(IdDocumento,VersionLector,Metodo,Estado,DatosExtraidosJson,AdvertenciasJson)
  VALUES(@IdDocumento,@VersionLector,@Metodo,@Estado,@DatosExtraidosJson,@AdvertenciasJson);
  SET @IdImportacionDocumento=CONVERT(bigint,SCOPE_IDENTITY());

@@ -135,6 +135,10 @@ Assert-Solicitud ($enviada.estado -ceq 'Enviada' -and $null -ne $enviada.fechaEn
 
 $pagina=Invoke-Solicitud GET "$ruta`?buscar=$numero&estado=Emitida&pagina=1&tamanoPagina=1" 200
 Assert-Solicitud ($pagina.totalRegistros -eq 1 -and $pagina.elementos[0].idSolicitudCotizacion -eq $id) 'El listado filtra por estado y número'
+$fuera=Invoke-Solicitud GET "$ruta`?buscar=$numero&estado=Emitida&pagina=50&tamanoPagina=1" 200
+Assert-Solicitud ($fuera.totalRegistros -eq 1 -and @($fuera.elementos).Count -eq 0) 'Una página fuera de rango conserva el total'
+$comodin=Invoke-Solicitud GET "$ruta`?buscar=SOL_&pagina=1&tamanoPagina=1" 200
+Assert-Solicitud ($comodin.totalRegistros -eq 0) 'El guion bajo se busca como texto y no como comodín'
 $revision=Invoke-Solicitud POST "$ruta/$id/revisiones" 201
 Assert-Solicitud ($revision.estado -ceq 'Borrador' -and $revision.versionSolicitud -eq 2 -and $revision.idSolicitudAnterior -eq $id -and
     $revision.numeroSolicitud -ceq $numero -and

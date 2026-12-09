@@ -11,10 +11,10 @@ BEGIN
  EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=@Motivo;
  BEGIN TRY
 
- IF ISNULL(ISJSON(@LineaJson,OBJECT),0)<>1 THROW 52000,N'Linea debe ser un objeto JSON.',1;
+ IF ISNULL(ISJSON(@LineaJson,OBJECT),0)<>1 THROW 52000,N'Línea debe ser un objeto JSON.',1;
  DECLARE @ArrayLinea nvarchar(max)=N'['+@LineaJson+N']'; EXEC dbo.usp_Proforma_ComprobarJson NULL,@ArrayLinea;
- IF NULLIF(LTRIM(RTRIM(@Motivo)),N'') IS NULL THROW 52000,N'Explique por que se agrega la linea.',1;
- IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o esta finalizada.',1;
+ IF NULLIF(LTRIM(RTRIM(@Motivo)),N'') IS NULL THROW 52000,N'Explique por qué se agrega la línea.',1;
+ IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o está finalizada.',1;
  IF (SELECT COUNT(*) FROM dbo.ProformasProveedorDetalle WHERE IdProformaProveedor=@IdProformaProveedor)>=200 THROW 52000,N'La respuesta admite hasta 200 renglones.',1;
  DECLARE @Solicitud bigint=(SELECT IdSolicitudCotizacion FROM dbo.ProformasProveedor WHERE IdProformaProveedor=@IdProformaProveedor);
  INSERT dbo.ProformasProveedorDetalle(IdProformaProveedor,IdSolicitudCotizacion,IdSolicitudCotizacionDetalle,NumeroLineaDocumento,CodigoProveedor,DescripcionProveedor,IdProducto,IdPresentacionProducto,Cantidad,PrecioUnitario,DescuentoPorcentaje,TotalLinea,TipoOferta,EstadoOferta,NombreProductoOriginal,MarcaOriginal,PresentacionOriginal,ContenidoEmpaqueOriginal,IdUnidadMedidaOriginal,CodigoUnidadOriginal,TipoBaseOriginal,FactorConversionOriginal,ContenidoNormalizadoOriginal,DescuentoMonto,ImpuestoMonto,BaseTotalLinea,MotivoAlternativa,ObservacionValidacion)

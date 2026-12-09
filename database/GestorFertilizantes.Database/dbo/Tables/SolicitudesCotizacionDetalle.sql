@@ -57,12 +57,12 @@ BEGIN
  SET NOCOUNT ON;
  IF EXISTS(SELECT 1 FROM (SELECT IdSolicitudCotizacion FROM inserted UNION SELECT IdSolicitudCotizacion FROM deleted)x
  JOIN dbo.SolicitudesCotizacion s WITH(UPDLOCK,HOLDLOCK) ON s.IdSolicitudCotizacion=x.IdSolicitudCotizacion WHERE s.Estado<>'Borrador')
- THROW 51110,N'Las lineas de una solicitud emitida son inmutables.',1;
+ THROW 51110,N'Las líneas de una solicitud emitida son inmutables.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.UnidadesMedida u ON u.IdUnidadMedida=i.IdUnidadMedidaOriginal
  JOIN dbo.PresentacionesProducto p ON p.IdPresentacionProducto=i.IdPresentacionProducto
  WHERE i.CodigoUnidadOriginal<>u.Codigo OR i.TipoBaseOriginal<>u.TipoBase OR i.FactorConversionOriginal<>u.FactorConversion
  OR i.ContenidoNormalizadoOriginal<>p.CantidadNormalizada)
- THROW 51111,N'La copia de unidad o contenido solicitado no coincide con la presentacion seleccionada.',1;
+ THROW 51111,N'La copia de unidad o contenido solicitado no coincide con la presentación seleccionada.',1;
 END;
 
 GO

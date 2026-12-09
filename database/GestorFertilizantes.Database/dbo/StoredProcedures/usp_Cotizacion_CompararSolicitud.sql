@@ -8,11 +8,11 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacion WHERE IdSolicitudCotizacion=@IdSolicitudCotizacion) THROW 52004,N'Solicitud no existe.',1;
  IF @Moneda IS NULL OR LEN(@Moneda)<>3 OR @Moneda COLLATE Latin1_General_100_BIN2 LIKE '%[^A-Z]%'
  OR @BaseTotalLinea IS NULL OR @BaseTotalLinea NOT IN('Bruto','NetoSinImpuestos','ConImpuestos') OR @FechaReferencia IS NULL
- OR @IncluirAlternativas IS NULL THROW 52000,N'Indique moneda, base de importe y fecha de referencia de comparacion.',1;
- IF @TipoBase IS NOT NULL AND @TipoBase NOT IN('PESO','VOLUMEN','UNIDAD') THROW 52000,N'Dimension invalida.',1;
+ OR @IncluirAlternativas IS NULL THROW 52000,N'Indique moneda, base de importe y fecha de referencia de comparación.',1;
+ IF @TipoBase IS NOT NULL AND @TipoBase NOT IN('PESO','VOLUMEN','UNIDAD') THROW 52000,N'Dimensión inválida.',1;
  IF @IdSolicitudCotizacionDetalle IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle
  WHERE IdSolicitudCotizacionDetalle=@IdSolicitudCotizacionDetalle AND IdSolicitudCotizacion=@IdSolicitudCotizacion)
- THROW 52000,N'La linea no pertenece a la solicitud.',1;
+ THROW 52000,N'La línea no pertenece a la solicitud.',1;
  ;WITH Ultimas AS(
   SELECT p.*,ROW_NUMBER() OVER(PARTITION BY IdSolicitudCotizacionProveedor ORDER BY VersionRespuesta DESC) AS rn
   FROM dbo.ProformasProveedor p WHERE p.IdSolicitudCotizacion=@IdSolicitudCotizacion AND p.Estado='Validada'

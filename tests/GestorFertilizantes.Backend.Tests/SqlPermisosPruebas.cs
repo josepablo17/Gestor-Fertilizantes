@@ -95,6 +95,22 @@ public class SqlPermisosPruebas
     }
 
     [Theory]
+    [InlineData("usp_Compra_Insertar")]
+    [InlineData("usp_Compra_Actualizar")]
+    [InlineData("usp_Presupuesto_AjustarPartida")]
+    [InlineData("usp_ProformaDetalle_ListarPorProforma")]
+    [InlineData("usp_Proforma_HistorialCambios")]
+    [InlineData("usp_Proforma_ObtenerPorId")]
+    public async Task Procedimientos_internos_no_se_ejecutan_desde_la_api(string procedimiento)
+    {
+        // Solo los llama otro procedimiento; el encadenamiento de propiedad no necesita el GRANT.
+        await using var conexion = await AbrirAsync();
+        await using var consulta = new SqlCommand("SELECT HAS_PERMS_BY_NAME(@objeto,'OBJECT','EXECUTE');", conexion);
+        consulta.Parameters.Add("@objeto", SqlDbType.NVarChar, 256).Value = "dbo." + procedimiento;
+        Assert.Equal(0, Convert.ToInt32(await consulta.ExecuteScalarAsync()));
+    }
+
+    [Theory]
     [InlineData(52000, 400)]
     [InlineData(52004, 404)]
     [InlineData(52009, 409)]
@@ -103,7 +119,27 @@ public class SqlPermisosPruebas
     [InlineData(51201, 400)]
     [InlineData(51204, 404)]
     [InlineData(51205, 409)]
-    public async Task Middleware_traduce_excepciones_sql_reales_sin_exponer_el_mensaje(int numero, int estado)
+    public async Task Middleware_muestra_el_mensaje_de_negocio_de_sql(int numero, int estado)
+    {
+        var (codigo, json) = await EjecutarConMiddlewareAsync($"THROW {numero}, N'Mensaje de negocio para el usuario.', 1;");
+        Assert.Equal(estado, codigo);
+        Assert.False(json.GetProperty("exito").GetBoolean());
+        Assert.Equal("Mensaje de negocio para el usuario.", json.GetProperty("mensaje").GetString());
+    }
+
+    [Theory]
+    [InlineData("THROW 59999, N'DATO_INTERNO_NO_PUBLICAR', 1;", 500)]
+    [InlineData("CREATE TABLE #DATO_INTERNO_NO_PUBLICAR(Id int PRIMARY KEY); INSERT #DATO_INTERNO_NO_PUBLICAR VALUES(1),(1);", 409)]
+    [InlineData("SELECT CONVERT(int, N'DATO_INTERNO_NO_PUBLICAR');", 500)]
+    public async Task Middleware_oculta_los_errores_del_motor_y_los_numeros_desconocidos(string sql, int estado)
+    {
+        var (codigo, json) = await EjecutarConMiddlewareAsync(sql);
+        Assert.Equal(estado, codigo);
+        Assert.False(json.GetProperty("exito").GetBoolean());
+        Assert.DoesNotContain("DATO_INTERNO_NO_PUBLICAR", json.ToString());
+    }
+
+    private static async Task<(int Codigo, JsonElement Json)> EjecutarConMiddlewareAsync(string sql)
     {
         await using var conexion = await AbrirAsync();
         using var servicios = new ServiceCollection().AddLogging().BuildServiceProvider();
@@ -112,14 +148,12 @@ public class SqlPermisosPruebas
         contexto.Response.Body = cuerpo;
         var middleware = new ManejoGlobalExcepcionesMiddleware(async _ =>
         {
-            await using var comando = new SqlCommand($"THROW {numero}, N'DATO_INTERNO_NO_PUBLICAR', 1;", conexion);
+            await using var comando = new SqlCommand(sql, conexion);
             await comando.ExecuteNonQueryAsync();
         }, NullLogger<ManejoGlobalExcepcionesMiddleware>.Instance);
         await middleware.InvokeAsync(contexto);
-        Assert.Equal(estado, contexto.Response.StatusCode);
         cuerpo.Position = 0;
         using var json = await JsonDocument.ParseAsync(cuerpo);
-        Assert.False(json.RootElement.GetProperty("exito").GetBoolean());
-        Assert.DoesNotContain("DATO_INTERNO_NO_PUBLICAR", json.RootElement.ToString());
+        return (contexto.Response.StatusCode, json.RootElement.Clone());
     }
 }

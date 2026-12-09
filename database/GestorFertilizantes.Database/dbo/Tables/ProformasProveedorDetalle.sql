@@ -107,7 +107,7 @@ BEGIN
  IF EXISTS(SELECT 1 FROM (SELECT IdProformaProveedor FROM inserted UNION SELECT IdProformaProveedor FROM deleted)x
  JOIN dbo.ProformasProveedor p WITH(UPDLOCK,HOLDLOCK) ON p.IdProformaProveedor=x.IdProformaProveedor
  WHERE p.Estado NOT IN('Borrador','EnRevision'))
- THROW 51123,N'Las lineas de una cotizacion finalizada no se pueden modificar.',1;
+ THROW 51123,N'Las líneas de una cotización finalizada no se pueden modificar.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.SolicitudesCotizacionDetalle s ON s.IdSolicitudCotizacionDetalle=i.IdSolicitudCotizacionDetalle
  WHERE i.EstadoRevision='Revisada' AND ((i.TipoOferta='Alternativa' AND s.PermiteAlternativas=0)
  OR (i.EstadoOferta='Cotizada' AND i.TipoOferta='Solicitada' AND
@@ -118,10 +118,10 @@ BEGIN
  WHERE i.EstadoRevision='Revisada' AND i.EstadoOferta='Cotizada' AND
  (i.CodigoUnidadOriginal<>u.Codigo OR i.TipoBaseOriginal<>u.TipoBase OR i.FactorConversionOriginal<>u.FactorConversion
  OR i.ContenidoNormalizadoOriginal<>p.CantidadNormalizada))
- THROW 51125,N'Los datos fisicos de la oferta no corresponden a la presentacion asociada.',1;
+ THROW 51125,N'Los datos físicos de la oferta no corresponden a la presentación asociada.',1;
  IF EXISTS(SELECT 1 FROM deleted d LEFT JOIN inserted i ON i.IdProformaProveedorDetalle=d.IdProformaProveedorDetalle
  WHERE i.IdProformaProveedorDetalle IS NULL)
- THROW 51126,N'Conserve las lineas importadas; corrija su estado o cree otra revision de respuesta.',1;
+ THROW 51126,N'Conserve las líneas importadas; corrija su estado o cree otra revisión de respuesta.',1;
 END;
 
 GO

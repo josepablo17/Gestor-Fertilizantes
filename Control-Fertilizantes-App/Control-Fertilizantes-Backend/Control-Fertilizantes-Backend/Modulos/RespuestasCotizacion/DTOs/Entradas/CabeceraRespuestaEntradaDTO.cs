@@ -20,15 +20,15 @@ public sealed class CabeceraRespuestaEntradaDTO
     [StringLength(50, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? Cedula { get; init; }
     [StringLength(50, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? Telefono { get; init; }
     [StringLength(150, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? Vendedor { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? Subtotal { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? Descuento { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? Iva { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? OtrosCargos { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? Total { get; init; }
     public JsonElement? DatosProveedorOriginal { get; init; }
     public JsonElement? DatosClienteOriginal { get; init; }

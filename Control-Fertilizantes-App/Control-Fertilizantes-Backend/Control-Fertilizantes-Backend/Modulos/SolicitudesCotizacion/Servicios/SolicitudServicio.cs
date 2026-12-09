@@ -64,13 +64,13 @@ public class SolicitudServicio(ISolicitudRepositorio repositorio, IGeneradorSoli
     public async Task<PaginaRespuesta<SolicitudListadoDTO>> ListarAsync(SolicitudConsultaDTO consulta, CancellationToken cancelacion)
     {
         ValidacionCatalogo.Validar(consulta);
-        var filas = await repositorio.ListarAsync(consulta.Estado, Limpiar(consulta.Buscar), consulta.Pagina, consulta.TamanoPagina, cancelacion);
+        var (total, filas) = await repositorio.ListarAsync(consulta.Estado, Limpiar(consulta.Buscar), consulta.Pagina, consulta.TamanoPagina, cancelacion);
         return new(filas.Select(x => new SolicitudListadoDTO
         {
             IdSolicitudCotizacion = x.IdSolicitudCotizacion, NumeroSolicitud = x.NumeroSolicitud, VersionSolicitud = x.VersionSolicitud,
             FechaSolicitud = DateOnly.FromDateTime(x.FechaSolicitud), FechaLimiteRespuesta = x.FechaLimiteRespuesta is null ? null : DateOnly.FromDateTime(x.FechaLimiteRespuesta.Value),
             Estado = x.Estado, CantidadLineas = x.CantidadLineas, CantidadProveedores = x.CantidadProveedores
-        }).ToList(), filas.Count == 0 ? 0 : filas[0].TotalRegistros, consulta.Pagina, consulta.TamanoPagina);
+        }).ToList(), total, consulta.Pagina, consulta.TamanoPagina);
     }
 
     public async Task<SolicitudRespuestaDTO> EmitirAsync(long id, CancellationToken cancelacion)

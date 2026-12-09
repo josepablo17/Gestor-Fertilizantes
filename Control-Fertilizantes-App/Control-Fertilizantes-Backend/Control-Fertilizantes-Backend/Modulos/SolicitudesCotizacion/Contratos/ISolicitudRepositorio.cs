@@ -5,7 +5,7 @@ public interface ISolicitudRepositorio
 {
     Task<long> GuardarBorradorAsync(long? id, SolicitudGuardar datos, CancellationToken cancelacion);
     Task<Solicitud> ObtenerAsync(long id, CancellationToken cancelacion);
-    Task<IReadOnlyList<SolicitudListadoRegistro>> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion);
+    Task<(long Total, IReadOnlyList<SolicitudListadoRegistro> Filas)> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion);
     Task EmitirAsync(long id, CancellationToken cancelacion);
     Task<long> CrearRevisionAsync(long id, CancellationToken cancelacion);
     Task CambiarEstadoAsync(long id, string estado, CancellationToken cancelacion);

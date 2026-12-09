@@ -9,7 +9,7 @@ BEGIN
   WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision'))
   THROW 51206,N'La respuesta no existe o no se puede validar en su estado actual.',1;
   IF EXISTS(SELECT 1 FROM dbo.ProformasProveedor q JOIN dbo.Proveedores p ON p.IdProveedor=q.IdProveedor WHERE q.IdProformaProveedor=@IdProformaProveedor AND p.Activo=0)
-  THROW 52000,N'El proveedor de la respuesta esta inactivo.',1;
+  THROW 52000,N'El proveedor de la respuesta está inactivo.',1;
   UPDATE dbo.ProformasProveedor SET Estado='Validada',FechaValidacion=SYSUTCDATETIME(),FechaModificacion=SYSUTCDATETIME()
   WHERE IdProformaProveedor=@IdProformaProveedor;
   IF @TranInicial=0 COMMIT;

@@ -11,8 +11,8 @@ BEGIN
  EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=@Motivo;
  BEGIN TRY
 
- IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o esta finalizada.',1;
- IF NULLIF(LTRIM(RTRIM(@Motivo)),N'') IS NULL THROW 52000,N'El motivo de cancelacion es obligatorio.',1;
+ IF NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedor WITH(UPDLOCK,HOLDLOCK) WHERE IdProformaProveedor=@IdProformaProveedor AND Estado IN('Borrador','EnRevision')) THROW 52010,N'La respuesta no existe o está finalizada.',1;
+ IF NULLIF(LTRIM(RTRIM(@Motivo)),N'') IS NULL THROW 52000,N'El motivo de cancelación es obligatorio.',1;
  UPDATE dbo.ProformasProveedor SET Estado='Cancelada',FechaModificacion=SYSUTCDATETIME() WHERE IdProformaProveedor=@IdProformaProveedor;
 
  EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=@MotivoPrevio;

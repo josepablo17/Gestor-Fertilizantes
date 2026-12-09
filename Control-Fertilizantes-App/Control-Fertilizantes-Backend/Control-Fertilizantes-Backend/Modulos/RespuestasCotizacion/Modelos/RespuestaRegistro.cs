@@ -17,7 +17,6 @@ public class RespuestaRegistro
     public string? JustificacionConciliacion { get; set; }
     public DateTime FechaCreacion { get; set; }
     public DateTime? FechaValidacion { get; set; }
-    public long TotalRegistros { get; set; }
     public string? NumeroProforma { get; set; }
     public DateTime? FechaProforma { get; set; }
     public DateTime? FechaVencimiento { get; set; }

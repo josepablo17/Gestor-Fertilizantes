@@ -13,7 +13,7 @@ BEGIN
   JOIN dbo.ProductosBase b ON b.IdProductoBase=p.IdProductoBase LEFT JOIN dbo.Marcas m ON m.IdMarca=p.IdMarca
   JOIN dbo.PresentacionesProducto pp ON pp.IdPresentacionProducto=d.IdPresentacionProducto JOIN dbo.UnidadesMedida u ON u.IdUnidadMedida=pp.IdUnidadMedida
   WHERE d.IdSolicitudCotizacion=@IdSolicitudCotizacion AND (p.Activo=0 OR b.Activo=0 OR pp.Activo=0 OR u.Activo=0 OR (p.IdMarca IS NOT NULL AND m.Activo=0)))
-  THROW 52000,N'La solicitud utiliza catalogos inactivos.',1;
+  THROW 52000,N'La solicitud utiliza catálogos inactivos.',1;
   IF EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionProveedor sp JOIN dbo.Proveedores p ON p.IdProveedor=sp.IdProveedor WHERE sp.IdSolicitudCotizacion=@IdSolicitudCotizacion AND p.Activo=0)
   THROW 52000,N'La solicitud contiene destinatarios inactivos.',1;
   UPDATE dbo.SolicitudesCotizacion SET Estado='Emitida',FechaEmision=SYSUTCDATETIME(),FechaModificacion=SYSUTCDATETIME()

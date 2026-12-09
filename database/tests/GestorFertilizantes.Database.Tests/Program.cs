@@ -208,7 +208,8 @@ try
         "usp_Proveedor_Desactivar",
         "usp_Producto_Desactivar",
         "usp_PresentacionProducto_Desactivar",
-        "usp_UnidadMedida_Desactivar"
+        "usp_UnidadMedida_Desactivar",
+        "usp_Producto_BuscarCandidatos"
     ];
     await using (var legado = new SqlCommand("", connection))
     {
@@ -315,7 +316,7 @@ static async Task CreateHistory(SqlConnection connection, string fixture)
 
 static async Task VerifySchema(SqlConnection connection)
 {
-    var expected = new Dictionary<string, int> { ["U"] = 24, ["P"] = 90, ["TR"] = 17, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 24, ["F"] = 52, ["C"] = 93 };
+    var expected = new Dictionary<string, int> { ["U"] = 24, ["P"] = 89, ["TR"] = 17, ["V"] = 5, ["FN"] = 1, ["IF"] = 1, ["SO"] = 2, ["PK"] = 24, ["F"] = 52, ["C"] = 93 };
     await using var command = new SqlCommand("SELECT RTRIM(type),COUNT(*) FROM sys.objects WHERE schema_id=SCHEMA_ID(N'dbo') AND is_ms_shipped=0 GROUP BY type", connection);
     await using (var reader = await command.ExecuteReaderAsync())
         while (await reader.ReadAsync())

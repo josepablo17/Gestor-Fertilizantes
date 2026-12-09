@@ -4,11 +4,14 @@ CREATE   PROCEDURE dbo.usp_Solicitud_Listar
 AS
 BEGIN
  SET NOCOUNT ON;
- IF @Pagina IS NULL OR @Pagina<1 OR @TamanoPagina IS NULL OR @TamanoPagina NOT BETWEEN 1 AND 200 THROW 52000,N'Paginacion invalida.',1;
- SELECT s.*,COUNT_BIG(*) OVER() AS TotalRegistros,
+ IF @Pagina IS NULL OR @Pagina<1 OR @TamanoPagina IS NULL OR @TamanoPagina NOT BETWEEN 1 AND 200 THROW 52000,N'Paginación inválida.',1;
+ -- El total va en su propio resultado: una pagina fuera de rango no devuelve filas, pero el total sigue siendo valido.
+ SELECT COUNT_BIG(*) AS TotalRegistros FROM dbo.SolicitudesCotizacion s
+ WHERE (@Estado IS NULL OR s.Estado=@Estado) AND (@Buscar IS NULL OR s.NumeroSolicitud LIKE N'%'+dbo.ufn_EscaparLike(@Buscar)+N'%');
+ SELECT s.*,
  (SELECT COUNT(*) FROM dbo.SolicitudesCotizacionDetalle d WHERE d.IdSolicitudCotizacion=s.IdSolicitudCotizacion) AS CantidadLineas,
  (SELECT COUNT(*) FROM dbo.SolicitudesCotizacionProveedor p WHERE p.IdSolicitudCotizacion=s.IdSolicitudCotizacion) AS CantidadProveedores
- FROM dbo.SolicitudesCotizacion s WHERE (@Estado IS NULL OR s.Estado=@Estado) AND (@Buscar IS NULL OR s.NumeroSolicitud LIKE N'%'+@Buscar+N'%')
+ FROM dbo.SolicitudesCotizacion s WHERE (@Estado IS NULL OR s.Estado=@Estado) AND (@Buscar IS NULL OR s.NumeroSolicitud LIKE N'%'+dbo.ufn_EscaparLike(@Buscar)+N'%')
  ORDER BY s.FechaCreacion DESC,s.IdSolicitudCotizacion DESC OFFSET CONVERT(bigint,@Pagina-1)*@TamanoPagina ROWS FETCH NEXT @TamanoPagina ROWS ONLY;
 END;
 

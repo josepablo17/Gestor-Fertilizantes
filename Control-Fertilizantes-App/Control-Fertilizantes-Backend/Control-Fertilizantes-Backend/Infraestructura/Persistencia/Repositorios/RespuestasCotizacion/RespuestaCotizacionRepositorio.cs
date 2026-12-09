@@ -86,11 +86,13 @@ public sealed class RespuestaCotizacionRepositorio(IConexionBD conexionBD) : IRe
         return new(cabecera, lineas, historial);
     }
 
-    public async Task<IReadOnlyList<RespuestaRegistro>> ListarAsync(long idSolicitud, int idProveedor, int pagina, int tamano, CancellationToken ct)
+    public async Task<(long Total, IReadOnlyList<RespuestaRegistro> Filas)> ListarAsync(long idSolicitud, int idProveedor, int pagina, int tamano, CancellationToken ct)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var args = new { IdSolicitudCotizacion = idSolicitud, IdProveedor = idProveedor, Pagina = pagina, TamanoPagina = tamano };
-        return (await conexion.QueryAsync<RespuestaRegistro>(Comando("usp_Proforma_Listar", args, ct))).AsList();
+        using var grid = await conexion.QueryMultipleAsync(Comando("usp_Proforma_Listar", args, ct));
+        var total = await grid.ReadSingleAsync<long>();
+        return (total, (await grid.ReadAsync<RespuestaRegistro>()).AsList());
     }
 
     public async Task<ImportacionRespuestaRegistro?> ObtenerImportacionAsync(long idDocumento, long idImportacion, CancellationToken ct)
