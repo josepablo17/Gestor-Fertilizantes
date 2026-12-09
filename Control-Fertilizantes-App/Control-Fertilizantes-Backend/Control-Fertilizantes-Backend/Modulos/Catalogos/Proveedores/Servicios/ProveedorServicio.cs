@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Modulos.Catalogos.Proveedores.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Proveedores.DTOs.Salidas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Proveedores.Modelos;
 using Control_Fertilizantes_Backend.Comun.Validacion;
-
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
 
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Proveedores.Servicios;
@@ -46,7 +46,7 @@ public class ProveedorServicio(IProveedorRepositorio repositorio) : IProveedorSe
         });
     }
 
-    public Task<bool> ActualizarAsync(ProveedorActualizarDTO dto)
+    public Task ActualizarAsync(ProveedorActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new ProveedorGuardar
@@ -70,10 +70,11 @@ public class ProveedorServicio(IProveedorRepositorio repositorio) : IProveedorSe
         });
     }
 
-    public Task<bool> DesactivarAsync(int id)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
-        return repositorio.DesactivarAsync(id);
+        ValidacionCatalogo.Validar(dto);
+        return repositorio.CambiarActivoAsync(id, dto.Activo ?? throw new InvalidOperationException());
     }
 
     private static ProveedorListarDTO Mapear(Proveedor datos) => new()

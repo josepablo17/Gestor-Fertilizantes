@@ -30,21 +30,21 @@ public class UnidadMedidaRepositorio(IConexionBD conexionBD) : IUnidadMedidaRepo
         return await conexion.QuerySingleAsync<int>("dbo.usp_UnidadMedida_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> ActualizarAsync(UnidadMedidaGuardar datos)
+    public async Task ActualizarAsync(UnidadMedidaGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdUnidadMedida", datos.IdUnidadMedida, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_UnidadMedida_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_UnidadMedida_Actualizar", parametros, commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> DesactivarAsync(int id)
+    public async Task CambiarActivoAsync(int id, bool activo)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdUnidadMedida", id, DbType.Int32);
-
-        return await conexion.QuerySingleAsync<int>("dbo.usp_UnidadMedida_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        parametros.Add("@Activo", activo, DbType.Boolean);
+        await conexion.ExecuteAsync("dbo.usp_UnidadMedida_CambiarActivo", parametros, commandType: CommandType.StoredProcedure);
     }
 
     private static DynamicParameters Parametros(UnidadMedidaGuardar datos)

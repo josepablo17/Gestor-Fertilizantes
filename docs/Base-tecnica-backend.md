@@ -35,7 +35,7 @@ SQL Server Developer y la confianza del certificado se mantienen para desarrollo
 | 52004, 51204 | 404 | Recurso inexistente |
 | 52009 | 409 | Selección ambigua |
 | 52010, 51200, 51205–51206 | 409 | Estado no permite la operación |
-| 51100–51126 | 409 | Protección de integridad/documento |
+| 51100–51127 | 409 | Protección de integridad/documento |
 | 2601, 2627, 547 | 409 | Unicidad o datos relacionados |
 | Otros, incluidos permisos y firmas SQL incorrectas | 500 | Error técnico |
 

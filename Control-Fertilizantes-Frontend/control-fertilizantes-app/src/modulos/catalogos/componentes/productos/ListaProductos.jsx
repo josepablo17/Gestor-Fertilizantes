@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { obtenerProductos, desactivarProducto } from "../../api/productosApi.js";
+import { obtenerProductos, cambiarActivoProducto } from "../../api/productosApi.js";
 import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
 import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import useCambiarEstadoRegistro from "../../../../hooks/useCambiarEstadoRegistro.js";
 import Paginador from "../../../../componentes/comunes/Paginador.jsx";
 import usePaginacion from "../../../../hooks/usePaginacion.js";
 import { filtrarProductos, obtenerCategoriasDisponibles } from "../../utils/productos.js";
@@ -15,7 +15,7 @@ const sinRegistros = [];
 export default function ListaProductos() {
   const estado = useConsulta(obtenerProductos);
   const productos = estado.datos ?? sinRegistros;
-  const operacion = useDesactivarRegistro(desactivarProducto, estado.recargar);
+  const operacion = useCambiarEstadoRegistro(cambiarActivoProducto, estado.recargar);
 
   const [busqueda, setBusqueda] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("todos");
@@ -54,7 +54,7 @@ export default function ListaProductos() {
         />}>
         <TablaProductos productos={itemsPaginados}
           ocupado={operacion.ocupado}
-          onDesactivar={(item) => operacion.desactivar(item.idProducto, item.nombre)} />
+          onCambiarEstado={(item) => operacion.cambiarEstado(item.idProducto, item.nombre, item.activo)} />
         <Paginador {...paginador} />
       </ContenidoListado>
     </>

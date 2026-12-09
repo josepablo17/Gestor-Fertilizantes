@@ -52,3 +52,18 @@ BEGIN
 END;
 
 GO
+
+
+CREATE   TRIGGER dbo.TR_Productos_AgrupacionHistorica ON dbo.Productos AFTER UPDATE AS
+BEGIN
+ SET NOCOUNT ON;
+ -- La comparacion lee la agrupacion en vivo: cambiarla reescribiria cotizaciones pasadas.
+ IF UPDATE(IdProductoBase) AND EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON d.IdProducto=i.IdProducto
+ WHERE i.IdProductoBase<>d.IdProductoBase
+ AND (EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle s WHERE s.IdProducto=i.IdProducto)
+ OR EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle p WHERE p.IdProducto=i.IdProducto)
+ OR EXISTS(SELECT 1 FROM dbo.Compras c WHERE c.IdProducto=i.IdProducto)))
+ THROW 51127,N'El producto ya forma parte de documentos. Cree otro producto para cambiar su agrupacion.',1;
+END;
+
+GO

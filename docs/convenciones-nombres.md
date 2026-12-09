@@ -12,7 +12,7 @@ Un nombre predecible permite encontrar el código sin buscarlo. Estas reglas sig
 
 - **La entidad va en singular** (`usp_Producto_ListarParaDropdown`, no `Productos`), aunque la tabla esté en plural.
 - **Nunca se usa `sp_` ni `SP_`.** SQL Server busca primero en la base `master` los procedimientos que empiezan con `sp_`. Como la intercalación del proyecto no distingue mayúsculas, `SP_` cae en la misma regla: es más lento y puede chocar con un procedimiento del sistema.
-- La acción es un verbo en español: `Insertar`, `Actualizar`, `Listar`, `ObtenerPorId`, `Desactivar`, `Validar`...
+- La acción es un verbo en español: `Insertar`, `Actualizar`, `Listar`, `ObtenerPorId`, `CambiarActivo`, `Validar`...
 
 ### Renombrar o retirar un objeto
 

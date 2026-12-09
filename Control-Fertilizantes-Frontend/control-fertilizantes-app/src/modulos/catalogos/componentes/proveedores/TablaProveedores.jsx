@@ -1,6 +1,6 @@
 import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
-function TablaProveedores({ proveedores, onDesactivar, ocupado }) {
+function TablaProveedores({ proveedores, onCambiarEstado, ocupado }) {
     return (
         <div className="table-wrapper">
             <table className="table">
@@ -69,7 +69,7 @@ function TablaProveedores({ proveedores, onDesactivar, ocupado }) {
 
                             <td>
                                 <AccionesRegistro rutaEdicion={`/proveedores/editar/${proveedor.idProveedor}`}
-                                  onCambiarEstado={proveedor.activo ? () => onDesactivar(proveedor) : undefined}
+                                  accionEstado={proveedor.activo ? "Desactivar" : "Activar"} onCambiarEstado={() => onCambiarEstado(proveedor)}
                                   ocupado={ocupado} />
                             </td>
                         </tr>

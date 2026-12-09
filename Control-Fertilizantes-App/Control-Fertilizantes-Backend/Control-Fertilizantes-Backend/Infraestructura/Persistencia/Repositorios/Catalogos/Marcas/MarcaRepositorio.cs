@@ -31,21 +31,21 @@ public class MarcaRepositorio(IConexionBD conexionBD) : IMarcaRepositorio
         return await conexion.QuerySingleAsync<int>("dbo.usp_Marca_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> ActualizarAsync(MarcaGuardar datos)
+    public async Task ActualizarAsync(MarcaGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdMarca", datos.IdMarca, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_Marca_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_Marca_Actualizar", parametros, commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> CambiarActivoAsync(int id, bool activo)
+    public async Task CambiarActivoAsync(int id, bool activo)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdMarca", id, DbType.Int32);
         parametros.Add("@Activo", activo, DbType.Boolean);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_Marca_CambiarActivo", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_Marca_CambiarActivo", parametros, commandType: CommandType.StoredProcedure);
     }
 
     private static DynamicParameters Parametros(MarcaGuardar datos)

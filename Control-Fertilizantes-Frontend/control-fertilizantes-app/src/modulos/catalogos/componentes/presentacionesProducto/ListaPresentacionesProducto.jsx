@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { obtenerPresentacionesProducto, desactivarPresentacionProducto } from "../../api/presentacionesProductoApi.js";
+import { obtenerPresentacionesProducto, cambiarActivoPresentacionProducto } from "../../api/presentacionesProductoApi.js";
 import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
 import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import useCambiarEstadoRegistro from "../../../../hooks/useCambiarEstadoRegistro.js";
 import Paginador from "../../../../componentes/comunes/Paginador.jsx";
 import usePaginacion from "../../../../hooks/usePaginacion.js";
 import { filtrarPresentacionesProducto, obtenerProductosDisponibles, obtenerUnidadesMedidaDisponibles } from "../../utils/presentacionesProducto.js";
@@ -15,7 +15,7 @@ const sinRegistros = [];
 export default function ListaPresentacionesProducto() {
   const estado = useConsulta(obtenerPresentacionesProducto);
   const presentaciones = estado.datos ?? sinRegistros;
-  const operacion = useDesactivarRegistro(desactivarPresentacionProducto, estado.recargar);
+  const operacion = useCambiarEstadoRegistro(cambiarActivoPresentacionProducto, estado.recargar);
 
   const [busqueda, setBusqueda] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("todos");
@@ -59,7 +59,7 @@ export default function ListaPresentacionesProducto() {
         />}>
         <TablaPresentacionesProducto presentacionesProducto={itemsPaginados}
           ocupado={operacion.ocupado}
-          onDesactivar={(item) => operacion.desactivar(item.idPresentacionProducto, item.descripcion)} />
+          onCambiarEstado={(item) => operacion.cambiarEstado(item.idPresentacionProducto, item.descripcion, item.activo)} />
         <Paginador {...paginador} />
       </ContenidoListado>
     </>

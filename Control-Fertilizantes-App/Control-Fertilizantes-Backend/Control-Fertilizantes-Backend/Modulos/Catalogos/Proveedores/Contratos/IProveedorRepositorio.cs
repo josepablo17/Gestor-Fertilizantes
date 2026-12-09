@@ -8,6 +8,6 @@ public interface IProveedorRepositorio
     Task<IEnumerable<Proveedor>> ListarAsync(bool soloActivos = false, string? buscar = null);
     Task<Proveedor?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(ProveedorGuardar datos);
-    Task<bool> ActualizarAsync(ProveedorGuardar datos);
-    Task<bool> DesactivarAsync(int id);
+    Task ActualizarAsync(ProveedorGuardar datos);
+    Task CambiarActivoAsync(int id, bool activo);
 }

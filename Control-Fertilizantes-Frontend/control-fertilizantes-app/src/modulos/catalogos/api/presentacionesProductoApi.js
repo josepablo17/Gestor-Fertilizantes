@@ -1,7 +1,7 @@
 import { solicitar } from "../../../api/cliente.js";
+import { cambiarActivoCatalogo } from "./catalogosApi.js";
 
 export const obtenerPresentacionesProducto = async (signal) =>
   (await solicitar("/PresentacionProducto/ListarPresentacionesProducto", { decimalesExactos: false, signal })) ?? [];
 
-export const desactivarPresentacionProducto = (idPresentacionProducto) =>
-  solicitar(`/PresentacionProducto/Desactivar/${idPresentacionProducto}`, { metodo: "DELETE" });
+export const cambiarActivoPresentacionProducto = (id, activo) => cambiarActivoCatalogo("presentaciones", id, activo);

@@ -31,7 +31,7 @@ public static class TraductorErroresSql
             new(HttpStatusCode.Conflict, "La operación entra en conflicto con datos relacionados o restricciones de integridad."),
         52010 or 51200 or 51205 or 51206 or 50005 =>
             new(HttpStatusCode.Conflict, "El estado actual no permite esta operación. Revise el registro antes de continuar."),
-        >= 51100 and <= 51126 =>
+        >= 51100 and <= 51127 =>
             new(HttpStatusCode.Conflict, "La operación no respeta la integridad o la conservación del documento y sus datos."),
         _ => new(HttpStatusCode.InternalServerError, "Ocurrió un error en la base de datos.")
     };

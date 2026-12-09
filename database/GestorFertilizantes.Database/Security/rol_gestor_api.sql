@@ -28,7 +28,7 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_UltimoPrecio] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_CambiarActivo] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_Insertar] TO [rol_gestor_api];
 GO
@@ -38,7 +38,7 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_PresentacionProducto_ObtenerPorId] TO [rol_g
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_CambiarActivo] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_Insertar] TO [rol_gestor_api];
 GO
@@ -56,7 +56,7 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_ProformaDetalle_ListarPorProforma] TO [rol_g
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_CambiarActivo] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Insertar] TO [rol_gestor_api];
 GO
@@ -68,7 +68,7 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_ListarParaDropdown] TO [rol_ges
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Actualizar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Desactivar] TO [rol_gestor_api];
+GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_CambiarActivo] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_UnidadMedida_Insertar] TO [rol_gestor_api];
 GO

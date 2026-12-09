@@ -1,8 +1,8 @@
-import { obtenerUnidadesMedida, desactivarUnidadMedida } from "../../api/unidadesMedidaApi.js";
+import { obtenerUnidadesMedida, cambiarActivoUnidadMedida } from "../../api/unidadesMedidaApi.js";
 import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
 import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import useCambiarEstadoRegistro from "../../../../hooks/useCambiarEstadoRegistro.js";
 import { obtenerTextoResumen } from "../../utils/unidadesMedida.js";
 import TablaUnidadesMedida from "./TablaUnidadesMedida.jsx";
 
@@ -11,7 +11,7 @@ const sinRegistros = [];
 export default function ListaUnidadesMedida() {
   const estado = useConsulta(obtenerUnidadesMedida);
   const unidades = estado.datos ?? sinRegistros;
-  const operacion = useDesactivarRegistro(desactivarUnidadMedida, estado.recargar);
+  const operacion = useCambiarEstadoRegistro(cambiarActivoUnidadMedida, estado.recargar);
   const resumen = obtenerTextoResumen(unidades.length);
 
   return (
@@ -23,7 +23,7 @@ export default function ListaUnidadesMedida() {
         resumen={resumen}>
         <TablaUnidadesMedida unidadesMedida={unidades}
           ocupado={operacion.ocupado}
-          onDesactivar={(item) => operacion.desactivar(item.idUnidadMedida, item.nombre)} />
+          onCambiarEstado={(item) => operacion.cambiarEstado(item.idUnidadMedida, item.nombre, item.activo)} />
       </ContenidoListado>
     </>
   );

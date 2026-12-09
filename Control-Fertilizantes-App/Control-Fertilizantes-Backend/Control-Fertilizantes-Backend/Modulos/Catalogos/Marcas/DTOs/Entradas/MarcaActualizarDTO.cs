@@ -3,13 +3,10 @@ using System.Text.Json.Serialization;
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Marcas.DTOs.Entradas;
 
+// Mismos campos y reglas que el alta, más el identificador del registro.
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
-public class MarcaActualizarDTO
+public class MarcaActualizarDTO : MarcaCrearDTO
 {
     [Range(1, int.MaxValue, ErrorMessage = "El campo {0} debe ser mayor que cero.")]
     public int IdMarca { get; set; }
-
-    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
-    [StringLength(150, ErrorMessage = "El campo {0} admite como máximo {1} caracteres.")]
-    public string Nombre { get; set; } = string.Empty;
 }

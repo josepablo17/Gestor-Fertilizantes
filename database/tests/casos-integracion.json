@@ -1090,5 +1090,38 @@
       52009
     ],
     "BeforeEmit": ""
+  },
+  {
+    "Name": "Catalogo: los cuatro catalogos se reactivan",
+    "Sql": "DECLARE @Unidad int; INSERT dbo.UnidadesMedida(Codigo,Nombre,TipoBase,FactorConversion,EsUnidadBase)VALUES(N'TST-REACT',N'Unidad reactivable',N'PESO',2,0); SET @Unidad=SCOPE_IDENTITY(); EXEC dbo.usp_PresentacionProducto_CambiarActivo @OtraPresentacion,0; EXEC dbo.usp_PresentacionProducto_CambiarActivo @OtraPresentacion,1; EXEC dbo.usp_Proveedor_CambiarActivo @OtroProveedor,0; EXEC dbo.usp_Proveedor_CambiarActivo @OtroProveedor,1; EXEC dbo.usp_Producto_CambiarActivo @OtroProducto,0; EXEC dbo.usp_Producto_CambiarActivo @OtroProducto,1; EXEC dbo.usp_UnidadMedida_CambiarActivo @Unidad,0; EXEC dbo.usp_UnidadMedida_CambiarActivo @Unidad,1; IF EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WHERE IdPresentacionProducto=@OtraPresentacion AND Activo=0) OR EXISTS(SELECT 1 FROM dbo.Proveedores WHERE IdProveedor=@OtroProveedor AND Activo=0) OR EXISTS(SELECT 1 FROM dbo.Productos WHERE IdProducto=@OtroProducto AND Activo=0) OR EXISTS(SELECT 1 FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@Unidad AND Activo=0) THROW 51901,N'No se reactivo',1;"
+  },
+  {
+    "Name": "Catalogo: presentacion no se reactiva con producto inactivo",
+    "Sql": "EXEC dbo.usp_PresentacionProducto_CambiarActivo @OtraPresentacion,0; EXEC dbo.usp_Producto_CambiarActivo @OtroProducto,0; EXEC dbo.usp_PresentacionProducto_CambiarActivo @OtraPresentacion,1;",
+    "Errors": [
+      52010
+    ]
+  },
+  {
+    "Name": "Catalogo: producto usado no cambia de producto base",
+    "Sql": "DECLARE @OtraBase int; INSERT dbo.ProductosBase(Codigo,Nombre)VALUES(N'TEST-BASE-M2',N'Base prueba M2'); SET @OtraBase=SCOPE_IDENTITY(); UPDATE dbo.Productos SET IdProductoBase=@OtraBase WHERE IdProducto=@P;",
+    "Errors": [
+      51127
+    ]
+  },
+  {
+    "Name": "Catalogo: producto usado conserva la edicion de su nombre",
+    "Sql": "UPDATE dbo.Productos SET Nombre=Nombre+N' editado',Descripcion=N'Texto' WHERE IdProducto=@P; IF NOT EXISTS(SELECT 1 FROM dbo.Productos WHERE IdProducto=@P AND Nombre LIKE N'% editado') THROW 51901,N'No edito',1;"
+  },
+  {
+    "Name": "Catalogo: producto con marca y base inactivas se edita sin cambiarlas",
+    "Sql": "DECLARE @BaseB1 int,@MarcaB1 int,@CategoriaB1 nvarchar(100),@DescripcionB1 nvarchar(250); SELECT @BaseB1=IdProductoBase,@MarcaB1=IdMarca,@CategoriaB1=Categoria,@DescripcionB1=Descripcion FROM dbo.Productos WHERE IdProducto=@P; UPDATE dbo.ProductosBase SET Activo=0 WHERE IdProductoBase=@BaseB1; UPDATE dbo.Marcas SET Activo=0 WHERE IdMarca=@MarcaB1; EXEC dbo.usp_Producto_Actualizar @P,N'Nombre corregido',@BaseB1,@MarcaB1,@CategoriaB1,@DescripcionB1; IF NOT EXISTS(SELECT 1 FROM dbo.Productos WHERE IdProducto=@P AND Nombre=N'Nombre corregido') THROW 51901,N'No edito',1;"
+  },
+  {
+    "Name": "Catalogo: unidad base no deja de serlo con otras unidades activas",
+    "Sql": "DECLARE @Base int,@Codigo nvarchar(20),@NombreU nvarchar(50),@Tipo nvarchar(20); SELECT TOP(1) @Base=u.IdUnidadMedida,@Codigo=u.Codigo,@NombreU=u.Nombre,@Tipo=u.TipoBase FROM dbo.UnidadesMedida u WHERE u.EsUnidadBase=1 AND u.Activo=1 AND NOT EXISTS(SELECT 1 FROM dbo.PresentacionesProducto p WHERE p.IdUnidadMedida=u.IdUnidadMedida) AND NOT EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle s WHERE s.IdUnidadMedidaOriginal=u.IdUnidadMedida) AND NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle q WHERE q.IdUnidadMedidaOriginal=u.IdUnidadMedida) ORDER BY u.IdUnidadMedida; IF @Base IS NULL THROW 51900,N'Sin unidad base libre',1; INSERT dbo.UnidadesMedida(Codigo,Nombre,TipoBase,FactorConversion,EsUnidadBase)VALUES(N'TST-HIJA',N'Unidad hija prueba',@Tipo,10,0); EXEC dbo.usp_UnidadMedida_Actualizar @Base,@Codigo,@NombreU,@Tipo,1,0;",
+    "Errors": [
+      52010
+    ]
   }
 ]

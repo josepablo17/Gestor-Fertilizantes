@@ -1,6 +1,6 @@
 import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
-function TablaProductos({ productos, onDesactivar, ocupado }) {
+function TablaProductos({ productos, onCambiarEstado, ocupado }) {
   return (
     <div className="table-wrapper">
       <table className="table">
@@ -53,7 +53,7 @@ function TablaProductos({ productos, onDesactivar, ocupado }) {
 
               <td className="table__cell-nowrap">
                 <AccionesRegistro rutaEdicion={`/productos/editar/${producto.idProducto}`}
-                  onCambiarEstado={producto.activo ? () => onDesactivar(producto) : undefined}
+                  accionEstado={producto.activo ? "Desactivar" : "Activar"} onCambiarEstado={() => onCambiarEstado(producto)}
                   ocupado={ocupado} />
               </td>
             </tr>

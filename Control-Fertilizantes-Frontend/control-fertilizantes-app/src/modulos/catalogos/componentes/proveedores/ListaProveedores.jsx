@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { obtenerProveedores, desactivarProveedor } from "../../api/proveedoresApi.js";
+import { obtenerProveedores, cambiarActivoProveedor } from "../../api/proveedoresApi.js";
 import ContenidoListado from "../../../../componentes/comunes/ContenidoListado.jsx";
 import { Mensajes } from "../../../../componentes/comunes/Pagina.jsx";
 import useConsulta from "../../../../hooks/useConsulta.js";
-import useDesactivarRegistro from "../../../../hooks/useDesactivarRegistro.js";
+import useCambiarEstadoRegistro from "../../../../hooks/useCambiarEstadoRegistro.js";
 import Paginador from "../../../../componentes/comunes/Paginador.jsx";
 import usePaginacion from "../../../../hooks/usePaginacion.js";
 import { filtrarProveedores } from "../../utils/proveedores.js";
@@ -15,7 +15,7 @@ const sinRegistros = [];
 export default function ListaProveedores() {
   const estado = useConsulta(obtenerProveedores);
   const proveedores = estado.datos ?? sinRegistros;
-  const operacion = useDesactivarRegistro(desactivarProveedor, estado.recargar);
+  const operacion = useCambiarEstadoRegistro(cambiarActivoProveedor, estado.recargar);
 
   const [busqueda, setBusqueda] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("todos");
@@ -49,7 +49,7 @@ export default function ListaProveedores() {
         />}>
         <TablaProveedores proveedores={itemsPaginados}
           ocupado={operacion.ocupado}
-          onDesactivar={(item) => operacion.desactivar(item.idProveedor, item.nombre)} />
+          onCambiarEstado={(item) => operacion.cambiarEstado(item.idProveedor, item.nombre, item.activo)} />
         <Paginador {...paginador} />
       </ContenidoListado>
     </>

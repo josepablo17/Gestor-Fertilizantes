@@ -200,11 +200,11 @@ CREATE   PROCEDURE dbo.usp_PresentacionProducto_Actualizar
  @IdPresentacionProducto int,@IdProducto int,@Descripcion nvarchar(150),@Cantidad decimal(18,4),@IdUnidadMedida int,@CantidadNormalizada decimal(18,6)=NULL
 ```
 
-### usp_PresentacionProducto_Desactivar
+### usp_PresentacionProducto_CambiarActivo
 
 ```sql
-CREATE   PROCEDURE dbo.usp_PresentacionProducto_Desactivar
- @IdPresentacionProducto int
+CREATE   PROCEDURE dbo.usp_PresentacionProducto_CambiarActivo
+ @IdPresentacionProducto int,@Activo bit
 ```
 
 ### usp_PresentacionProducto_Insertar
@@ -235,11 +235,11 @@ CREATE   PROCEDURE dbo.usp_Producto_Actualizar
  @IdProducto int,@Nombre nvarchar(150),@IdProductoBase int,@IdMarca int=NULL,@Categoria nvarchar(100)=NULL,@Descripcion nvarchar(250)=NULL,@CodigoInterno nvarchar(40)=NULL
 ```
 
-### usp_Producto_Desactivar
+### usp_Producto_CambiarActivo
 
 ```sql
-CREATE   PROCEDURE dbo.usp_Producto_Desactivar
- @IdProducto int
+CREATE   PROCEDURE dbo.usp_Producto_CambiarActivo
+ @IdProducto int,@Activo bit
 ```
 
 ### usp_Producto_Insertar
@@ -297,11 +297,11 @@ CREATE   PROCEDURE dbo.usp_Proveedor_Actualizar
  @IdProveedor int,@Nombre nvarchar(150),@Contacto nvarchar(150)=NULL,@Telefono nvarchar(50)=NULL,@Correo nvarchar(150)=NULL,@Direccion nvarchar(250)=NULL,@Provincia nvarchar(100)=NULL,@Canton nvarchar(100)=NULL,@Distrito nvarchar(100)=NULL,@FuenteExterna nvarchar(100)=NULL,@IdExterno nvarchar(100)=NULL,@TipoIdentificacion nvarchar(30)=NULL,@IdentificacionFiscal nvarchar(50)=NULL,@PaisIdentificacion char(2)=NULL,@EsProveedorAutorizado bit=0,@FechaUltimaSincronizacion datetime2(7)=NULL
 ```
 
-### usp_Proveedor_Desactivar
+### usp_Proveedor_CambiarActivo
 
 ```sql
-CREATE   PROCEDURE dbo.usp_Proveedor_Desactivar
- @IdProveedor int
+CREATE   PROCEDURE dbo.usp_Proveedor_CambiarActivo
+ @IdProveedor int,@Activo bit
 ```
 
 ### usp_Proveedor_Insertar
@@ -338,11 +338,11 @@ CREATE   PROCEDURE dbo.usp_UnidadMedida_Actualizar
  @IdUnidadMedida int,@Codigo nvarchar(20),@Nombre nvarchar(50),@TipoBase nvarchar(20),@FactorConversion decimal(18,6),@EsUnidadBase bit
 ```
 
-### usp_UnidadMedida_Desactivar
+### usp_UnidadMedida_CambiarActivo
 
 ```sql
-CREATE   PROCEDURE dbo.usp_UnidadMedida_Desactivar
- @IdUnidadMedida int
+CREATE   PROCEDURE dbo.usp_UnidadMedida_CambiarActivo
+ @IdUnidadMedida int,@Activo bit
 ```
 
 ### usp_UnidadMedida_Insertar
