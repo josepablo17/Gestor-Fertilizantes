@@ -40,7 +40,7 @@ BEGIN
  SET NOCOUNT ON;
  IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON i.IdSolicitudCotizacionProveedor=d.IdSolicitudCotizacionProveedor
  WHERE d.IdDocumentoEnviado IS NOT NULL AND (i.IdDocumentoEnviado IS NULL OR i.IdDocumentoEnviado<>d.IdDocumentoEnviado))
- THROW 51115,N'El PDF original asignado al destinatario es inmutable. Cree una revision.',1;
+ THROW 51115,N'El PDF original asignado al destinatario es inmutable. Cree una revisión.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON d.IdSolicitudCotizacionProveedor=i.IdSolicitudCotizacionProveedor
  JOIN dbo.SolicitudesCotizacion s ON s.IdSolicitudCotizacion=d.IdSolicitudCotizacion
  WHERE s.Estado<>'Borrador' AND (i.IdSolicitudCotizacion<>d.IdSolicitudCotizacion OR i.IdProveedor<>d.IdProveedor))
@@ -48,13 +48,13 @@ BEGIN
  IF EXISTS(SELECT 1 FROM deleted d LEFT JOIN inserted i ON i.IdSolicitudCotizacionProveedor=d.IdSolicitudCotizacionProveedor
  JOIN dbo.SolicitudesCotizacion s ON s.IdSolicitudCotizacion=d.IdSolicitudCotizacion
  WHERE i.IdSolicitudCotizacionProveedor IS NULL AND s.Estado<>'Borrador')
- THROW 51113,N'No se puede eliminar un destinatario despues de emitir.',1;
+ THROW 51113,N'No se puede eliminar un destinatario después de emitir.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.Documentos a ON a.IdDocumento=i.IdDocumentoEnviado WHERE a.Origen<>'Generado')
  THROW 51114,N'El PDF de salida debe estar registrado como generado por el sistema.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON i.IdSolicitudCotizacionProveedor=d.IdSolicitudCotizacionProveedor
  WHERE d.FechaEnvio IS NOT NULL AND (i.FechaEnvio IS NULL OR i.FechaEnvio<>d.FechaEnvio OR
  i.IdDocumentoEnviado IS NULL OR i.IdDocumentoEnviado<>d.IdDocumentoEnviado))
- THROW 51115,N'La evidencia de envio registrada no se sobrescribe; genere otra version de solicitud.',1;
+ THROW 51115,N'La evidencia de envío registrada no se sobrescribe; genere otra versión de solicitud.',1;
 END;
 
 GO

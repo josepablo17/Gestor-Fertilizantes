@@ -97,26 +97,26 @@ CREATE   TRIGGER dbo.TR_Proformas_Proteccion ON dbo.ProformasProveedor AFTER INS
 BEGIN
  SET NOCOUNT ON;
  IF EXISTS(SELECT 1 FROM deleted WHERE Estado IN('Validada','Cancelada'))
- THROW 51116,N'Una respuesta finalizada es inmutable. Cree una nueva version.',1;
+ THROW 51116,N'Una respuesta finalizada es inmutable. Cree una nueva versión.',1;
  IF EXISTS(SELECT 1 FROM deleted d LEFT JOIN inserted i ON i.IdProformaProveedor=d.IdProformaProveedor WHERE i.IdProformaProveedor IS NULL)
  THROW 51117,N'Las cotizaciones se cancelan, no se eliminan.',1;
  IF EXISTS(SELECT 1 FROM inserted i LEFT JOIN deleted d ON d.IdProformaProveedor=i.IdProformaProveedor
  WHERE d.IdProformaProveedor IS NULL AND i.Estado<>'Borrador')
- THROW 51118,N'Una cotizacion debe crearse como borrador antes de revisar sus lineas.',1;
+ THROW 51118,N'Una cotización debe crearse como borrador antes de revisar sus líneas.',1;
  IF EXISTS(SELECT 1 FROM inserted i LEFT JOIN dbo.ProformasProveedor a ON a.IdProformaProveedor=i.IdProformaAnterior
  WHERE (i.VersionRespuesta=1 AND i.IdProformaAnterior IS NOT NULL) OR
  (i.VersionRespuesta>1 AND (a.IdProformaProveedor IS NULL OR a.IdSolicitudCotizacionProveedor<>i.IdSolicitudCotizacionProveedor
  OR a.VersionRespuesta<>i.VersionRespuesta-1 OR a.Estado NOT IN('Validada','Cancelada'))))
- THROW 51119,N'La revision debe enlazar con la respuesta anterior finalizada del mismo destinatario.',1;
+ THROW 51119,N'La revisión debe enlazar con la respuesta anterior finalizada del mismo destinatario.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.SolicitudesCotizacion s WITH(UPDLOCK,HOLDLOCK) ON s.IdSolicitudCotizacion=i.IdSolicitudCotizacion
  WHERE i.Estado<>'Cancelada' AND s.Estado<>'Emitida')
  THROW 51120,N'La solicitud debe estar emitida para recibir o validar ofertas.',1;
  IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.Documentos a ON a.IdDocumento=i.IdDocumentoOrigen WHERE a.Origen<>'Recibido')
- THROW 51121,N'La cotizacion debe conservar un PDF registrado como recibido.',1;
+ THROW 51121,N'La cotización debe conservar un PDF registrado como recibido.',1;
  IF EXISTS(SELECT 1 FROM inserted i WHERE i.Estado='Validada' AND
  (NOT EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle d WHERE d.IdProformaProveedor=i.IdProformaProveedor)
  OR EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle d WITH(UPDLOCK,HOLDLOCK) WHERE d.IdProformaProveedor=i.IdProformaProveedor AND d.EstadoRevision<>'Revisada')))
- THROW 51122,N'La respuesta requiere al menos una linea y todas sus lineas revisadas.',1;
+ THROW 51122,N'La respuesta requiere al menos una línea y todas sus líneas revisadas.',1;
 END;
 
 GO

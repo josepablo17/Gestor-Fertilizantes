@@ -8,7 +8,7 @@ using Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Modelos;
 
 namespace Control_Fertilizantes_Backend.Modulos.ComparacionCotizaciones.Servicios;
 
-public sealed class ComparacionCotizacionesServicio(IComparacionCotizacionesRepositorio repositorio)
+public sealed class ComparacionCotizacionesServicio(IComparacionCotizacionesRepositorio repositorio) : IComparacionCotizacionesServicio
 {
     public async Task<ComparacionSolicitudDTO> CompararAsync(long idSolicitud, ComparacionSolicitudConsultaDTO entrada, CancellationToken cancelacion)
     {

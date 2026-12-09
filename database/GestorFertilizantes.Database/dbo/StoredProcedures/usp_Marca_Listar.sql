@@ -4,7 +4,7 @@ CREATE   PROCEDURE dbo.usp_Marca_Listar
 AS
 BEGIN
  SET NOCOUNT ON;
-SELECT IdMarca,Nombre,Activo,FechaCreacion,FechaModificacion FROM dbo.Marcas WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+@Buscar+N'%') ORDER BY Nombre,IdMarca;
+SELECT IdMarca,Nombre,Activo,FechaCreacion,FechaModificacion FROM dbo.Marcas WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+dbo.ufn_EscaparLike(@Buscar)+N'%') ORDER BY Nombre,IdMarca;
 END;
 
 GO

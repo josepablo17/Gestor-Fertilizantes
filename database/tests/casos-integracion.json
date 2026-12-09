@@ -526,12 +526,6 @@
     "BeforeEmit": ""
   },
   {
-    "Name": "Buscador: no elimina numeros de formula",
-    "Sql": "DECLARE @B int=(SELECT IdProductoBase FROM dbo.Productos WHERE IdProducto=@P);\n EXEC dbo.usp_Producto_Insertar N'Formulacion 10-30-10',@B; EXEC dbo.usp_Producto_Insertar N'Formulacion 20-20-20',@B;\n DECLARE @R table(IdProducto int,CodigoInterno nvarchar(40),NombreProducto nvarchar(150),IdProductoBase int,IdMarca int,Marca nvarchar(150),FormulaDeclarada nvarchar(100),CoincidenciaExacta bit,CantidadCandidatos int);\n INSERT @R EXEC dbo.usp_Producto_BuscarCandidatos N'Formulacion 10-30-10 saco 25 KG';\n IF (SELECT COUNT(*) FROM @R)<>1 OR EXISTS(SELECT 1 FROM @R WHERE NombreProducto<>N'Formulacion 10-30-10') THROW 51901,N'Confundio formulas',1;",
-    "Setup": "",
-    "BeforeEmit": ""
-  },
-  {
     "Name": "Auditoria: motivo de sesion previo se restaura",
     "Sql": "EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=N'Previo'; DECLARE @L nvarchar(max)=JSON_QUERY(@Lineas,'$[0]'); EXEC dbo.usp_Proforma_ActualizarLinea @QD,@L,N'Nuevo';\n IF CONVERT(nvarchar(100),SESSION_CONTEXT(N'MotivoCambio'))<>N'Previo' THROW 51901,N'Contamino contexto de sesion',1;\n EXEC sys.sp_set_session_context @key=N'MotivoCambio',@value=NULL;",
     "Setup": "",

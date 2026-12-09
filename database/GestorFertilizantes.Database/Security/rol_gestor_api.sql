@@ -16,10 +16,8 @@ GRANT EXECUTE ON OBJECT::dbo.usp_Compra_ActualizarCabecera TO rol_gestor_api;
 GO
 GRANT EXECUTE ON OBJECT::dbo.usp_Compra_ActualizarRenglon TO rol_gestor_api;
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Actualizar] TO [rol_gestor_api];
 GO
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_Insertar] TO [rol_gestor_api];
 GO
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Compra_ObtenerPorId] TO [rol_gestor_api];
@@ -50,9 +48,7 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_ListarParaDropdown] TO [rol_gestor_
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_Listar] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_ProformaDetalle_ListarPorProforma] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proveedor_Actualizar] TO [rol_gestor_api];
 GO
@@ -99,7 +95,6 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_Marca_Listar] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Marca_ObtenerPorId] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Producto_BuscarCandidatos] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_ProductoBase_Actualizar] TO [rol_gestor_api];
 GO
@@ -125,7 +120,6 @@ GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_CrearRevision] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_GuardarBorrador] TO [rol_gestor_api];
 GO
-GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_HistorialCambios] TO [rol_gestor_api];
 GO
 GRANT EXECUTE ON OBJECT::[dbo].[usp_Proforma_ObtenerCompleta] TO [rol_gestor_api];
 GO
@@ -163,7 +157,6 @@ GRANT EXECUTE ON OBJECT::dbo.usp_Presupuesto_Crear TO rol_gestor_api;
 GO
 GRANT EXECUTE ON OBJECT::dbo.usp_Presupuesto_Aprobar TO rol_gestor_api;
 GO
-GRANT EXECUTE ON OBJECT::dbo.usp_Presupuesto_AjustarPartida TO rol_gestor_api;
 GO
 GRANT EXECUTE ON OBJECT::dbo.usp_Presupuesto_Cerrar TO rol_gestor_api;
 GO

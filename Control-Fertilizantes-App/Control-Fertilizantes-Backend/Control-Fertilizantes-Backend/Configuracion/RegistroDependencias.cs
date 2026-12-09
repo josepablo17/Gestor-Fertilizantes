@@ -59,9 +59,9 @@ public static class RegistroDependencias
         servicios.AddScoped<ISolicitudServicio, SolicitudServicio>();
         servicios.AddScoped<ILectorRespuestaPdf, LectorRespuestaPdf>();
         servicios.AddScoped<IRespuestaCotizacionRepositorio, RespuestaCotizacionRepositorio>();
-        servicios.AddScoped<RespuestaCotizacionServicio>();
+        servicios.AddScoped<IRespuestaCotizacionServicio, RespuestaCotizacionServicio>();
         servicios.AddScoped<IComparacionCotizacionesRepositorio, ComparacionCotizacionesRepositorio>();
-        servicios.AddScoped<ComparacionCotizacionesServicio>();
+        servicios.AddScoped<IComparacionCotizacionesServicio, ComparacionCotizacionesServicio>();
         return servicios;
     }
 

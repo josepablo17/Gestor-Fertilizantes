@@ -31,7 +31,7 @@ GO
 CREATE   TRIGGER dbo.TR_Importaciones_Inmutables ON dbo.ImportacionesDocumento AFTER UPDATE,DELETE AS
 BEGIN
  SET NOCOUNT ON;
- IF EXISTS(SELECT 1 FROM deleted) THROW 51101,N'Una extraccion es evidencia inmutable. Registre un nuevo intento.',1;
+ IF EXISTS(SELECT 1 FROM deleted) THROW 51101,N'Una extracción es evidencia inmutable. Registre un nuevo intento.',1;
 END;
 
 GO

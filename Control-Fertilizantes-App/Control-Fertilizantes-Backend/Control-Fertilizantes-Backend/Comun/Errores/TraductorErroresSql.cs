@@ -5,14 +5,21 @@ namespace Control_Fertilizantes_Backend.Comun.Errores;
 
 public static class TraductorErroresSql
 {
+    // Los THROW propios (50000 o más) llevan mensajes escritos para el usuario y se muestran tal cual.
+    // Los errores del motor (547, 2627...) pueden nombrar tablas o columnas: se reemplazan por un texto genérico.
+    private const int PrimerErrorDeNegocio = 50000;
+
     public static ErrorSqlTraducido Traducir(SqlException excepcion)
     {
         // Un trigger puede agregar errores de cancelacion despues del error de negocio.
         foreach (SqlError error in excepcion.Errors)
         {
             var resultado = Traducir(error.Number);
-            if (resultado.Estado != HttpStatusCode.InternalServerError)
-                return resultado;
+            if (resultado.Estado == HttpStatusCode.InternalServerError)
+                continue;
+            return error.Number >= PrimerErrorDeNegocio && !string.IsNullOrWhiteSpace(error.Message)
+                ? resultado with { Mensaje = error.Message }
+                : resultado;
         }
         return Traducir(excepcion.Number);
     }

@@ -7,7 +7,7 @@ public interface IRespuestaCotizacionRepositorio
 {
     Task<int> RegistrarAsync(long idDestinatario, string nombre, ArchivoDocumentoGuardado archivo, BorradorRespuesta borrador, CancellationToken cancelacion);
     Task<RespuestaCompleta> ObtenerAsync(int id, CancellationToken cancelacion);
-    Task<IReadOnlyList<RespuestaRegistro>> ListarAsync(long idSolicitud, int idProveedor, int pagina, int tamano, CancellationToken cancelacion);
+    Task<(long Total, IReadOnlyList<RespuestaRegistro> Filas)> ListarAsync(long idSolicitud, int idProveedor, int pagina, int tamano, CancellationToken cancelacion);
     Task<ImportacionRespuestaRegistro?> ObtenerImportacionAsync(long idDocumento, long idImportacion, CancellationToken cancelacion);
     Task AjustarCabeceraAsync(int id, CabeceraGuardarRespuesta cabecera, string? motivo, CancellationToken cancelacion);
     Task AjustarLineaAsync(int idLinea, LineaGuardarRespuesta linea, string motivo, CancellationToken cancelacion);

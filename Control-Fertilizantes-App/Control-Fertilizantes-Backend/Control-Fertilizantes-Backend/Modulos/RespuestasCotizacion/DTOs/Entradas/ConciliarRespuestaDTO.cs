@@ -12,7 +12,7 @@ public sealed class ConciliarRespuestaDTO
     [Required(ErrorMessage = "Indique el estado de conciliación.")]
     [RegularExpression("^(Conciliada|ConDiferencias)$", ErrorMessage = "Indique Conciliada o ConDiferencias.")]
     public string EstadoConciliacion { get; init; } = "";
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     [Range(typeof(decimal), "0", "1", ErrorMessage = "La tolerancia debe estar entre 0 y 1.")]
     public decimal? Tolerancia { get; init; }
 }

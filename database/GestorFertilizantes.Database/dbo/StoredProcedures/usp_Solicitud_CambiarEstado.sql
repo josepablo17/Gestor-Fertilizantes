@@ -2,7 +2,7 @@
 CREATE   PROCEDURE dbo.usp_Solicitud_CambiarEstado @IdSolicitudCotizacion bigint,@Estado varchar(20) AS
 BEGIN
  SET NOCOUNT ON; SET XACT_ABORT ON;
- IF @Estado IS NULL OR @Estado NOT IN('Cerrada','Cancelada') THROW 52000,N'Use Emitir para emitir; aqui solo cerrar o cancelar.',1;
+ IF @Estado IS NULL OR @Estado NOT IN('Cerrada','Cancelada') THROW 52000,N'Use Emitir para emitir; aquí solo cerrar o cancelar.',1;
  DECLARE @TranInicial int=@@TRANCOUNT;
  IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION CambiarEstadoSolicitud;
  BEGIN TRY

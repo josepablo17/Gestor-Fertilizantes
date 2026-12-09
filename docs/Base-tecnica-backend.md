@@ -19,7 +19,7 @@ La validación sintáctica no abre una conexión al arrancar. Disponibilidad y p
 
 - sa queda en publicación y preparación del entorno.
 - La API usa gestor_api por defecto, configurable con GF_APP_SQL_USER y GF_APP_SQL_PASSWORD.
-- El rol rol_gestor_api pertenece al proyecto SQL y concede EXECUTE sobre 82 procedimientos concretos. El comprobador JSON interno no está expuesto directamente.
+- El rol rol_gestor_api pertenece al proyecto SQL y concede EXECUTE sobre 79 procedimientos concretos. Los procedimientos internos (el comprobador JSON, `usp_Compra_Insertar`, `usp_Compra_Actualizar`, `usp_Presupuesto_AjustarPartida`, `usp_Proforma_ObtenerPorId`, `usp_ProformaDetalle_ListarPorProforma` y `usp_Proforma_HistorialCambios`) no tienen GRANT: solo los llama otro procedimiento del mismo dueño, y el encadenamiento de propiedad de SQL Server basta. `SqlPermisosPruebas` lo comprueba.
 - No se conceden permisos directos de tablas, esquema o administración, ni roles de servidor, db_owner, db_datareader o db_datawriter.
 - Los procedimientos de negocio conservan su cadena de propiedad y las protecciones SQL. Una escritura por procedimiento puede estar permitida mientras la escritura directa se rechaza.
 - Login, usuario, clave y SID se preparan por entorno fuera del DACPAC. El preparador parametriza los valores, escapa identificadores, no registra claves y no cambia contraseñas existentes.
@@ -39,7 +39,7 @@ SQL Server Developer y la confianza del certificado se mantienen para desarrollo
 | 2601, 2627, 547 | 409 | Unicidad o datos relacionados |
 | Otros, incluidos permisos y firmas SQL incorrectas | 500 | Error técnico |
 
-Se conservan los códigos históricos 50001–50005 durante la transición. El cuerpo usa ApiRespuesta y nombres JSON coherentes con la API. No se devuelve SqlException.Message: el cliente recibe mensajes públicos estables. El detalle se registra en servidor junto al identificador de solicitud. Una cancelación del cliente no se convierte en fallo interno y no se intenta sobrescribir una respuesta ya iniciada.
+Se conservan los códigos históricos 50001–50005 durante la transición. El cuerpo usa ApiRespuesta y nombres JSON coherentes con la API. Los errores de negocio que lanzan los procedimientos con `THROW` (número 50000 o mayor, y solo si el número está en la tabla) devuelven su mensaje original: están escritos en español para el usuario y explican qué corregir. Los errores del motor (547, 2601, 2627, conversiones, permisos) y los números desconocidos se reemplazan por el texto genérico de la tabla, porque pueden nombrar tablas, columnas o datos internos. El detalle se registra en servidor junto al identificador de solicitud. Una cancelación del cliente no se convierte en fallo interno y no se intenta sobrescribir una respuesta ya iniciada.
 
 ## Pruebas
 

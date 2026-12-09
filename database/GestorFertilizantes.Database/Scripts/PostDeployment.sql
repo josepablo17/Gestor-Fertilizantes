@@ -74,6 +74,16 @@ DROP PROCEDURE IF EXISTS dbo.usp_Proveedor_Desactivar;
 DROP PROCEDURE IF EXISTS dbo.usp_Producto_Desactivar;
 DROP PROCEDURE IF EXISTS dbo.usp_PresentacionProducto_Desactivar;
 DROP PROCEDURE IF EXISTS dbo.usp_UnidadMedida_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.usp_Producto_BuscarCandidatos;
+DROP FUNCTION IF EXISTS dbo.ufn_NormalizarTextoCatalogo;
+-- Procedimientos internos: solo los llama otro procedimiento (encadenamiento de propiedad).
+-- Las instalaciones anteriores conservaban el GRANT, porque el despliegue no retira permisos.
+REVOKE EXECUTE ON OBJECT::dbo.usp_Compra_Insertar FROM rol_gestor_api;
+REVOKE EXECUTE ON OBJECT::dbo.usp_Compra_Actualizar FROM rol_gestor_api;
+REVOKE EXECUTE ON OBJECT::dbo.usp_Presupuesto_AjustarPartida FROM rol_gestor_api;
+REVOKE EXECUTE ON OBJECT::dbo.usp_ProformaDetalle_ListarPorProforma FROM rol_gestor_api;
+REVOKE EXECUTE ON OBJECT::dbo.usp_Proforma_HistorialCambios FROM rol_gestor_api;
+REVOKE EXECUTE ON OBJECT::dbo.usp_Proforma_ObtenerPorId FROM rol_gestor_api;
 -- Tabla de la compra automática retirada: se borra solo si no tiene datos.
 -- Va en SQL dinámico: en una base nueva la tabla no existe y el lote no compilaría.
 IF OBJECT_ID(N'dbo.CompraAutomaticaEquivalencias',N'U') IS NOT NULL

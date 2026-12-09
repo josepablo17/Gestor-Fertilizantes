@@ -38,14 +38,16 @@ public class SolicitudRepositorio(IConexionBD conexionBD) : ISolicitudRepositori
         return solicitud;
     }
 
-    public async Task<IReadOnlyList<SolicitudListadoRegistro>> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion)
+    public async Task<(long Total, IReadOnlyList<SolicitudListadoRegistro> Filas)> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var p = new DynamicParameters();
         p.Add("@Estado", estado, DbType.AnsiString, size: 20);
         p.Add("@Buscar", buscar, DbType.String, size: 50);
         p.Add("@Pagina", pagina, DbType.Int32); p.Add("@TamanoPagina", tamano, DbType.Int32);
-        return (await conexion.QueryAsync<SolicitudListadoRegistro>(Comando("usp_Solicitud_Listar", p, cancelacion))).ToList();
+        using var resultados = await conexion.QueryMultipleAsync(Comando("usp_Solicitud_Listar", p, cancelacion));
+        var total = await resultados.ReadSingleAsync<long>();
+        return (total, (await resultados.ReadAsync<SolicitudListadoRegistro>()).ToList());
     }
 
     public async Task EmitirAsync(long id, CancellationToken cancelacion)

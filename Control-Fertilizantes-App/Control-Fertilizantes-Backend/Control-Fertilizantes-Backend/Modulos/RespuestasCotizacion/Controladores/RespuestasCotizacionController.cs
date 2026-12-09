@@ -3,14 +3,14 @@ using Control_Fertilizantes_Backend.Comun.Respuestas;
 using Control_Fertilizantes_Backend.Modulos.Documentos.Modelos;
 using Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.DTOs.Salidas;
-using Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Servicios;
+using Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Contratos;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Control_Fertilizantes_Backend.Modulos.RespuestasCotizacion.Controladores;
 
 [ApiController]
 [Route("api/respuestas-cotizacion")]
-public sealed class RespuestasCotizacionController(RespuestaCotizacionServicio servicio) : ControllerBase
+public sealed class RespuestasCotizacionController(IRespuestaCotizacionServicio servicio) : ControllerBase
 {
     private const string RutaDestinatario = "~/api/solicitudes-cotizacion/{idSolicitud:long}/destinatarios/{idDestinatario:long}/respuestas";
 

@@ -9,7 +9,7 @@ BEGIN
  IF NULLIF(LTRIM(RTRIM(@NombreOriginal)),N'') IS NULL OR NULLIF(LTRIM(RTRIM(@RutaAlmacenamiento)),N'') IS NULL
   THROW 52000,N'Nombre y ruta del archivo son obligatorios.',1;
  IF @TamanoBytes IS NULL OR @TamanoBytes<=0 OR @Origen IS NULL OR @Origen NOT IN('Generado','Recibido')
-  THROW 52000,N'Tamano u origen de documento invalido.',1;
+  THROW 52000,N'Tamaño u origen de documento inválido.',1;
  INSERT dbo.Documentos(NombreOriginal,RutaAlmacenamiento,Sha256,TamanoBytes,Origen,VersionPlantilla)
  VALUES(LTRIM(RTRIM(@NombreOriginal)),LTRIM(RTRIM(@RutaAlmacenamiento)),CONVERT(binary(32),@Sha256),@TamanoBytes,@Origen,NULLIF(LTRIM(RTRIM(@VersionPlantilla)),N''));
  SET @IdDocumento=CONVERT(bigint,SCOPE_IDENTITY());

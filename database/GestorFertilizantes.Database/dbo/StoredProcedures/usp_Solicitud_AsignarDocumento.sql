@@ -17,13 +17,13 @@ BEGIN
   SELECT @Anterior=IdDocumentoEnviado FROM dbo.SolicitudesCotizacionProveedor
     WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor;
   IF @Anterior IS NOT NULL AND @Anterior<>@IdDocumento
-   THROW 52009,N'El PDF original ya esta asignado; recupere ese documento.',1;
+   THROW 52009,N'El PDF original ya está asignado; recupere ese documento.',1;
   IF NOT EXISTS(SELECT 1 FROM dbo.Documentos WITH(UPDLOCK,HOLDLOCK)
     WHERE IdDocumento=@IdDocumento AND Origen='Generado' AND VersionPlantilla IS NOT NULL)
-   THROW 52000,N'El documento debe ser generado con una version de plantilla.',1;
+   THROW 52000,N'El documento debe ser generado con una versión de plantilla.',1;
   IF EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionProveedor WITH(UPDLOCK,HOLDLOCK)
     WHERE IdDocumentoEnviado=@IdDocumento AND IdSolicitudCotizacionProveedor<>@IdSolicitudCotizacionProveedor)
-   THROW 52009,N'El documento ya esta asignado a otro destinatario.',1;
+   THROW 52009,N'El documento ya está asignado a otro destinatario.',1;
   IF @Anterior IS NULL UPDATE dbo.SolicitudesCotizacionProveedor SET IdDocumentoEnviado=@IdDocumento
     WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor;
   IF @TranInicial=0 COMMIT;

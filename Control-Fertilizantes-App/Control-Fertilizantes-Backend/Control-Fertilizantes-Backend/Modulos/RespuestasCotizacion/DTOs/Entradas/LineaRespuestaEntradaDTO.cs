@@ -21,18 +21,18 @@ public sealed class LineaRespuestaEntradaDTO
     [Required(ErrorMessage = "Indique la base del total.")]
     [RegularExpression("^(Bruto|NetoSinImpuestos|ConImpuestos|SinDefinir)$", ErrorMessage = "La base del total debe ser Bruto, NetoSinImpuestos, ConImpuestos o SinDefinir.")]
     public string BaseTotalLinea { get; init; } = "SinDefinir";
-    [DecimalOferta(18, 4, Positivo = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? CantidadEmpaques { get; init; }
-    [DecimalOferta(18, 6), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 6, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? PrecioUnitario { get; init; }
-    [DecimalOferta(5, 2), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(5, 2, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     [Range(typeof(decimal), "0", "100", ErrorMessage = "El descuento porcentual no puede superar 100.")]
     public decimal? DescuentoPorcentaje { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? TotalLinea { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? DescuentoMonto { get; init; }
-    [DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? ImpuestoMonto { get; init; }
     [StringLength(1000, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? MotivoAlternativa { get; init; }
     [StringLength(1000, ErrorMessage = "{0} admite hasta {1} caracteres.")] public string? Observacion { get; init; }

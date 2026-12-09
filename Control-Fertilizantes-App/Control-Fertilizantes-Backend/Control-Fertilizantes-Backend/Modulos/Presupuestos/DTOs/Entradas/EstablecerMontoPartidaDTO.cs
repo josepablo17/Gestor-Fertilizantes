@@ -6,8 +6,8 @@ namespace Control_Fertilizantes_Backend.Modulos.Presupuestos.DTOs.Entradas;
 
 public sealed class EstablecerMontoPartidaDTO : OperacionPresupuestoDTO
 {
-    [Required, DecimalOferta(18, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [Required, DecimalSql(18, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? NuevoMonto { get; init; }
-    [Required, DecimalOferta(28, 4), JsonConverter(typeof(DecimalOfertaJsonConverter))]
+    [Required, DecimalSql(28, 4, PermiteCero = true), JsonConverter(typeof(DecimalOfertaJsonConverter))]
     public decimal? MontoAprobadoEsperado { get; init; }
 }

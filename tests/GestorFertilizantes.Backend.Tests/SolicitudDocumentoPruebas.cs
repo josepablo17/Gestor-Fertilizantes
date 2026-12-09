@@ -64,7 +64,7 @@ public class SolicitudDocumentoPruebas
         public Task<long?> RegistrarDocumentoAsync(long idSolicitud, long idDestinatario, string nombre, string versionPlantilla,
             ArchivoDocumentoGuardado archivo, CancellationToken cancelacion) => Task.FromException<long?>(fallo);
         public Task<long> GuardarBorradorAsync(long? id, SolicitudGuardar datos, CancellationToken cancelacion) => throw new NotSupportedException();
-        public Task<IReadOnlyList<SolicitudListadoRegistro>> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion) => throw new NotSupportedException();
+        public Task<(long Total, IReadOnlyList<SolicitudListadoRegistro> Filas)> ListarAsync(string? estado, string? buscar, int pagina, int tamano, CancellationToken cancelacion) => throw new NotSupportedException();
         public Task EmitirAsync(long id, CancellationToken cancelacion) => throw new NotSupportedException();
         public Task<long> CrearRevisionAsync(long id, CancellationToken cancelacion) => throw new NotSupportedException();
         public Task CambiarEstadoAsync(long id, string estado, CancellationToken cancelacion) => throw new NotSupportedException();

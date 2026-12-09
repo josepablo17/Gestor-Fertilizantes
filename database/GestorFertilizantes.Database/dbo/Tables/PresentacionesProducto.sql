@@ -36,7 +36,7 @@ BEGIN
  AND (EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle s WHERE s.IdPresentacionProducto=i.IdPresentacionProducto)
  OR EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle p WHERE p.IdPresentacionProducto=i.IdPresentacionProducto)
  OR EXISTS(SELECT 1 FROM dbo.Compras c WHERE c.IdPresentacionProducto=i.IdPresentacionProducto)))
- THROW 51104,N'La presentacion ya forma parte de documentos. Cree otra para cambiar su contenido, unidad o producto.',1;
+ THROW 51104,N'La presentación ya forma parte de documentos. Cree otra para cambiar su contenido, unidad o producto.',1;
 END;
 
 GO

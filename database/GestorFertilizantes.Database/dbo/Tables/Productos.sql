@@ -45,7 +45,7 @@ BEGIN
  SET NOCOUNT ON;
  IF TRIGGER_NESTLEVEL(OBJECT_ID(N'dbo.TR_Productos_Marca'))>1 RETURN;
  IF EXISTS(SELECT 1 FROM inserted WHERE IdMarca IS NULL AND NULLIF(LTRIM(RTRIM(Marca)),N'') IS NOT NULL)
-  THROW 51103,N'La marca debe identificarse en el catalogo Marcas mediante IdMarca.',1;
+  THROW 51103,N'La marca debe identificarse en el catálogo Marcas mediante IdMarca.',1;
  UPDATE p SET Marca=m.Nombre FROM dbo.Productos p JOIN inserted i ON i.IdProducto=p.IdProducto
  LEFT JOIN dbo.Marcas m ON m.IdMarca=i.IdMarca
  WHERE ISNULL(p.Marca,N'')<>ISNULL(m.Nombre,N'');
@@ -63,7 +63,7 @@ BEGIN
  AND (EXISTS(SELECT 1 FROM dbo.SolicitudesCotizacionDetalle s WHERE s.IdProducto=i.IdProducto)
  OR EXISTS(SELECT 1 FROM dbo.ProformasProveedorDetalle p WHERE p.IdProducto=i.IdProducto)
  OR EXISTS(SELECT 1 FROM dbo.Compras c WHERE c.IdProducto=i.IdProducto)))
- THROW 51127,N'El producto ya forma parte de documentos. Cree otro producto para cambiar su agrupacion.',1;
+ THROW 51127,N'El producto ya forma parte de documentos. Cree otro producto para cambiar su agrupación.',1;
 END;
 
 GO

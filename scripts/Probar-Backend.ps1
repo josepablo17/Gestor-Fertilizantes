@@ -125,7 +125,7 @@ try{
         try{
             $response=$client.GetAsync("$address/api/Producto/ObtenerProducto/2147483647").GetAwaiter().GetResult()
             $body=$response.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
-            if([int]$response.StatusCode -ne 404 -or $body.mensaje -ne 'El recurso solicitado no existe.'){
+            if([int]$response.StatusCode -ne 404 -or $body.mensaje -ne 'Producto no existe.'){
                 throw 'El error SQL de recurso inexistente no produjo HTTP 404 seguro.'
             }
             $checks.Add([ordered]@{Caso='SQL 52004 produce HTTP 404';Estado='Aprobado'})

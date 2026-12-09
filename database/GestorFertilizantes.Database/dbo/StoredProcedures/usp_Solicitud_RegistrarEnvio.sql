@@ -19,7 +19,7 @@ BEGIN
   DECLARE @PrimeraRespuesta datetime2(3)=(SELECT MIN(FechaCreacion) FROM dbo.ProformasProveedor WHERE IdSolicitudCotizacionProveedor=@IdSolicitudCotizacionProveedor);
   SET @FechaEnvio=COALESCE(@FechaEnvio,SYSUTCDATETIME());
   IF @FechaAnterior IS NULL AND @FechaEnvio>@PrimeraRespuesta
-   THROW 52000,N'La fecha de envio no puede ser posterior a la primera respuesta recibida.',1;
+   THROW 52000,N'La fecha de envío no puede ser posterior a la primera respuesta recibida.',1;
   IF @FechaAnterior IS NULL
    UPDATE dbo.SolicitudesCotizacionProveedor SET IdDocumentoEnviado=@IdDocumentoEnviado,FechaEnvio=@FechaEnvio,
     Estado=CASE WHEN @PrimeraRespuesta IS NULL THEN 'Enviada' ELSE 'Respondida' END,

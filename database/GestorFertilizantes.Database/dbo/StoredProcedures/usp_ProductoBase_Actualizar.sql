@@ -9,8 +9,8 @@ BEGIN
  IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;
  BEGIN TRY
 IF NULLIF(LTRIM(RTRIM(@Nombre)),N'') IS NULL THROW 52000,N'Nombre es obligatorio.',1;
-IF NULLIF(LTRIM(RTRIM(@Codigo)),N'') IS NULL THROW 52000,N'Codigo es obligatorio.',1;
-IF @ComparabilidadRevisada IS NULL THROW 52000,N'Indique si la agrupacion fue revisada.',1;
+IF NULLIF(LTRIM(RTRIM(@Codigo)),N'') IS NULL THROW 52000,N'Código es obligatorio.',1;
+IF @ComparabilidadRevisada IS NULL THROW 52000,N'Indique si la agrupación fue revisada.',1;
 IF NOT EXISTS(SELECT 1 FROM dbo.ProductosBase WITH(UPDLOCK,HOLDLOCK) WHERE IdProductoBase=@IdProductoBase) THROW 52004,N'ProductoBase no existe.',1;
 UPDATE dbo.ProductosBase SET Codigo=LTRIM(RTRIM(@Codigo)),Nombre=LTRIM(RTRIM(@Nombre)),FormulaDeclarada=NULLIF(LTRIM(RTRIM(@FormulaDeclarada)),N''),Descripcion=NULLIF(LTRIM(RTRIM(@Descripcion)),N''),ComparabilidadRevisada=@ComparabilidadRevisada,FechaModificacion=SYSUTCDATETIME() WHERE IdProductoBase=@IdProductoBase;
 SELECT @IdProductoBase AS IdProductoBase;

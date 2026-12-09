@@ -8,10 +8,10 @@ BEGIN
  DECLARE @Filtradas table(Id bigint PRIMARY KEY);
  INSERT @Filtradas SELECT h.IdCompraCabecera FROM dbo.ComprasCabecera h JOIN dbo.Proveedores p ON p.IdProveedor=h.IdProveedor
  WHERE (@Moneda IS NULL OR h.Moneda=@Moneda) AND (@Fecha IS NULL OR h.FechaCompra=@Fecha)
- AND (@Busqueda IS NULL OR p.Nombre LIKE N'%'+@Busqueda+N'%' OR h.NumeroFactura LIKE N'%'+@Busqueda+N'%'
- OR CONCAT(N'COM-',FORMAT(h.IdCompraCabecera,'000000')) LIKE N'%'+@Busqueda+N'%'
+ AND (@Busqueda IS NULL OR p.Nombre LIKE N'%'+dbo.ufn_EscaparLike(@Busqueda)+N'%' OR h.NumeroFactura LIKE N'%'+dbo.ufn_EscaparLike(@Busqueda)+N'%'
+ OR CONCAT(N'COM-',FORMAT(h.IdCompraCabecera,'000000')) LIKE N'%'+dbo.ufn_EscaparLike(@Busqueda)+N'%'
  OR EXISTS(SELECT 1 FROM dbo.Compras c JOIN dbo.Productos pr ON pr.IdProducto=c.IdProducto
-   WHERE c.IdCompraCabecera=h.IdCompraCabecera AND pr.Nombre LIKE N'%'+@Busqueda+N'%'));
+   WHERE c.IdCompraCabecera=h.IdCompraCabecera AND pr.Nombre LIKE N'%'+dbo.ufn_EscaparLike(@Busqueda)+N'%'));
  SELECT COUNT_BIG(*) AS TotalRegistros FROM @Filtradas;
  SELECT h.IdCompraCabecera,h.IdProveedor,p.Nombre AS NombreProveedor,h.FechaCompra,h.Moneda,h.NumeroFactura,h.Observaciones,
    COUNT(c.IdCompra) AS CantidadProductos,CONVERT(decimal(28,4),SUM(c.PrecioTotal)) AS Total
