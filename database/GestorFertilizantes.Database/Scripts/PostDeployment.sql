@@ -70,6 +70,10 @@ DROP PROCEDURE IF EXISTS dbo.usp_Compra_HistorialPorProducto;
 DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_Actualizar;
 DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_CambiarActivo;
 DROP PROCEDURE IF EXISTS dbo.usp_Equivalencia_Listar;
+DROP PROCEDURE IF EXISTS dbo.usp_Proveedor_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.usp_Producto_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.usp_PresentacionProducto_Desactivar;
+DROP PROCEDURE IF EXISTS dbo.usp_UnidadMedida_Desactivar;
 -- Tabla de la compra automática retirada: se borra solo si no tiene datos.
 -- Va en SQL dinámico: en una base nueva la tabla no existe y el lote no compilaría.
 IF OBJECT_ID(N'dbo.CompraAutomaticaEquivalencias',N'U') IS NOT NULL

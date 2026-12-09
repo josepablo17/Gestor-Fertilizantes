@@ -36,7 +36,7 @@ public class ProductoBaseServicio(IProductoBaseRepositorio repositorio) : IProdu
         });
     }
 
-    public Task<bool> ActualizarAsync(ProductoBaseActualizarDTO dto)
+    public Task ActualizarAsync(ProductoBaseActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new ProductoBaseGuardar
@@ -50,7 +50,7 @@ public class ProductoBaseServicio(IProductoBaseRepositorio repositorio) : IProdu
         });
     }
 
-    public Task<bool> CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
         ValidacionCatalogo.Validar(dto);

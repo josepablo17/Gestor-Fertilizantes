@@ -6,6 +6,8 @@ using Control_Fertilizantes_Backend.Comun.Validacion;
 
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Salidas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Salidas;
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
+
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Servicios;
 
@@ -36,7 +38,7 @@ public class PresentacionProductoServicio(IPresentacionProductoRepositorio repos
         });
     }
 
-    public Task<bool> ActualizarAsync(PresentacionProductoActualizarDTO dto)
+    public Task ActualizarAsync(PresentacionProductoActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new PresentacionProductoGuardar
@@ -49,10 +51,11 @@ public class PresentacionProductoServicio(IPresentacionProductoRepositorio repos
         });
     }
 
-    public Task<bool> DesactivarAsync(int id)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
-        return repositorio.DesactivarAsync(id);
+        ValidacionCatalogo.Validar(dto);
+        return repositorio.CambiarActivoAsync(id, dto.Activo ?? throw new InvalidOperationException());
     }
     public Task<IEnumerable<ProductoDropdownDTO>> ListarProductosParaDropdownAsync() => repositorio.ListarProductosParaDropdownAsync();
     public Task<IEnumerable<UnidadMedidaDropdownDTO>> ListarUnidadesMedidaParaDropdownAsync() => repositorio.ListarUnidadesMedidaParaDropdownAsync();

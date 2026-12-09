@@ -8,6 +8,6 @@ public interface IMarcaRepositorio
     Task<IEnumerable<Marca>> ListarAsync(bool soloActivos = false, string? buscar = null);
     Task<Marca?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(MarcaGuardar datos);
-    Task<bool> ActualizarAsync(MarcaGuardar datos);
-    Task<bool> CambiarActivoAsync(int id, bool activo);
+    Task ActualizarAsync(MarcaGuardar datos);
+    Task CambiarActivoAsync(int id, bool activo);
 }

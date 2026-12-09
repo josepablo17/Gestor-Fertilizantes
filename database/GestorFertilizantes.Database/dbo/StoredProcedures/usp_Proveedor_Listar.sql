@@ -4,7 +4,7 @@ CREATE   PROCEDURE dbo.usp_Proveedor_Listar
 AS
 BEGIN
  SET NOCOUNT ON;
-SELECT * FROM dbo.Proveedores WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+@Buscar+N'%') ORDER BY Nombre,IdProveedor;
+SELECT IdProveedor,Nombre,Contacto,Telefono,Correo,Direccion,Provincia,Canton,Distrito,FuenteExterna,IdExterno,TipoIdentificacion,IdentificacionFiscal,PaisIdentificacion,EsProveedorAutorizado,FechaUltimaSincronizacion,Activo,FechaCreacion,FechaModificacion FROM dbo.Proveedores WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+@Buscar+N'%') ORDER BY Nombre,IdProveedor;
 END;
 
 GO

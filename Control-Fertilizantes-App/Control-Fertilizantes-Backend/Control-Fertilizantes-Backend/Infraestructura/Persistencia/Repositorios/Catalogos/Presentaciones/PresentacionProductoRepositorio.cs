@@ -32,21 +32,21 @@ public class PresentacionProductoRepositorio(IConexionBD conexionBD) : IPresenta
         return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> ActualizarAsync(PresentacionProductoGuardar datos)
+    public async Task ActualizarAsync(PresentacionProductoGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdPresentacionProducto", datos.IdPresentacionProducto, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_PresentacionProducto_Actualizar", parametros, commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> DesactivarAsync(int id)
+    public async Task CambiarActivoAsync(int id, bool activo)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdPresentacionProducto", id, DbType.Int32);
-
-        return await conexion.QuerySingleAsync<int>("dbo.usp_PresentacionProducto_Desactivar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        parametros.Add("@Activo", activo, DbType.Boolean);
+        await conexion.ExecuteAsync("dbo.usp_PresentacionProducto_CambiarActivo", parametros, commandType: CommandType.StoredProcedure);
     }
 
     private static DynamicParameters Parametros(PresentacionProductoGuardar datos)

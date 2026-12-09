@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Salidas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.Modelos;
 using Control_Fertilizantes_Backend.Comun.Validacion;
-
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
 
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.Servicios;
@@ -39,7 +39,7 @@ public class ProductoServicio(IProductoRepositorio repositorio) : IProductoServi
         });
     }
 
-    public Task<bool> ActualizarAsync(ProductoActualizarDTO dto)
+    public Task ActualizarAsync(ProductoActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new ProductoGuardar
@@ -54,10 +54,11 @@ public class ProductoServicio(IProductoRepositorio repositorio) : IProductoServi
         });
     }
 
-    public Task<bool> DesactivarAsync(int id)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
-        return repositorio.DesactivarAsync(id);
+        ValidacionCatalogo.Validar(dto);
+        return repositorio.CambiarActivoAsync(id, dto.Activo ?? throw new InvalidOperationException());
     }
 
     private static ProductoListarDTO Mapear(Producto datos) => new()

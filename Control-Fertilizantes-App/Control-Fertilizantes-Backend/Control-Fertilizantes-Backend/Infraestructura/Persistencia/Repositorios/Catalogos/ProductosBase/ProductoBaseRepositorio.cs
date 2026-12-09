@@ -31,21 +31,21 @@ public class ProductoBaseRepositorio(IConexionBD conexionBD) : IProductoBaseRepo
         return await conexion.QuerySingleAsync<int>("dbo.usp_ProductoBase_Insertar", Parametros(datos), commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> ActualizarAsync(ProductoBaseGuardar datos)
+    public async Task ActualizarAsync(ProductoBaseGuardar datos)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = Parametros(datos);
         parametros.Add("@IdProductoBase", datos.IdProductoBase, DbType.Int32);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_ProductoBase_Actualizar", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_ProductoBase_Actualizar", parametros, commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<bool> CambiarActivoAsync(int id, bool activo)
+    public async Task CambiarActivoAsync(int id, bool activo)
     {
         using var conexion = conexionBD.ObtenerConexion();
         var parametros = new DynamicParameters();
         parametros.Add("@IdProductoBase", id, DbType.Int32);
         parametros.Add("@Activo", activo, DbType.Boolean);
-        return await conexion.QuerySingleAsync<int>("dbo.usp_ProductoBase_CambiarActivo", parametros, commandType: CommandType.StoredProcedure) > 0;
+        await conexion.ExecuteAsync("dbo.usp_ProductoBase_CambiarActivo", parametros, commandType: CommandType.StoredProcedure);
     }
 
     private static DynamicParameters Parametros(ProductoBaseGuardar datos)

@@ -106,10 +106,14 @@ $null=Invoke-Catalogo PUT "Marca/CambiarActivo/$idMarca" 200 @{activo=$true}
 $null=Invoke-Catalogo PUT "ProductoBase/CambiarActivo/$idBase" 200 @{activo=$false}
 $null=Invoke-Catalogo POST 'Producto/InsertarProducto' 400 @{nombre='Base inactiva';idProductoBase=$idBase}
 $null=Invoke-Catalogo PUT "ProductoBase/CambiarActivo/$idBase" 200 @{activo=$true}
-$null=Invoke-Catalogo DELETE "PresentacionProducto/Desactivar/$idPresentacion" 200
-$null=Invoke-Catalogo DELETE "Producto/Desactivar/$idProducto" 200
-$null=Invoke-Catalogo DELETE "UnidadMedida/Desactivar/$idUnidad" 200
-$null=Invoke-Catalogo DELETE "Proveedor/Desactivar/$idProveedor" 200
+$null=Invoke-Catalogo PUT "PresentacionProducto/CambiarActivo/$idPresentacion" 200 @{activo=$false}
+$null=Invoke-Catalogo PUT "Producto/CambiarActivo/$idProducto" 200 @{activo=$false}
+$null=Invoke-Catalogo PUT "PresentacionProducto/CambiarActivo/$idPresentacion" 409 @{activo=$true}
+$null=Invoke-Catalogo PUT "UnidadMedida/CambiarActivo/$idUnidad" 200 @{activo=$false}
+$null=Invoke-Catalogo PUT "Proveedor/CambiarActivo/$idProveedor" 200 @{activo=$false}
+$null=Invoke-Catalogo PUT "Proveedor/CambiarActivo/$idProveedor" 200 @{activo=$true}
+$proveedorReactivado=(Invoke-Catalogo GET "Proveedor/ObtenerProveedor/$idProveedor" 200).data
+Assert-Catalogo ($proveedorReactivado.activo -eq $true) 'Proveedor desactivado se reactiva'
 $inactivos=(Invoke-Catalogo GET "Producto/ListarProducto?idProductoBase=$idBase&soloActivos=true" 200).data
 Assert-Catalogo (@($inactivos | Where-Object {$_.idProducto -eq $idProducto}).Count -eq 0) 'Listado activo excluye producto desactivado'
 $null=Invoke-Catalogo GET 'Marca/ObtenerMarca/2147483647' 404

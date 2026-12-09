@@ -32,7 +32,7 @@ public class MarcaServicio(IMarcaRepositorio repositorio) : IMarcaServicio
         });
     }
 
-    public Task<bool> ActualizarAsync(MarcaActualizarDTO dto)
+    public Task ActualizarAsync(MarcaActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new MarcaGuardar
@@ -42,7 +42,7 @@ public class MarcaServicio(IMarcaRepositorio repositorio) : IMarcaServicio
         });
     }
 
-    public Task<bool> CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
         ValidacionCatalogo.Validar(dto);

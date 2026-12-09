@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Comun.Respuestas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Salidas;
-
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
 
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Controladores;
@@ -39,11 +39,11 @@ public class UnidadesMedidaController(IUnidadMedidaServicio servicio) : Controll
         return Ok(ApiRespuesta<object>.CrearExito("Registro actualizado correctamente."));
     }
 
-    [HttpDelete("Desactivar/{idUnidadMedida}")]
-    public async Task<ActionResult<ApiRespuesta<object>>> Desactivar(int idUnidadMedida)
+    [HttpPut("CambiarActivo/{idUnidadMedida}")]
+    public async Task<ActionResult<ApiRespuesta<object>>> CambiarActivo(int idUnidadMedida, [FromBody] CambiarEstadoCatalogoDTO dto)
     {
-        await servicio.DesactivarAsync(idUnidadMedida);
-        return Ok(ApiRespuesta<object>.CrearExito("Registro desactivado correctamente."));
+        await servicio.CambiarActivoAsync(idUnidadMedida, dto);
+        return Ok(ApiRespuesta<object>.CrearExito("Estado actualizado correctamente."));
     }
 
 }

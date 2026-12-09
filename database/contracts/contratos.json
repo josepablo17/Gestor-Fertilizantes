@@ -351,7 +351,7 @@
   },
   {
     "Esquema": "dbo",
-    "Procedimiento": "usp_PresentacionProducto_Desactivar",
+    "Procedimiento": "usp_PresentacionProducto_CambiarActivo",
     "Parametros": [
       {
         "Orden": 1,
@@ -361,9 +361,18 @@
         "Precision": 10,
         "Escala": 0,
         "EsSalida": false
+      },
+      {
+        "Orden": 2,
+        "Nombre": "@Activo",
+        "Tipo": "bit",
+        "LongitudBytes": 1,
+        "Precision": 1,
+        "Escala": 0,
+        "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_PresentacionProducto_Desactivar\n @IdPresentacionProducto int\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NOT EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WITH(UPDLOCK,HOLDLOCK) WHERE IdPresentacionProducto=@IdPresentacionProducto) THROW 52004,N'Presentacion no existe.',1; UPDATE dbo.PresentacionesProducto SET Activo=0,FechaModificacion=SYSUTCDATETIME() WHERE IdPresentacionProducto=@IdPresentacionProducto; SELECT 1 AS FilasAfectadas;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_PresentacionProducto_CambiarActivo\n @IdPresentacionProducto int,@Activo bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF @Activo IS NULL THROW 52000,N'Activo es obligatorio.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WITH(UPDLOCK,HOLDLOCK) WHERE IdPresentacionProducto=@IdPresentacionProducto) THROW 52004,N'Presentacion no existe.',1;\n-- Reactivar exige que el producto y la unidad sigan activos.\nIF @Activo=1 AND EXISTS(SELECT 1 FROM dbo.PresentacionesProducto pp JOIN dbo.Productos p ON p.IdProducto=pp.IdProducto JOIN dbo.UnidadesMedida u ON u.IdUnidadMedida=pp.IdUnidadMedida\n WHERE pp.IdPresentacionProducto=@IdPresentacionProducto AND (p.Activo=0 OR u.Activo=0)) THROW 52010,N'Active primero el producto y la unidad de la presentacion.',1;\nUPDATE dbo.PresentacionesProducto SET Activo=@Activo,FechaModificacion=SYSUTCDATETIME() WHERE IdPresentacionProducto=@IdPresentacionProducto; SELECT @IdPresentacionProducto AS IdPresentacionProducto;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -526,11 +535,11 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Producto_Actualizar\n @IdProducto int,@Nombre nvarchar(150),@IdProductoBase int,@IdMarca int=NULL,@Categoria nvarchar(100)=NULL,@Descripcion nvarchar(250)=NULL,@CodigoInterno nvarchar(40)=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NULLIF(LTRIM(RTRIM(@Nombre)),N'') IS NULL THROW 52000,N'Nombre es obligatorio.',1;\n IF NOT EXISTS(SELECT 1 FROM dbo.ProductosBase WHERE IdProductoBase=@IdProductoBase AND Activo=1) THROW 52000,N'Producto base inexistente o inactivo.',1;\n IF @IdMarca IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dbo.Marcas WHERE IdMarca=@IdMarca AND Activo=1) THROW 52000,N'Marca inexistente o inactiva.',1;\n SET @Categoria=NULLIF(LTRIM(RTRIM(@Categoria)),N''); SET @Descripcion=NULLIF(LTRIM(RTRIM(@Descripcion)),N''); SET @CodigoInterno=NULLIF(LTRIM(RTRIM(@CodigoInterno)),N'');\n IF NOT EXISTS(SELECT 1 FROM dbo.Productos WITH(UPDLOCK,HOLDLOCK) WHERE IdProducto=@IdProducto) THROW 52004,N'Producto no existe.',1;\n UPDATE dbo.Productos SET Nombre=LTRIM(RTRIM(@Nombre)),IdProductoBase=@IdProductoBase,IdMarca=@IdMarca,Categoria=@Categoria,Descripcion=@Descripcion,\n CodigoInterno=COALESCE(@CodigoInterno,CodigoInterno),FechaModificacion=SYSUTCDATETIME() WHERE IdProducto=@IdProducto;\n SELECT @IdProducto AS IdProducto;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Producto_Actualizar\n @IdProducto int,@Nombre nvarchar(150),@IdProductoBase int,@IdMarca int=NULL,@Categoria nvarchar(100)=NULL,@Descripcion nvarchar(250)=NULL,@CodigoInterno nvarchar(40)=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NULLIF(LTRIM(RTRIM(@Nombre)),N'') IS NULL THROW 52000,N'Nombre es obligatorio.',1;\n DECLARE @BaseActual int,@MarcaActual int;\n SELECT @BaseActual=IdProductoBase,@MarcaActual=IdMarca FROM dbo.Productos WITH(UPDLOCK,HOLDLOCK) WHERE IdProducto=@IdProducto;\n IF @@ROWCOUNT=0 THROW 52004,N'Producto no existe.',1;\n -- Solo se exige activo lo que cambia: corregir el nombre no obliga a cambiar una marca o base retirada.\n IF @IdProductoBase IS NULL OR (@IdProductoBase<>@BaseActual AND NOT EXISTS(SELECT 1 FROM dbo.ProductosBase WHERE IdProductoBase=@IdProductoBase AND Activo=1)) THROW 52000,N'Producto base inexistente o inactivo.',1;\n IF @IdMarca IS NOT NULL AND (@MarcaActual IS NULL OR @IdMarca<>@MarcaActual) AND NOT EXISTS(SELECT 1 FROM dbo.Marcas WHERE IdMarca=@IdMarca AND Activo=1) THROW 52000,N'Marca inexistente o inactiva.',1;\n SET @Categoria=NULLIF(LTRIM(RTRIM(@Categoria)),N''); SET @Descripcion=NULLIF(LTRIM(RTRIM(@Descripcion)),N''); SET @CodigoInterno=NULLIF(LTRIM(RTRIM(@CodigoInterno)),N'');\n UPDATE dbo.Productos SET Nombre=LTRIM(RTRIM(@Nombre)),IdProductoBase=@IdProductoBase,IdMarca=@IdMarca,Categoria=@Categoria,Descripcion=@Descripcion,\n CodigoInterno=COALESCE(@CodigoInterno,CodigoInterno),FechaModificacion=SYSUTCDATETIME() WHERE IdProducto=@IdProducto;\n SELECT @IdProducto AS IdProducto;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
-    "Procedimiento": "usp_Producto_Desactivar",
+    "Procedimiento": "usp_Producto_CambiarActivo",
     "Parametros": [
       {
         "Orden": 1,
@@ -540,9 +549,18 @@
         "Precision": 10,
         "Escala": 0,
         "EsSalida": false
+      },
+      {
+        "Orden": 2,
+        "Nombre": "@Activo",
+        "Tipo": "bit",
+        "LongitudBytes": 1,
+        "Precision": 1,
+        "Escala": 0,
+        "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Producto_Desactivar\n @IdProducto int\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NOT EXISTS(SELECT 1 FROM dbo.Productos WITH(UPDLOCK,HOLDLOCK) WHERE IdProducto=@IdProducto) THROW 52004,N'Producto no existe.',1; UPDATE dbo.Productos SET Activo=0,FechaModificacion=SYSUTCDATETIME() WHERE IdProducto=@IdProducto; SELECT 1 AS FilasAfectadas;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Producto_CambiarActivo\n @IdProducto int,@Activo bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF @Activo IS NULL THROW 52000,N'Activo es obligatorio.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.Productos WITH(UPDLOCK,HOLDLOCK) WHERE IdProducto=@IdProducto) THROW 52004,N'Producto no existe.',1;\n-- Reactivar exige que su agrupacion y su marca sigan disponibles.\nIF @Activo=1 AND EXISTS(SELECT 1 FROM dbo.Productos p JOIN dbo.ProductosBase b ON b.IdProductoBase=p.IdProductoBase LEFT JOIN dbo.Marcas m ON m.IdMarca=p.IdMarca\n WHERE p.IdProducto=@IdProducto AND (b.Activo=0 OR m.Activo=0)) THROW 52010,N'Active primero el producto base y la marca del producto.',1;\nUPDATE dbo.Productos SET Activo=@Activo,FechaModificacion=SYSUTCDATETIME() WHERE IdProducto=@IdProducto; SELECT @IdProducto AS IdProducto;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -907,7 +925,7 @@
   },
   {
     "Esquema": "dbo",
-    "Procedimiento": "usp_Proveedor_Desactivar",
+    "Procedimiento": "usp_Proveedor_CambiarActivo",
     "Parametros": [
       {
         "Orden": 1,
@@ -917,9 +935,18 @@
         "Precision": 10,
         "Escala": 0,
         "EsSalida": false
+      },
+      {
+        "Orden": 2,
+        "Nombre": "@Activo",
+        "Tipo": "bit",
+        "LongitudBytes": 1,
+        "Precision": 1,
+        "Escala": 0,
+        "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_Desactivar\n @IdProveedor int\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NOT EXISTS(SELECT 1 FROM dbo.Proveedores WITH(UPDLOCK,HOLDLOCK) WHERE IdProveedor=@IdProveedor) THROW 52004,N'Proveedor no existe.',1; UPDATE dbo.Proveedores SET Activo=0,FechaModificacion=SYSUTCDATETIME() WHERE IdProveedor=@IdProveedor; SELECT 1 AS FilasAfectadas;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_CambiarActivo\n @IdProveedor int,@Activo bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF @Activo IS NULL THROW 52000,N'Activo es obligatorio.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.Proveedores WITH(UPDLOCK,HOLDLOCK) WHERE IdProveedor=@IdProveedor) THROW 52004,N'Proveedor no existe.',1;\nUPDATE dbo.Proveedores SET Activo=@Activo,FechaModificacion=SYSUTCDATETIME() WHERE IdProveedor=@IdProveedor; SELECT @IdProveedor AS IdProveedor;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1086,7 +1113,7 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_Listar\n @SoloActivos bit=0,@Buscar nvarchar(150)=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\nSELECT * FROM dbo.Proveedores WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+@Buscar+N'%') ORDER BY Nombre,IdProveedor;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_Listar\n @SoloActivos bit=0,@Buscar nvarchar(150)=NULL\nAS\nBEGIN\n SET NOCOUNT ON;\nSELECT IdProveedor,Nombre,Contacto,Telefono,Correo,Direccion,Provincia,Canton,Distrito,FuenteExterna,IdExterno,TipoIdentificacion,IdentificacionFiscal,PaisIdentificacion,EsProveedorAutorizado,FechaUltimaSincronizacion,Activo,FechaCreacion,FechaModificacion FROM dbo.Proveedores WHERE (@SoloActivos=0 OR Activo=1) AND (@Buscar IS NULL OR Nombre LIKE N'%'+@Buscar+N'%') ORDER BY Nombre,IdProveedor;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1102,7 +1129,7 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_ObtenerPorId\n @IdProveedor int\nAS\nBEGIN\n SET NOCOUNT ON;\nIF NOT EXISTS(SELECT 1 FROM dbo.Proveedores WHERE IdProveedor=@IdProveedor) THROW 52004,N'Proveedor no existe.',1; SELECT * FROM dbo.Proveedores WHERE IdProveedor=@IdProveedor;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_Proveedor_ObtenerPorId\n @IdProveedor int\nAS\nBEGIN\n SET NOCOUNT ON;\nIF NOT EXISTS(SELECT 1 FROM dbo.Proveedores WHERE IdProveedor=@IdProveedor) THROW 52004,N'Proveedor no existe.',1; SELECT IdProveedor,Nombre,Contacto,Telefono,Correo,Direccion,Provincia,Canton,Distrito,FuenteExterna,IdExterno,TipoIdentificacion,IdentificacionFiscal,PaisIdentificacion,EsProveedorAutorizado,FechaUltimaSincronizacion,Activo,FechaCreacion,FechaModificacion FROM dbo.Proveedores WHERE IdProveedor=@IdProveedor;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1169,11 +1196,11 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_Actualizar\n @IdUnidadMedida int,@Codigo nvarchar(20),@Nombre nvarchar(50),@TipoBase nvarchar(20),@FactorConversion decimal(18,6),@EsUnidadBase bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NULLIF(LTRIM(RTRIM(@Codigo)),N'') IS NULL THROW 52000,N'Codigo es obligatorio.',1; IF NULLIF(LTRIM(RTRIM(@Nombre)),N'') IS NULL THROW 52000,N'Nombre es obligatorio.',1;\n SET @Codigo=UPPER(LTRIM(RTRIM(@Codigo))); SET @Nombre=LTRIM(RTRIM(@Nombre)); SET @TipoBase=UPPER(LTRIM(RTRIM(@TipoBase)));\n IF @TipoBase IS NULL OR @TipoBase NOT IN('PESO','VOLUMEN','UNIDAD') THROW 52000,N'Dimension de unidad invalida.',1;\n IF @FactorConversion IS NULL OR @FactorConversion<=0 OR @EsUnidadBase IS NULL THROW 52000,N'Factor o indicador de unidad base invalidos.',1;\n IF @EsUnidadBase=1 AND @FactorConversion<>1 THROW 52000,N'La unidad base debe tener factor 1.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WITH(UPDLOCK,HOLDLOCK) WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1; UPDATE dbo.UnidadesMedida SET Codigo=@Codigo,Nombre=@Nombre,TipoBase=@TipoBase,FactorConversion=@FactorConversion,EsUnidadBase=@EsUnidadBase WHERE IdUnidadMedida=@IdUnidadMedida; SELECT @IdUnidadMedida AS IdUnidadMedida;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_Actualizar\n @IdUnidadMedida int,@Codigo nvarchar(20),@Nombre nvarchar(50),@TipoBase nvarchar(20),@FactorConversion decimal(18,6),@EsUnidadBase bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NULLIF(LTRIM(RTRIM(@Codigo)),N'') IS NULL THROW 52000,N'Codigo es obligatorio.',1; IF NULLIF(LTRIM(RTRIM(@Nombre)),N'') IS NULL THROW 52000,N'Nombre es obligatorio.',1;\n SET @Codigo=UPPER(LTRIM(RTRIM(@Codigo))); SET @Nombre=LTRIM(RTRIM(@Nombre)); SET @TipoBase=UPPER(LTRIM(RTRIM(@TipoBase)));\n IF @TipoBase IS NULL OR @TipoBase NOT IN('PESO','VOLUMEN','UNIDAD') THROW 52000,N'Dimension de unidad invalida.',1;\n IF @FactorConversion IS NULL OR @FactorConversion<=0 OR @EsUnidadBase IS NULL THROW 52000,N'Factor o indicador de unidad base invalidos.',1;\n IF @EsUnidadBase=1 AND @FactorConversion<>1 THROW 52000,N'La unidad base debe tener factor 1.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WITH(UPDLOCK,HOLDLOCK) WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1; \n IF @EsUnidadBase=0 AND EXISTS(SELECT 1 FROM dbo.UnidadesMedida b WHERE b.IdUnidadMedida=@IdUnidadMedida AND b.EsUnidadBase=1\n AND EXISTS(SELECT 1 FROM dbo.UnidadesMedida o WHERE o.TipoBase=b.TipoBase AND o.IdUnidadMedida<>b.IdUnidadMedida AND o.Activo=1))\n THROW 52010,N'La unidad base tiene otras unidades activas que dependen de ella.',1;\n UPDATE dbo.UnidadesMedida SET Codigo=@Codigo,Nombre=@Nombre,TipoBase=@TipoBase,FactorConversion=@FactorConversion,EsUnidadBase=@EsUnidadBase WHERE IdUnidadMedida=@IdUnidadMedida; SELECT @IdUnidadMedida AS IdUnidadMedida;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
-    "Procedimiento": "usp_UnidadMedida_Desactivar",
+    "Procedimiento": "usp_UnidadMedida_CambiarActivo",
     "Parametros": [
       {
         "Orden": 1,
@@ -1183,9 +1210,18 @@
         "Precision": 10,
         "Escala": 0,
         "EsSalida": false
+      },
+      {
+        "Orden": 2,
+        "Nombre": "@Activo",
+        "Tipo": "bit",
+        "LongitudBytes": 1,
+        "Precision": 1,
+        "Escala": 0,
+        "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_Desactivar\n @IdUnidadMedida int\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WITH(UPDLOCK,HOLDLOCK) WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1;\n IF EXISTS(SELECT 1 FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida AND EsUnidadBase=1) THROW 52010,N'No se desactiva una unidad base.',1;\n IF EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WHERE IdUnidadMedida=@IdUnidadMedida AND Activo=1) THROW 52010,N'Hay presentaciones activas que utilizan la unidad.',1;\n UPDATE dbo.UnidadesMedida SET Activo=0 WHERE IdUnidadMedida=@IdUnidadMedida; SELECT 1 AS FilasAfectadas;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_CambiarActivo\n @IdUnidadMedida int,@Activo bit\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n DECLARE @TranInicial int=@@TRANCOUNT;\n IF @TranInicial=0 BEGIN TRANSACTION; ELSE SAVE TRANSACTION OperacionCatalogo;\n BEGIN TRY\nIF @Activo IS NULL THROW 52000,N'Activo es obligatorio.',1;\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WITH(UPDLOCK,HOLDLOCK) WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1;\nIF @Activo=0 AND EXISTS(SELECT 1 FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida AND EsUnidadBase=1) THROW 52010,N'No se desactiva una unidad base.',1;\nIF @Activo=0 AND EXISTS(SELECT 1 FROM dbo.PresentacionesProducto WHERE IdUnidadMedida=@IdUnidadMedida AND Activo=1) THROW 52010,N'Hay presentaciones activas que utilizan la unidad.',1;\nUPDATE dbo.UnidadesMedida SET Activo=@Activo WHERE IdUnidadMedida=@IdUnidadMedida; SELECT @IdUnidadMedida AS IdUnidadMedida;\n  IF @TranInicial=0 COMMIT;\n END TRY BEGIN CATCH\n  IF XACT_STATE()<>0 AND @TranInicial=0 ROLLBACK;\n  ELSE IF XACT_STATE()=1 ROLLBACK TRANSACTION OperacionCatalogo;\n  THROW;\n END CATCH;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1253,7 +1289,7 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_Listar\n @SoloActivos bit=0\nAS\nBEGIN\n SET NOCOUNT ON;\nSELECT * FROM dbo.UnidadesMedida WHERE @SoloActivos=0 OR Activo=1 ORDER BY TipoBase,Codigo;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_Listar\n @SoloActivos bit=0\nAS\nBEGIN\n SET NOCOUNT ON;\nSELECT IdUnidadMedida,Codigo,Nombre,TipoBase,FactorConversion,EsUnidadBase,Activo FROM dbo.UnidadesMedida WHERE @SoloActivos=0 OR Activo=1 ORDER BY TipoBase,Codigo;\nEND;\n"
   },
   {
     "Esquema": "dbo",
@@ -1269,7 +1305,7 @@
         "EsSalida": false
       }
     ],
-    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_ObtenerPorId\n @IdUnidadMedida int\nAS\nBEGIN\n SET NOCOUNT ON;\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1; SELECT * FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida;\nEND;\n"
+    "Definicion": "\nCREATE   PROCEDURE dbo.usp_UnidadMedida_ObtenerPorId\n @IdUnidadMedida int\nAS\nBEGIN\n SET NOCOUNT ON;\nIF NOT EXISTS(SELECT 1 FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida) THROW 52004,N'Unidad no existe.',1; SELECT IdUnidadMedida,Codigo,Nombre,TipoBase,FactorConversion,EsUnidadBase,Activo FROM dbo.UnidadesMedida WHERE IdUnidadMedida=@IdUnidadMedida;\nEND;\n"
   },
   {
     "Esquema": "dbo",

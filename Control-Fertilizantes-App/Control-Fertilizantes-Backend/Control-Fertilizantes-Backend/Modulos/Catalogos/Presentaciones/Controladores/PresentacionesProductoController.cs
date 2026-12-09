@@ -6,6 +6,8 @@ using Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.DTOs.Salida
 
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Salidas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Salidas;
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
+
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Presentaciones.Controladores;
 
@@ -40,11 +42,11 @@ public class PresentacionesProductoController(IPresentacionProductoServicio serv
         return Ok(ApiRespuesta<object>.CrearExito("Registro actualizado correctamente."));
     }
 
-    [HttpDelete("Desactivar/{idPresentacionProducto}")]
-    public async Task<ActionResult<ApiRespuesta<object>>> Desactivar(int idPresentacionProducto)
+    [HttpPut("CambiarActivo/{idPresentacionProducto}")]
+    public async Task<ActionResult<ApiRespuesta<object>>> CambiarActivo(int idPresentacionProducto, [FromBody] CambiarEstadoCatalogoDTO dto)
     {
-        await servicio.DesactivarAsync(idPresentacionProducto);
-        return Ok(ApiRespuesta<object>.CrearExito("Registro desactivado correctamente."));
+        await servicio.CambiarActivoAsync(idPresentacionProducto, dto);
+        return Ok(ApiRespuesta<object>.CrearExito("Estado actualizado correctamente."));
     }
     [HttpGet("ListarProductosDropdown")]
     public async Task<ActionResult<ApiRespuesta<IEnumerable<ProductoDropdownDTO>>>> ListarProductosDropdown() =>

@@ -10,6 +10,6 @@ public interface IProductoBaseServicio
     Task<IEnumerable<ProductoBaseListarDTO>> ListarAsync(bool soloActivos = false, string? buscar = null);
     Task<ProductoBaseListarDTO?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(ProductoBaseCrearDTO dto);
-    Task<bool> ActualizarAsync(ProductoBaseActualizarDTO dto);
-    Task<bool> CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto);
+    Task ActualizarAsync(ProductoBaseActualizarDTO dto);
+    Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto);
 }

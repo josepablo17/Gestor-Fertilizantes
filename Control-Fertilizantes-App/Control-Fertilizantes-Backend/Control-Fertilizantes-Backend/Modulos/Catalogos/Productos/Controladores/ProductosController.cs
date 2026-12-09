@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Comun.Respuestas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.Contratos;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Entradas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.DTOs.Salidas;
-
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
 
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.Productos.Controladores;
@@ -39,11 +39,11 @@ public class ProductosController(IProductoServicio servicio) : ControllerBase
         return Ok(ApiRespuesta<object>.CrearExito("Registro actualizado correctamente."));
     }
 
-    [HttpDelete("Desactivar/{idProducto}")]
-    public async Task<ActionResult<ApiRespuesta<object>>> Desactivar(int idProducto)
+    [HttpPut("CambiarActivo/{idProducto}")]
+    public async Task<ActionResult<ApiRespuesta<object>>> CambiarActivo(int idProducto, [FromBody] CambiarEstadoCatalogoDTO dto)
     {
-        await servicio.DesactivarAsync(idProducto);
-        return Ok(ApiRespuesta<object>.CrearExito("Registro desactivado correctamente."));
+        await servicio.CambiarActivoAsync(idProducto, dto);
+        return Ok(ApiRespuesta<object>.CrearExito("Estado actualizado correctamente."));
     }
 
 }

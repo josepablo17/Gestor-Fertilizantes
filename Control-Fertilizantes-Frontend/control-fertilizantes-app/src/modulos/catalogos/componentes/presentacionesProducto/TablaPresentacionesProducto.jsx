@@ -1,7 +1,7 @@
 import { formatearNumero } from "../../../../utils/numeros.js";
 import AccionesRegistro from "../../../../componentes/comunes/AccionesRegistro.jsx";
 
-function TablaPresentacionesProducto({ presentacionesProducto, onDesactivar, ocupado }) {
+function TablaPresentacionesProducto({ presentacionesProducto, onCambiarEstado, ocupado }) {
   return (
     <div className="table-wrapper">
       <table className="table">
@@ -67,7 +67,7 @@ function TablaPresentacionesProducto({ presentacionesProducto, onDesactivar, ocu
 
               <td>
                 <AccionesRegistro rutaEdicion={`/presentacionProductos/editar/${presentacion.idPresentacionProducto}`}
-                  onCambiarEstado={presentacion.activo ? () => onDesactivar(presentacion) : undefined}
+                  accionEstado={presentacion.activo ? "Desactivar" : "Activar"} onCambiarEstado={() => onCambiarEstado(presentacion)}
                   ocupado={ocupado} />
               </td>
             </tr>

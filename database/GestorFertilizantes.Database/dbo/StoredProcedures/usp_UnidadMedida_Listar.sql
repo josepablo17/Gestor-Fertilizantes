@@ -4,7 +4,7 @@ CREATE   PROCEDURE dbo.usp_UnidadMedida_Listar
 AS
 BEGIN
  SET NOCOUNT ON;
-SELECT * FROM dbo.UnidadesMedida WHERE @SoloActivos=0 OR Activo=1 ORDER BY TipoBase,Codigo;
+SELECT IdUnidadMedida,Codigo,Nombre,TipoBase,FactorConversion,EsUnidadBase,Activo FROM dbo.UnidadesMedida WHERE @SoloActivos=0 OR Activo=1 ORDER BY TipoBase,Codigo;
 END;
 
 GO

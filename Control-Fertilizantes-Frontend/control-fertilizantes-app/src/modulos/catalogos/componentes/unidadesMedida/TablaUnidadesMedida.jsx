@@ -6,7 +6,7 @@ import {
     formatearUnidadBase
 } from "../../utils/unidadesMedida.js";
 
-function TablaUnidadesMedida({ unidadesMedida, onDesactivar, ocupado }) {
+function TablaUnidadesMedida({ unidadesMedida, onCambiarEstado, ocupado }) {
     return (
         <div className="table-wrapper">
             <table className="table">
@@ -75,7 +75,7 @@ function TablaUnidadesMedida({ unidadesMedida, onDesactivar, ocupado }) {
 
                             <td>
                                 <AccionesRegistro rutaEdicion={`/unidadesMedida/editar/${unidadMedida.idUnidadMedida}`}
-                                  onCambiarEstado={unidadMedida.activo ? () => onDesactivar(unidadMedida) : undefined}
+                                  accionEstado={unidadMedida.activo ? "Desactivar" : "Activar"} onCambiarEstado={() => onCambiarEstado(unidadMedida)}
                                   ocupado={ocupado} />
                             </td>
                         </tr>

@@ -136,7 +136,10 @@ try {
   await filaProveedor.getByText("Inactivo", { exact: true }).waitFor();
   pagina.off("request", contarRecarga);
   assert.equal(recargas, 1);
-  console.log("OK: reintento, paginación, filtros sin coincidencias y una sola recarga al desactivar.");
+  await filaProveedor.getByRole("button", { name: "Activar" }).click();
+  await visible("Registro activado.");
+  await filaProveedor.getByText("Activo", { exact: true }).waitFor();
+  console.log("OK: reintento, paginación, filtros sin coincidencias, una sola recarga al desactivar y reactivación.");
 
   await abrir("/solicitudes/nueva");
   await visible("El número de solicitud se asignará automáticamente al guardar el borrador.");

@@ -8,6 +8,6 @@ public interface IProductoBaseRepositorio
     Task<IEnumerable<ProductoBase>> ListarAsync(bool soloActivos = false, string? buscar = null);
     Task<ProductoBase?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(ProductoBaseGuardar datos);
-    Task<bool> ActualizarAsync(ProductoBaseGuardar datos);
-    Task<bool> CambiarActivoAsync(int id, bool activo);
+    Task ActualizarAsync(ProductoBaseGuardar datos);
+    Task CambiarActivoAsync(int id, bool activo);
 }

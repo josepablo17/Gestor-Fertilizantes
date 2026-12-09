@@ -3,7 +3,7 @@ using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Entrad
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.DTOs.Salidas;
 using Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Modelos;
 using Control_Fertilizantes_Backend.Comun.Validacion;
-
+using Control_Fertilizantes_Backend.Modulos.Catalogos.DTOs.Entradas;
 
 
 namespace Control_Fertilizantes_Backend.Modulos.Catalogos.UnidadesMedida.Servicios;
@@ -36,7 +36,7 @@ public class UnidadMedidaServicio(IUnidadMedidaRepositorio repositorio) : IUnida
         });
     }
 
-    public Task<bool> ActualizarAsync(UnidadMedidaActualizarDTO dto)
+    public Task ActualizarAsync(UnidadMedidaActualizarDTO dto)
     {
         ValidacionCatalogo.Validar(dto);
         return repositorio.ActualizarAsync(new UnidadMedidaGuardar
@@ -50,10 +50,11 @@ public class UnidadMedidaServicio(IUnidadMedidaRepositorio repositorio) : IUnida
         });
     }
 
-    public Task<bool> DesactivarAsync(int id)
+    public Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto)
     {
         ValidacionCatalogo.Id(id);
-        return repositorio.DesactivarAsync(id);
+        ValidacionCatalogo.Validar(dto);
+        return repositorio.CambiarActivoAsync(id, dto.Activo ?? throw new InvalidOperationException());
     }
 
     private static UnidadMedidaListarDTO Mapear(UnidadMedida datos) => new()

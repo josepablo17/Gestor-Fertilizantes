@@ -72,6 +72,23 @@ Unidades mantiene sus rutas. TipoBase es obligatorio y se normaliza a PESO, VOLU
 
 Los filtros soloActivos tienen la semántica de los procedimientos: productos filtra el estado propio; presentaciones exige también producto y unidad activos. Para seleccionar productos elegibles se usa el dropdown, que verifica además producto base y marca. Desactivar conserva los registros; una operación repetida permitida por SQL devuelve éxito. SQL impide desactivar unidades base o unidades con presentaciones activas.
 
+## Activar y desactivar
+
+Los seis catálogos usan la misma ruta: `PUT /api/<Catalogo>/CambiarActivo/{id}` con cuerpo `{"activo":false}` o `{"activo":true}`. Las rutas `DELETE .../Desactivar/{id}` y sus procedimientos `usp_*_Desactivar` se retiraron. Antes, Proveedores, Productos, Presentaciones y Unidades no tenían vuelta atrás: como sus restricciones únicas (correo, identificación fiscal, código interno, producto + cantidad + unidad, código de unidad) cuentan también a los inactivos, un registro desactivado por error no se podía reactivar ni volver a crear.
+
+Reactivar exige que lo que cuelga siga activo; si no, SQL responde 52010 (409):
+
+- Una presentación necesita su producto y su unidad activos.
+- Un producto necesita su producto base y su marca activos.
+
+En la pantalla, el botón de cada fila alterna entre Desactivar (pide confirmación) y Activar.
+
+## Historia de productos y unidades
+
+- `TR_Productos_AgrupacionHistorica` rechaza con 51127 cambiar el producto base de un producto que ya aparece en solicitudes, respuestas o compras. La comparación lee esa agrupación en vivo, así que cambiarla reescribiría cotizaciones pasadas. Nombre, categoría, descripción y marca se siguen pudiendo editar; para otra agrupación se crea otro producto.
+- `usp_Producto_Actualizar` solo exige activos el producto base y la marca cuando cambian. Así se puede corregir el nombre de un producto cuya marca se retiró.
+- `usp_UnidadMedida_Actualizar` no deja quitar la marca de unidad base mientras haya otras unidades activas de esa dimensión (52010), porque sus factores dependen de ella.
+
 ## Proveedores
 
 Solo nombre es obligatorio. Se agregan dirección, provincia, cantón, distrito, fuente externa, ID externo, fecha de última sincronización, tipo de identificación, identificación fiscal y país. Contacto, teléfono y correo son opcionales. La fecha de modificación nula permanece nula en las consultas.

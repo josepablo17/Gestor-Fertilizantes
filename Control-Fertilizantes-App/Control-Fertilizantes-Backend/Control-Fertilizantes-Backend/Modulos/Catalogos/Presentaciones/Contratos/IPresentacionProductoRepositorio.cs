@@ -9,7 +9,7 @@ public interface IPresentacionProductoRepositorio
     Task<IEnumerable<PresentacionProducto>> ListarAsync(int? idProducto = null, bool soloActivos = false);
     Task<PresentacionProducto?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(PresentacionProductoGuardar datos);
-    Task<bool> ActualizarAsync(PresentacionProductoGuardar datos);
-    Task<bool> DesactivarAsync(int id);
+    Task ActualizarAsync(PresentacionProductoGuardar datos);
+    Task CambiarActivoAsync(int id, bool activo);
     Task<IEnumerable<ProductoDropdownDTO>> ListarProductosParaDropdownAsync();
     Task<IEnumerable<UnidadMedidaDropdownDTO>> ListarUnidadesMedidaParaDropdownAsync();}

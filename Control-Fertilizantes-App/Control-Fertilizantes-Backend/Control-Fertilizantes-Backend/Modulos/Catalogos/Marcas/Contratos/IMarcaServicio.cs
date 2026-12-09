@@ -10,6 +10,6 @@ public interface IMarcaServicio
     Task<IEnumerable<MarcaListarDTO>> ListarAsync(bool soloActivos = false, string? buscar = null);
     Task<MarcaListarDTO?> ObtenerPorIdAsync(int id);
     Task<int> InsertarAsync(MarcaCrearDTO dto);
-    Task<bool> ActualizarAsync(MarcaActualizarDTO dto);
-    Task<bool> CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto);
+    Task ActualizarAsync(MarcaActualizarDTO dto);
+    Task CambiarActivoAsync(int id, CambiarEstadoCatalogoDTO dto);
 }
